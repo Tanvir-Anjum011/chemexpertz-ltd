@@ -1,8 +1,8 @@
 # Chem Expertz Ltd. — Project Instructions
 
 ## What this is
-The official website for Chem Expertz Ltd., a Dhaka-based B2B distributor of
-pharmaceutical ingredients (APIs) and CDMO services partner. Audience:
+The official website for Chem Expertz Ltd., a Dhaka-based specialty chemicals
+distributor supplying pharmaceutical raw materials (APIs) to businesses. Audience:
 procurement teams, formulators, quality-assurance professionals and
 international principals. The site must feel like a top-tier life-sciences
 company: precise, calm, credible. Never like a template.
@@ -12,15 +12,16 @@ The owner is learning web development while building this. They approve every
 step. Work as a senior engineer and teacher.
 
 ## Sources of truth (read before working)
-- docs/PROJECT_BRIEF.md — scope, pages, what is out of scope
 - docs/COMPANY_FACTS.md — the ONLY allowed company facts
-- docs/CONTENT_RULES.md — pharmaceutical copy rules
-- docs/ARCHITECTURE.md — stack, versions, folder structure
-- docs/DESIGN_SYSTEM.md — colours, type, spacing, components, motion
-- SECURITY.md — security requirements
-- docs/DEFINITION_OF_DONE.md — checks required before any step is "done"
-- docs/DECISIONS.md — settled decisions; do not reopen without being asked
-If a file is missing or unclear, stop and ask. Never fill gaps with guesses.
+- docs/PROJECT_BRIEF.md — scope, pages, what is out of scope (planned)
+- docs/CONTENT_RULES.md — pharmaceutical copy rules (planned)
+- docs/ARCHITECTURE.md — stack, versions, folder structure (planned)
+- docs/DESIGN_SYSTEM.md — colours, type, spacing, components, motion (planned)
+- SECURITY.md — security requirements (planned)
+- docs/DEFINITION_OF_DONE.md — checks required before any step is "done" (planned)
+- docs/DECISIONS.md — settled decisions; do not reopen without being asked (planned)
+"(planned)" means the file is not written yet. If the current task depends on
+a missing or unclear file, stop and ask. Never fill gaps with guesses.
 
 ## Working method
 1. One step at a time. Do only what was asked; never start the next step.
@@ -61,13 +62,14 @@ If a file is missing or unclear, stop and ask. Never fill gaps with guesses.
 
 ## Security
 - Follow SECURITY.md and current OWASP guidance.
-- No secrets in code, public files or NEXT_PUBLIC_* variables.
+- No secrets in code, public files, or environment variables that are sent
+  to the browser (for example NEXT_PUBLIC_* in Next.js).
 - Validate all form input on the server. Never claim an inquiry was sent
   unless the server confirmed it.
 - Security headers, including a Content Security Policy that is tested
   and working.
-- Run a dependency vulnerability audit when packages change. Never run
-  "npm audit fix --force".
+- Run a dependency vulnerability audit when packages change. Never apply
+  forced fixes (such as "npm audit fix --force") without reviewing them.
 
 ## Accessibility and performance
 - WCAG 2.2 AA: keyboard access, visible focus, contrast, labels, semantic
@@ -77,9 +79,10 @@ If a file is missing or unclear, stop and ask. Never fill gaps with guesses.
   INP ≤ 200ms.
 
 ## Definition of done
-A step is done only when type check, lint, build and the relevant tests pass,
-the layout has been checked at the required widths, and you have reported:
-the commands run, real results, warnings, and anything you could not check.
+A step is done only when every check that applies to it passes (for code:
+type check, lint, build and tests; for UI: layout at the required widths),
+and you have reported the commands run, real results, warnings, and anything
+you could not check.
 
 ## Git and permissions
 - Never push, deploy, delete files, or rewrite history without explicit

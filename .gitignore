@@ -1,3 +1,6 @@
 # Claude Code: temporary session copies and personal settings
 .claude/worktrees/
 .claude/settings.local.json
+
+# macOS folder metadata
+.DS_Store
