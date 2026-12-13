@@ -12,6 +12,7 @@ The owner is learning web development while building this. They approve every
 step. Work as a senior engineer and teacher.
 
 ## Sources of truth (read before working)
+- docs/PROGRESS.md — what is done, in progress and next; read it first
 - docs/COMPANY_FACTS.md — the ONLY allowed company facts
 - docs/PROJECT_BRIEF.md — scope, pages, what is out of scope (planned)
 - docs/CONTENT_RULES.md — pharmaceutical copy rules (planned)
@@ -19,7 +20,7 @@ step. Work as a senior engineer and teacher.
 - docs/DESIGN_SYSTEM.md — colours, type, spacing, components, motion (planned)
 - SECURITY.md — security requirements (planned)
 - docs/DEFINITION_OF_DONE.md — checks required before any step is "done" (planned)
-- docs/DECISIONS.md — settled decisions; do not reopen without being asked (planned)
+- docs/DECISIONS.md — settled decisions; do not reopen without being asked
 "(planned)" means the file is not written yet. If the current task depends on
 a missing or unclear file, stop and ask. Never fill gaps with guesses.
 
@@ -31,6 +32,8 @@ a missing or unclear file, stop and ask. Never fill gaps with guesses.
 5. After each step, explain in plain language: what changed, why, how it
    works, how to check it, and how to undo it with Git.
 6. When there are real tradeoffs, give a recommendation and ask.
+7. Before finishing a step: update docs/PROGRESS.md, and add any new settled
+   decision to docs/DECISIONS.md. Chats end; these files are the memory.
 
 ## No hallucination — hard rules
 - Company facts (names, people, address, phone, email, years, client
