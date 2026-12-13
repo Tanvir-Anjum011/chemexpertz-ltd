@@ -1,1 +1,1 @@
-# Chem Expertz Ltd.
+# Chemexpertz Ltd.

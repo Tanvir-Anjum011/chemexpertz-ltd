@@ -1,7 +1,7 @@
-# Chem Expertz Ltd. — Project Instructions
+# Chemexpertz Ltd. — Project Instructions
 
 ## What this is
-The official website for Chem Expertz Ltd., a Dhaka-based specialty chemicals
+The official website for Chemexpertz Ltd., a Dhaka-based specialty chemicals
 distributor supplying pharmaceutical raw materials (APIs) to businesses. Audience:
 procurement teams, formulators, quality-assurance professionals and
 international principals. The site must feel like a top-tier life-sciences
