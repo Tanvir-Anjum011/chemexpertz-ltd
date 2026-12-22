@@ -15,6 +15,7 @@ Keep it short: one line per item, newest last. Dates are YYYY-MM-DD.
 - [x] Version 1 of the real site built from the prototype: home page, 64 product pages, inquiry form, tests, security headers, documents (2026-12-23)
 - [x] First owner changes: headline in two lines, partners heading centred, animated world map, orange navigation bar (2026-12-23)
 - [x] Ten usability improvements: hero search, 88 product pages, several products per inquiry, fuller form, phone bar, folded groups, About in the menu, no "Step" labels, no repeated picture or slogan, larger small text (2026-12-23)
+- [x] Alternate hover colours on all buttons and glass cards (2026-12-23)
 
 ## In progress
 - [ ] Owner reviews version 1 (`npm run dev`) and lists the changes wanted

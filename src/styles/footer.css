@@ -133,6 +133,8 @@
   box-shadow: 0 12px 26px -12px rgb(var(--rgb-shadow) / 0.7);
   transition:
     opacity 0.3s,
+    background-color 0.25s,
+    color 0.25s,
     transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 .to-top.is-visible {
@@ -141,6 +143,8 @@
   pointer-events: auto;
 }
 .to-top:hover {
+  background: var(--color-accent);
+  color: var(--color-ink);
   transform: translateY(-2px);
 }
 @media (max-width: 600px) {

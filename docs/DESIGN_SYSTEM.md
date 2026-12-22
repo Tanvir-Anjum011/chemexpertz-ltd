@@ -23,9 +23,17 @@ The `--rgb-…` tokens repeat four colours as numbers for transparent shades. Ch
 Inter Tight for headlines and text; DM Mono in capitals for labels, codes and buttons. Both are served
 from our own site. The smallest text is 13px.
 
+## Buttons
+
+Pointing at a button swaps its colours: dark turns orange, peach and white turn dark. On the orange
+navigation bar the dark button turns white. Text on orange is always dark, because white on orange is
+too faint to read.
+
 ## Shape
 
-Large cards use `--radius-card`, `--surface-card` and `--shadow-card`. Inset areas use `--surface-inset`.
+Large cards are glass: see-through white (`--surface-card`), a bright rim and soft tinted edge
+(`--shadow-card`) and `--radius-card`. Real blur (`--glass-blur`) is used only where something shows
+through, because it costs power. Inset areas use `--surface-inset`.
 
 ## Components
 

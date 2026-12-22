@@ -66,3 +66,6 @@ Add new ones at the bottom: date, decision, reason.
 23. **2026-12-23 — Phones get a bottom bar (Call, Send inquiry)** and folded
     product groups. Footer contact details are left out on the phone home
     page, because the contact section above shows them.
+24. **2026-12-23 — Buttons swap colours on hover, cards are glass.** Asked
+    for by the owner, with a glass contact form as the example. The form lies
+    partly over the orange panel. Every text was measured to stay readable.

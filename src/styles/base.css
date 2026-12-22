@@ -151,19 +151,6 @@ main:focus {
     var(--color-bg);
   box-shadow: 0 30px 80px -40px rgb(var(--rgb-shadow) / 0.45);
 }
-.glass {
-  background:
-    linear-gradient(125deg, rgb(255 255 255/0.6) 0%, rgb(255 255 255/0) 34%), var(--surface-glass);
-  border: 1px solid rgb(255 255 255/0.95);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  backdrop-filter: blur(18px) saturate(160%);
-  box-shadow:
-    0 0 0 1px var(--color-line),
-    inset 0 1px 0 #fff,
-    inset 0 -1px 0 rgb(var(--rgb-accent) / 0.14),
-    0 1px 2px rgb(var(--rgb-shadow) / 0.06),
-    0 18px 40px -18px rgb(var(--rgb-shadow) / 0.32);
-}
 
 /* sections */
 .section {

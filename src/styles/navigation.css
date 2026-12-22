@@ -153,6 +153,7 @@
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--color-ink);
+  transition: color 0.25s;
   background-image: radial-gradient(
     circle at var(--rx) var(--ry),
     rgb(var(--rgb-accent) / calc(var(--ro) * 0.32)) 0,
@@ -170,8 +171,12 @@
   box-shadow: inset 0 0 0 1px rgb(255 255 255/0.32);
   transition: background 0.3s;
 }
-.nav-links a:hover::before {
-  background: var(--chip-strong);
+/* the tab under the pointer or keyboard turns dark; the current one keeps its white plate */
+.nav-links li:not(.nav-links-cta) a:not(.is-current):is(:hover, :focus-visible) {
+  color: #fff;
+}
+.nav-links li:not(.nav-links-cta) a:not(.is-current):is(:hover, :focus-visible)::before {
+  background: var(--color-deep);
 }
 /* 32px tabs keep their slim look; the clickable area is 44px tall */
 .nav-links a::after,
@@ -203,11 +208,8 @@
     box-shadow 0.3s;
 }
 .nav-indicator.is-hover {
-  background: var(--color-tab-hover);
-  box-shadow:
-    inset 0 0 0 1px rgb(var(--rgb-accent) / 0.55),
-    inset 0 1px 0 rgb(255 255 255/0.6),
-    0 6px 14px -8px rgb(var(--rgb-shadow) / 0.4);
+  background: var(--color-deep);
+  box-shadow: 0 6px 14px -6px rgb(var(--rgb-shadow) / 0.6);
 }
 .nav-indicator::after {
   transition: opacity 0.25s;
@@ -252,8 +254,21 @@
   border-radius: 5px;
 }
 .site-nav .btn.nav-menu {
-  --bb: linear-gradient(var(--chip-strong), var(--chip-strong));
   box-shadow: inset 0 0 0 1px rgb(255 255 255/0.5);
+}
+/* on the orange bar an orange button would vanish, so this one turns white */
+@media (hover: hover) {
+  .site-nav .btn.nav-cta:not([aria-disabled='true']):hover {
+    --btn-top: #fff;
+    --btn-bottom: #fff;
+  }
+  .site-nav .btn.nav-cta:not([aria-disabled='true']):hover .btn-arrow {
+    background: var(--color-accent-deep);
+  }
+  .site-nav .btn.nav-menu:not([aria-disabled='true']):hover {
+    --btn-top: var(--color-deep);
+    --btn-bottom: var(--color-deep);
+  }
 }
 .nav-menu,
 .nav-links .nav-links-cta {
@@ -301,9 +316,14 @@
     height: 28px;
     border-radius: 7px;
   }
-  .nav-links .nav-links-cta a::before,
-  .nav-links .nav-links-cta a:not(.is-current):hover::before {
+  .nav-links .nav-links-cta a::before {
     background: var(--color-deep);
+  }
+  .nav-links .nav-links-cta a:hover {
+    color: var(--color-ink);
+  }
+  .nav-links .nav-links-cta a:hover::before {
+    background: #fff;
   }
   .nav-links {
     display: none;
@@ -332,9 +352,6 @@
     animation: none;
     height: 46px;
     padding: 0 14px;
-  }
-  .nav-links li:not(.nav-links-cta) a:not(.is-current):hover::before {
-    background: var(--color-tab-hover);
   }
   .nav-links a.is-current::before {
     background: #fff;

@@ -264,6 +264,29 @@ test('requesting a sample prepares the form', async ({ page }) => {
   await expect(page.locator('#inquiry-list li')).toHaveCount(0);
 });
 
+test('buttons swap colours under the pointer and stay in place', async ({ page }) => {
+  await page.goto('/');
+  const DARK_TEXT = 'rgb(28, 27, 29)';
+  const WHITE_TEXT = 'rgb(255, 255, 255)';
+  const buttons: [selector: string, before: string, after: string][] = [
+    ['.site-nav .nav-cta', WHITE_TEXT, DARK_TEXT],
+    ['#product-search button', WHITE_TEXT, DARK_TEXT],
+    ['.hero-actions .btn', DARK_TEXT, WHITE_TEXT],
+    ['.scene-pause', DARK_TEXT, WHITE_TEXT],
+    ['.map-toggle', DARK_TEXT, WHITE_TEXT],
+    ['#contact-form [type="submit"]', WHITE_TEXT, DARK_TEXT],
+  ];
+  for (const [selector, before, after] of buttons) {
+    const button = page.locator(selector);
+    await button.scrollIntoViewIfNeeded();
+    await expect(button, selector).toHaveCSS('color', before);
+    await button.hover();
+    await expect(button, selector).toHaveCSS('color', after);
+    // Still under the pointer: it did not jump away.
+    expect(await button.evaluate((element) => element.matches(':hover')), selector).toBe(true);
+  }
+});
+
 test('one pause button stops all motion', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Pause background motion' }).click();

@@ -5,8 +5,18 @@
 .contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 14px;
   align-items: stretch;
+}
+/* the glass form lies partly over the orange panel, which shines through its edge */
+.contact-form-panel {
+  position: relative;
+  z-index: 1;
+}
+@media (min-width: 901px) {
+  .contact-grid .contact-info {
+    margin: 32px 0 32px -44px;
+    padding-left: calc(44px + clamp(24px, 3vw, 40px));
+  }
 }
 .contact-panel {
   border-radius: 24px;
@@ -71,21 +81,16 @@
   text-decoration-color: currentColor;
 }
 .contact-form-panel.is-highlighted {
+  outline: 6px solid transparent;
   animation: flash 1.8s ease-out;
 }
 @keyframes flash {
   0%,
   35% {
-    box-shadow:
-      0 0 0 1px var(--color-line),
-      0 0 0 6px rgb(var(--rgb-accent) / 0.5),
-      0 24px 50px -34px rgb(var(--rgb-shadow) / 0.45);
+    outline-color: rgb(var(--rgb-accent) / 0.5);
   }
   100% {
-    box-shadow:
-      0 0 0 1px var(--color-line),
-      0 0 0 6px rgb(var(--rgb-accent) / 0),
-      0 24px 50px -34px rgb(var(--rgb-shadow) / 0.45);
+    outline-color: rgb(var(--rgb-accent) / 0);
   }
 }
 .contact-intro {
@@ -116,7 +121,7 @@ textarea {
   padding: 12px 14px;
   border: 1px solid color-mix(in srgb, var(--color-accent-text) 80%, transparent);
   border-radius: 12px;
-  background: color-mix(in srgb, var(--color-accent) 4%, var(--color-bg));
+  background: rgb(255 255 255/0.62);
   color: var(--color-ink);
   font-family: inherit;
   font-size: 16px;
@@ -125,6 +130,9 @@ textarea {
     border-color 0.2s,
     box-shadow 0.2s,
     background-color 0.2s;
+}
+:is(input, select, textarea):hover:not(:focus) {
+  background: rgb(255 255 255/0.9);
 }
 input:focus,
 select:focus,
@@ -185,6 +193,7 @@ textarea {
 }
 @media (max-width: 900px) {
   .contact-grid {
+    gap: 14px;
     grid-template-columns: minmax(0, 1fr);
   }
 }
