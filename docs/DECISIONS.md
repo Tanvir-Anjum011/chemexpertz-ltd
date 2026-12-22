@@ -31,9 +31,10 @@ Add new ones at the bottom: date, decision, reason.
 10. **2026-12-14 — One session per step.** Each step is done in a fresh
     session, committed, and recorded in docs/PROGRESS.md. Chats are
     temporary; the repository is the memory.
-11. **2026-12-22 — Brand colour is orange #F15A24.** Taken from the company
-    profile, with its family: soft peach #FCDCCB, warm off-white #F7F5F2 and
-    charcoal #2B2A2C. Small text uses the deeper #A44321 so it meets WCAG AA;
-    the pure orange is for shapes, icons and accents.
+11. **2026-12-22 — Brand colour is orange #FB8136.** Chosen by the owner
+    (replacing the profile's #F15A24), with its family: soft peach #FEE2CF,
+    warm off-white #F7F5F2 and charcoal #2B2A2C. Small text uses the deeper
+    #99542B so it meets WCAG AA; the pure orange is for shapes, icons and
+    accents, never for small text or white text on it.
 12. **2026-12-22 — Company assets stay local.** chemexpertz-assets/ (profile,
     leaflet, video) is ignored by Git and never pushed.
