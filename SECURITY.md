@@ -30,9 +30,11 @@ security review first.
 
 ## Known and accepted
 
-- `npm audit` reports 5 moderate warnings (checked 2026-12-23). All come from `css-what`, inside the SVG
-  optimiser that Astro installs. It is not part of the running site and never handles visitors' data.
-  The automatic fix would go back two major versions of Astro, so we wait for an update.
+- `npm audit` reports 6 warnings, 4 moderate and 2 high (checked 2026-12-23). They come from two packages,
+  `css-what` and `domutils`, inside the SVG optimiser (`svgo`) that Astro installs; the other four are the
+  packages that depend on them. They are used only while building, on our own pictures. They are not in
+  the built site and never handle visitors' data. `npm audit fix` changes nothing, and the forced fix would
+  go back two major versions of Astro, so we wait for an update and check again before launch.
 - The per-visitor limit counts in the server's memory: a restart resets it.
 
 ## Before launch
