@@ -24,14 +24,7 @@ interface Drag {
   moved: boolean;
 }
 
-export interface ProductLine {
-  /** Brings a vial to the light. */
-  select: (index: number) => void;
-  /** Scrolls the page to the line when it is out of view. */
-  reveal: () => void;
-}
-
-export function startProductLine(onSelect: (index: number) => void): ProductLine {
+export function startProductLine(onSelect: (index: number) => void) {
   const line = find('#product-line');
   const view = find('.line-view', line);
   const track = find('.line-track', line);
@@ -305,14 +298,4 @@ export function startProductLine(onSelect: (index: number) => void): ProductLine
     wake();
   });
   onMotionChange(wake);
-
-  return {
-    select,
-    reveal() {
-      const box = line.getBoundingClientRect();
-      if (box.bottom >= 80 && box.top <= innerHeight - 120) return;
-      const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
-      line.scrollIntoView({ behavior, block: 'center' });
-    },
-  };
 }

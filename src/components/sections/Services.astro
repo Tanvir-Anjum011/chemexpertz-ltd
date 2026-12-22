@@ -32,17 +32,16 @@ const services = await getServices();
           </dd>
         </div>
       </dl>
-      <Button text="Book a meeting" tone="dark" href="#contact" class="services-cta" />
+      <Button text="Send an inquiry" tone="dark" href="#contact" class="services-cta" />
       <p class="quote">“You will come as a customer; go as a friend.”</p>
     </div>
     <div class="service-list">
-      {services.map((service, index) => (
+      {services.map((service) => (
         <article class="service-card">
           <span class="service-icon">
             <Icon name={service.icon} size={22} />
           </span>
           <div>
-            <p class="mono">Step {String(index + 1).padStart(2, '0')}</p>
             <h3>{service.name}</h3>
             <p>{service.text}</p>
             <ul class="service-tags">

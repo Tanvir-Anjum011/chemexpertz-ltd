@@ -52,7 +52,7 @@ test('without JavaScript the form leads to an honest page', async ({ browser, ba
   await page.goto(`${baseURL}/#contact`);
   await page.locator('[name="name"]').fill('Test Person');
   await page.locator('[name="email"]').fill('person@example.test');
-  await page.getByRole('button', { name: 'Send message' }).click();
+  await page.getByRole('button', { name: 'Send inquiry' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Message not sent');
   await page.close();
 });

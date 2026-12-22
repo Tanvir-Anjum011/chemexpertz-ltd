@@ -2,7 +2,7 @@
 import { find, findAll } from './dom';
 import { prefersReducedMotion } from './motion';
 
-const PHONE_WIDTH = 820;
+const PHONE_WIDTH = 900; // the same width as in src/styles/navigation.css
 
 export function startNavigation() {
   const bar = find('#site-nav');

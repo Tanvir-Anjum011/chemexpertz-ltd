@@ -33,6 +33,15 @@ export function numberIngredients(ingredients: Ingredient[]): NumberedIngredient
     }));
 }
 
+/** Turns a product name into the last part of its web address: "Milk Fat" becomes "milk-fat". */
+export const slugify = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+export const productPath = (id: string) => `/products/${id}`;
+
 /** The short code under each vial, for example "31 / Pellets". */
 export const productCode = (item: NumberedIngredient) => `${item.number} / ${item.type}`;
 

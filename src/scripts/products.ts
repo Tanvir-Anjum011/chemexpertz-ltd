@@ -1,21 +1,24 @@
-/** Connects the product line, the detail panel and the full list. */
-import { startCatalogue } from './catalogue';
+/** Connects the hero search, the product line with its detail panel, and the full list. */
 import { NOT_STATED } from '../lib/products';
+import { startCatalogue } from './catalogue';
 import { find, findAll } from './dom';
+import { updateToggles } from './inquiry-bar';
 import { startProductLine } from './product-line';
+import { startProductSearch } from './product-search';
 
-const items = findAll<HTMLAnchorElement>('#ingredient-list .catalogue-item');
+const vials = findAll('.line-item');
 const panel = find('#product-detail');
-const detail = (name: string) => find(`[data-detail="${name}"]`, panel);
+const detail = <T extends HTMLElement = HTMLElement>(name: string) =>
+  find<T>(`[data-detail="${name}"]`, panel);
+const toggle = find('[data-inquiry-toggle]', panel);
 
 function showDetail(index: number) {
-  const item = items[index];
-  if (!item) return;
-  const { name = '', code = '', monograph, origin } = item.dataset;
+  const { name, code, path, monograph, origin } = vials[index]?.dataset ?? {};
+  if (!name || !path) return;
 
-  detail('code').textContent = code;
+  detail('code').textContent = code ?? '';
   detail('name').textContent = name;
-  (detail('name') as HTMLAnchorElement).href = item.href;
+  detail<HTMLAnchorElement>('name').href = path;
   detail('monograph').textContent = monograph ?? NOT_STATED;
   detail('origin').textContent = origin ?? NOT_STATED;
   for (const button of findAll('[data-request]', panel)) {
@@ -24,8 +27,9 @@ function showDetail(index: number) {
     button.dataset.product = name;
     button.setAttribute('aria-label', `${lead} ${name}`);
   }
-  for (const other of items) other.removeAttribute('aria-current');
-  item.setAttribute('aria-current', 'true');
+  toggle.dataset.inquiryToggle = name;
+  find('[data-inquiry-name]', toggle).textContent = `: ${name}`;
+  updateToggles();
 
   // Restart the short entrance animation.
   panel.classList.remove('is-switching');
@@ -33,8 +37,9 @@ function showDetail(index: number) {
   panel.classList.add('is-switching');
 }
 
-const line = startProductLine(showDetail);
-startCatalogue((index) => {
-  line.select(index);
-  line.reveal();
-});
+startProductLine(showDetail);
+const catalogue = startCatalogue();
+startProductSearch(catalogue.products, catalogue.show);
+
+const query = new URLSearchParams(location.search).get('q');
+if (query) catalogue.show(query);

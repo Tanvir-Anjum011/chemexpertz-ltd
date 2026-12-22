@@ -227,7 +227,7 @@
 }
 .line-code {
   margin-top: 6px;
-  font-size: 12px;
+  font-size: 13px;
   white-space: nowrap;
   color: var(--color-muted);
   transition: color 0.3s;
@@ -276,6 +276,16 @@
 .product-detail .mono {
   color: var(--color-accent-text);
 }
+.product-detail h3 a {
+  display: inline-block;
+  padding: 8px 0;
+  margin: -8px 0;
+}
+.product-detail h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+}
 .product-detail h3 {
   margin-top: 6px;
   font-size: clamp(26px, 2.6vw, 34px);
@@ -301,4 +311,17 @@
 .product-detail dd {
   margin: 4px 0 0;
   font-size: 15px;
+}
+
+@media (max-width: 640px) {
+  /* each fact on one line */
+  .product-detail dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .product-detail dd {
+    margin: 0;
+    text-align: right;
+  }
 }

@@ -1,0 +1,78 @@
+/* product search in the hero: one white field with its button, suggestions below */
+.product-search {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  max-width: 560px;
+  margin-top: 26px;
+  padding: 6px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-accent-text) 80%, transparent),
+    0 18px 36px -24px rgb(var(--rgb-shadow) / 0.55);
+  transition: box-shadow 0.2s;
+}
+.product-search:focus-within {
+  box-shadow:
+    0 0 0 1px var(--color-accent-deep),
+    0 0 0 5px rgb(var(--rgb-accent) / 0.25);
+}
+.product-search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 12px;
+  color: var(--color-muted);
+}
+.product-search-field svg {
+  flex: none;
+}
+.product-search input,
+.product-search input:focus {
+  min-height: 46px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+::-webkit-search-cancel-button {
+  filter: grayscale(1);
+}
+.product-search [role='listbox'] {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--color-line),
+    0 26px 50px -20px rgb(var(--rgb-shadow) / 0.5);
+}
+.product-search [role='option'] {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.product-search [role='option']:hover {
+  background: var(--tint-light);
+}
+.product-search [role='option'][aria-selected='true'] {
+  background: var(--tint-strong);
+}
+@container (max-width: 400px) {
+  .product-search {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

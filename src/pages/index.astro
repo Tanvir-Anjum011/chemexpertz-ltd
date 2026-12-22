@@ -7,15 +7,16 @@ import Products from '../components/sections/Products.astro';
 import Services from '../components/sections/Services.astro';
 import { company } from '../config/company';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getIngredients, getProductGroups } from '../lib/content';
+import { getIngredients, getProductGroups, getProductNames } from '../lib/content';
 import { featuredIngredients } from '../lib/products';
 
 const products = await getIngredients();
 const groups = await getProductGroups();
+const total = (await getProductNames()).length;
 ---
 
 <BaseLayout title={`${company.name} | Specialty chemicals distributor in Bangladesh`}>
-  <Hero featured={featuredIngredients(products)} />
+  <Hero featured={featuredIngredients(products)} ingredientCount={products.length} total={total} />
   <Partners />
   <About />
   <Products products={products} groups={groups} />

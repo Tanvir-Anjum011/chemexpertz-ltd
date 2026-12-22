@@ -14,6 +14,7 @@ Keep it short: one line per item, newest last. Dates are YYYY-MM-DD.
 - [x] Tech stack chosen: Astro, TypeScript, plain CSS, Node server, Resend (2026-12-22)
 - [x] Version 1 of the real site built from the prototype: home page, 64 product pages, inquiry form, tests, security headers, documents (2026-12-23)
 - [x] First owner changes: headline in two lines, partners heading centred, animated world map, orange navigation bar (2026-12-23)
+- [x] Ten usability improvements: hero search, 88 product pages, several products per inquiry, fuller form, phone bar, folded groups, About in the menu, no "Step" labels, no repeated picture or slogan, larger small text (2026-12-23)
 
 ## In progress
 - [ ] Owner reviews version 1 (`npm run dev`) and lists the changes wanted
@@ -35,3 +36,5 @@ Keep it short: one line per item, newest last. Dates are YYYY-MM-DD.
 - "Leading" distributor is now used at the owner's request; have something to support it before launch.
 - Which hosting was bought with the domain, and does it run Node.js?
 - Which address should receive inquiries: elite@chemexpertz.com?
+- Does the Managing Director's message stay in the hero, or move to About? It competes with the headline.
+- Are the two mobile numbers on WhatsApp? A WhatsApp button could then be added.

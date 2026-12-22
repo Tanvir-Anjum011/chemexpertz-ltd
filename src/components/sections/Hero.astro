@@ -4,6 +4,7 @@ import { getImage } from 'astro:assets';
 import directorPhoto from '../../assets/images/managing-director.jpg';
 import { company } from '../../config/company';
 import { productCode, type NumberedIngredient } from '../../lib/products';
+import ProductSearch from '../products/ProductSearch.astro';
 import Vial from '../products/Vial.astro';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
@@ -11,8 +12,11 @@ import MotionToggle from '../ui/MotionToggle.astro';
 
 interface Props {
   featured: NumberedIngredient[];
+  ingredientCount: number;
+  /** All products, including packaging, dairy and textile. */
+  total: number;
 }
-const { featured } = Astro.props;
+const { featured, ingredientCount, total } = Astro.props;
 const first = featured[0]!;
 const photo = await getImage({ src: directorPhoto, format: 'webp' });
 // Spaces that never break, so the name stays together inside the message.
@@ -55,10 +59,13 @@ const facts = [
           </>
         ))}
       </h1>
-      <p class="hero-lead">{company.tagline}.</p>
+      <p class="hero-lead">
+        {ingredientCount} pharmaceutical ingredients, plus packaging materials, dairy ingredients
+        and textile chemicals. Samples available before purchase.
+      </p>
+      <ProductSearch total={total} />
       <div class="hero-actions">
-        <Button text="Explore our services" tone="dark" href="#services" />
-        <Button text="Our products" href="#products" />
+        <Button text="Explore our services" href="#services" />
       </div>
     </div>
 

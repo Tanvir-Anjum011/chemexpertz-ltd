@@ -1,0 +1,30 @@
+---
+/** Adds a product to the visitor's inquiry, or takes it out. Behaviour: src/scripts/inquiry-bar.ts. */
+import Icon from './Icon.astro';
+
+interface Props {
+  product: string;
+  /** "icon" for lists, "text" for a full button. */
+  look: 'icon' | 'text';
+}
+const { product, look } = Astro.props;
+---
+
+<button
+  class:list={['inquiry-toggle', look === 'text' ? 'btn' : 'inquiry-toggle--icon']}
+  type="button"
+  aria-pressed="false"
+  data-inquiry-toggle={product}
+>
+  <span class="inquiry-toggle-mark">
+    <Icon name="plus" size={12} />
+    <Icon name="check" size={14} />
+  </span>
+  <span class:list={[look === 'icon' && 'visually-hidden']}>
+    <span class="inquiry-toggle-add">Add to inquiry</span>
+    <span class="inquiry-toggle-added">Added to inquiry</span>
+  </span>
+  <span class="visually-hidden" data-inquiry-name>
+    : {product}
+  </span>
+</button>

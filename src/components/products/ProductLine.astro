@@ -1,6 +1,6 @@
 ---
 /** The vials that ride a slow conveyor. Movement: src/scripts/product-line.ts. */
-import { productCode, type NumberedIngredient } from '../../lib/products';
+import { productCode, productPath, type NumberedIngredient } from '../../lib/products';
 import Icon from '../ui/Icon.astro';
 import MotionToggle from '../ui/MotionToggle.astro';
 import Vial from './Vial.astro';
@@ -32,6 +32,11 @@ const { products } = Astro.props;
             type="button"
             aria-pressed={index === 0 ? 'true' : 'false'}
             tabindex={index === 0 ? 0 : -1}
+            data-code={productCode(product)}
+            data-name={product.name}
+            data-path={productPath(product.id)}
+            data-monograph={product.monograph}
+            data-origin={product.origin}
           >
             <span class="line-vial">
               <span class="line-glow" aria-hidden="true" />

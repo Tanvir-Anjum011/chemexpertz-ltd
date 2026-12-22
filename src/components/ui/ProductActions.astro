@@ -1,0 +1,33 @@
+---
+/** The three things a buyer can do with a product. */
+import Button from './Button.astro';
+import InquiryToggle from './InquiryToggle.astro';
+
+interface Props {
+  product: string;
+  /** Links from product pages carry the product to the form in the address. */
+  fromProductPage?: boolean;
+}
+const { product, fromProductPage = false } = Astro.props;
+const link = (request: 'sample' | 'details') =>
+  fromProductPage ? `/?${new URLSearchParams({ product, request })}#contact` : '#contact';
+---
+
+<div class="product-actions">
+  <InquiryToggle product={product} look="text" />
+  <Button
+    text="Request a sample"
+    href={link('sample')}
+    data-request="sample"
+    data-product={product}
+    aria-label={`Request a sample of ${product}`}
+  />
+  <Button
+    text="Request details"
+    tone="dark"
+    href={link('details')}
+    data-request="details"
+    data-product={product}
+    aria-label={`Request details for ${product}`}
+  />
+</div>

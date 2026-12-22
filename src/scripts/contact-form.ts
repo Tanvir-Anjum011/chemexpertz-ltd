@@ -1,8 +1,17 @@
 /**
- * Contact form: fills in the chosen product, shows errors next to their fields and sends the
+ * Inquiry form: lists the chosen products, shows errors next to their fields and sends the
  * inquiry. Success is shown only when the server confirms it.
  */
-import { find } from './dom';
+import { MAX_PRODUCTS } from '../lib/inquiry-options';
+import { find, findAll } from './dom';
+import {
+  addToInquiry,
+  clearInquiry,
+  inquiryItems,
+  onInquiryChange,
+  removeFromInquiry,
+  setQuantity,
+} from './inquiry-list';
 
 interface Answer {
   sent: boolean;
@@ -14,29 +23,90 @@ const form = find<HTMLFormElement>('#contact-form');
 const panel = find('.contact-form-panel');
 const status = find('#form-status');
 const submit = find<HTMLButtonElement>('button[type="submit"]', form);
-const product = find<HTMLSelectElement>('[name="product"]', form);
+const list = find('#inquiry-list');
+const row = find<HTMLTemplateElement>('#inquiry-row');
+const product = find<HTMLSelectElement>('#inquiry-product');
+const quantity = find<HTMLInputElement>('#inquiry-quantity');
+const samples = find<HTMLInputElement>('[name="samples"]', form);
 const message = find<HTMLTextAreaElement>('[name="message"]', form);
-const fields = ['name', 'company', 'email', 'product', 'message'];
-const field = (name: string) => find<HTMLInputElement>(`[name="${name}"]`, form);
 
+/** Each field that can have an error, in the order of the form. */
+const fields = ['name', 'company', 'email', 'phone', 'products', 'country', 'message'];
+const field = (name: string) =>
+  name === 'products' ? product : find<HTMLInputElement>(`[name="${name}"]`, form);
+
+const knownProducts = new Set([...product.options].map((option) => option.value).filter(Boolean));
 let suggestedMessage = '';
 
-/** Selects a product and suggests a message, without touching anything the visitor typed. */
-function fillIn(productName: string, request: string | undefined) {
-  const known = [...product.options].some((option) => option.value === productName);
-  if (!known) return;
-  product.value = productName;
-  if (!message.value.trim() || message.value === suggestedMessage) {
-    suggestedMessage =
-      request === 'sample'
-        ? `I'd like to request a sample of ${productName}.`
-        : `Please share specifications and availability for ${productName}.`;
-    message.value = suggestedMessage;
+/* the list of chosen products */
+
+function createRow(name: string, amount: string) {
+  const item = (row.content.cloneNode(true) as DocumentFragment).firstElementChild as HTMLElement;
+  const amountField = find<HTMLInputElement>('[name="quantity"]', item);
+  const remove = find('.inquiry-remove', item);
+  item.dataset.product = name;
+  find<HTMLInputElement>('[name="product"]', item).value = name;
+  find('.inquiry-row-name', item).textContent = name;
+  amountField.value = amount;
+  amountField.setAttribute('aria-label', `Quantity of ${name}`);
+  amountField.addEventListener('input', () => setQuantity(name, amountField.value));
+  remove.setAttribute('aria-label', `Remove ${name}`);
+  remove.addEventListener('click', () => {
+    removeFromInquiry(name);
+    product.focus();
+  });
+  return item;
+}
+
+/** Adds and removes only what changed, so typed quantities stay in place. */
+function updateList() {
+  const items = inquiryItems().filter((item) => knownProducts.has(item.name));
+  const names = new Set(items.map((item) => item.name));
+  const rows = findAll('li', list);
+  for (const old of rows) if (!names.has(old.dataset.product ?? '')) old.remove();
+  const present = new Set(rows.map((old) => old.dataset.product));
+  for (const { name, quantity: amount } of items) {
+    if (!present.has(name)) list.append(createRow(name, amount));
+  }
+}
+
+function addChosen() {
+  if (!product.value) {
+    product.focus();
+    return;
+  }
+  if (!addToInquiry(product.value, quantity.value)) {
+    showErrors({ products: `Please choose up to ${MAX_PRODUCTS} products.` });
+    return;
+  }
+  product.value = '';
+  quantity.value = '';
+  product.focus();
+}
+
+/* requests that start elsewhere on the site */
+
+function suggestMessage(text: string) {
+  if (message.value.trim() && message.value !== suggestedMessage) return;
+  suggestedMessage = text;
+  message.value = text;
+}
+
+/** Prepares the form for a button such as "Request a sample", without touching typed text. */
+function prepare(request: string | undefined, productName: string | undefined) {
+  if (productName && knownProducts.has(productName)) addToInquiry(productName);
+  if (request === 'sample') samples.checked = true;
+  if (request === 'details') suggestMessage('Please share specifications and availability.');
+  if (request === 'search') {
+    const searched = find<HTMLInputElement>('#catalogue-search').value.trim();
+    if (searched) suggestMessage(`I am looking for: ${searched}`);
   }
   panel.classList.remove('is-highlighted');
   void panel.offsetWidth;
   panel.classList.add('is-highlighted');
 }
+
+/* checking and sending */
 
 function showErrors(errors: Record<string, string>) {
   for (const name of fields) {
@@ -86,15 +156,18 @@ form.addEventListener('submit', async (event) => {
   }
 
   submit.setAttribute('aria-disabled', 'true');
-  showStatus('Sending your message…', false);
+  showStatus('Sending your inquiry…', false);
   try {
     const answer = await send();
     showErrors(answer.errors ?? {});
     showStatus(answer.message, !answer.sent);
-    if (answer.sent) form.reset();
+    if (answer.sent) {
+      form.reset();
+      clearInquiry();
+    }
   } catch {
     showStatus(
-      'We could not confirm that your message was sent. Please check your connection and try again.',
+      'We could not confirm that your inquiry was sent. Please check your connection and try again.',
       true,
     );
   } finally {
@@ -106,15 +179,22 @@ form.addEventListener('input', (event) => {
   const changed = event.target as HTMLInputElement;
   if (changed.getAttribute('aria-invalid') !== 'true') return;
   changed.removeAttribute('aria-invalid');
-  find(`#error-${changed.name}`, form).textContent = '';
+  const name = changed.id === product.id ? 'products' : changed.name;
+  find(`#error-${name}`, form).textContent = '';
 });
 
+find('#inquiry-add').addEventListener('click', addChosen);
 document.addEventListener('click', (event) => {
   const link = (event.target as Element).closest<HTMLElement>('[data-request]');
-  if (link?.dataset.product) fillIn(link.dataset.product, link.dataset.request);
+  if (link) prepare(link.dataset.request, link.dataset.product);
 });
+onInquiryChange(updateList);
+updateList();
 
-// Product pages link here with the product in the address.
+// Product pages link here with the product in the address. Clean the address afterwards, so
+// reloading the page does not add a removed product again.
 const query = new URLSearchParams(location.search);
-const requested = query.get('product');
-if (requested) fillIn(requested, query.get('request') ?? undefined);
+if (query.has('request')) {
+  prepare(query.get('request') ?? undefined, query.get('product') ?? undefined);
+  history.replaceState(null, '', location.pathname + location.hash);
+}

@@ -6,6 +6,7 @@
 @import './vial.css';
 @import './navigation.css';
 @import './hero.css';
+@import './product-search.css';
 @import './partners.css';
 @import './about.css';
 @import './products.css';
@@ -14,5 +15,6 @@
 @import './world-map.css';
 @import './contact.css';
 @import './footer.css';
+@import './inquiry.css';
 @import './product-page.css';
 @import './surfaces.css';

@@ -47,11 +47,13 @@ components → finished HTML in `dist/`.
 
 ## How an inquiry travels
 
-1. `src/scripts/contact-form.ts` does quick checks and sends the form.
-2. Astro refuses forms from other websites and bodies over 64 KB.
-3. `src/server/inquiry/handle.ts` checks the bot trap, validates every field and applies the limits.
-4. `email.ts` sends plain text through Resend.
-5. The visitor sees success only when Resend confirmed it. Nothing is stored on the server.
+1. Chosen products wait in `src/scripts/inquiry-list.ts`. They stay in the visitor's browser tab and
+   disappear when it closes.
+2. `src/scripts/contact-form.ts` lists them, does quick checks and sends the form.
+3. Astro refuses forms from other websites and bodies over 64 KB.
+4. `src/server/inquiry/handle.ts` checks the bot trap, validates every field and applies the limits.
+5. `email.ts` sends plain text through Resend.
+6. The visitor sees success only when Resend confirmed it. Nothing is stored on the server.
 
 ## Rules for new code
 

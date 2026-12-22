@@ -1,0 +1,215 @@
+/* choosing products: the buttons that add one, and the bar that follows the visitor */
+.inquiry-toggle {
+  --mark: var(--color-ink);
+}
+.inquiry-toggle[aria-pressed='false'] :is(.inquiry-toggle-added, .inquiry-toggle-mark svg + svg),
+.inquiry-toggle[aria-pressed='true']
+  :is(.inquiry-toggle-add, .inquiry-toggle-mark svg:first-child) {
+  display: none;
+}
+.inquiry-toggle-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.btn.inquiry-toggle {
+  gap: 9px;
+}
+.btn.inquiry-toggle[aria-pressed='true'] {
+  --bb: linear-gradient(var(--tint-strong), var(--tint-strong));
+  box-shadow: inset 0 0 0 1.5px var(--color-accent-deep);
+}
+.inquiry-toggle--icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--color-accent-text);
+  cursor: pointer;
+}
+.inquiry-toggle--icon .inquiry-toggle-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--tint-light);
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.inquiry-toggle--icon:hover .inquiry-toggle-mark {
+  background: var(--tint-strong);
+  transform: scale(1.08);
+}
+.inquiry-toggle--icon[aria-pressed='true'] .inquiry-toggle-mark {
+  background: var(--color-deep);
+  color: #fff;
+}
+@media (scripting: none) {
+  .inquiry-toggle,
+  .inquiry-add {
+    display: none !important;
+  }
+}
+
+.inquiry-bar {
+  position: fixed;
+  z-index: 25;
+  left: 50%;
+  bottom: calc(var(--frame) + 8px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--color-line),
+    0 24px 50px -18px rgb(var(--rgb-shadow) / 0.6);
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  transition:
+    opacity 0.25s,
+    transform 0.35s cubic-bezier(0.3, 1.3, 0.5, 1),
+    visibility 0s 0.35s;
+}
+.inquiry-bar.is-visible {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+}
+.inquiry-bar-count {
+  padding: 0 10px 0 14px;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.inquiry-bar-call {
+  display: none;
+}
+@media (max-width: 900px) {
+  html {
+    scroll-padding-bottom: 120px;
+  }
+  .inquiry-bar {
+    left: calc(var(--frame) + 4px);
+    right: calc(var(--frame) + 4px);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    transform: translateY(16px);
+  }
+  .inquiry-bar.is-visible {
+    transform: none;
+  }
+  .inquiry-bar-count {
+    grid-column: 1/-1;
+    padding: 2px 6px 0;
+    text-align: center;
+  }
+  .inquiry-bar-call {
+    display: inline-flex;
+  }
+  /* two floating controls would cover the page: the bar takes the place of "back to top" */
+  body:has(.inquiry-bar.is-visible) .to-top {
+    display: none;
+  }
+}
+
+/* products inside the form */
+.inquiry-products {
+  display: grid;
+  gap: 12px;
+  margin: 4px 0;
+  padding: 16px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--surface-inset);
+  box-shadow: var(--shadow-inset);
+}
+.inquiry-products legend {
+  float: left;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-accent-text);
+}
+.inquiry-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+}
+.inquiry-products :is(input, select) {
+  background: #fff;
+}
+.inquiry-add {
+  gap: 9px;
+  min-height: 48px;
+  margin-top: 29px;
+}
+.inquiry-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.inquiry-list:empty {
+  display: none;
+}
+.inquiry-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 14px;
+  border-radius: 14px;
+  background: #fff;
+}
+.inquiry-row-name {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.inquiry-remove {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+.inquiry-remove:hover {
+  background: var(--tint-light);
+  color: var(--color-ink);
+}
+@media (max-width: 560px) {
+  .inquiry-line {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .inquiry-add {
+    width: 100%;
+    margin-top: 0;
+  }
+  .inquiry-list li {
+    grid-template-columns: minmax(0, 1fr) 44px;
+    padding: 6px 6px 10px 12px;
+  }
+  .inquiry-list li input[name='quantity'] {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}

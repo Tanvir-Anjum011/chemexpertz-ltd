@@ -1,6 +1,10 @@
+/* jump past the empty space above the form */
+#contact {
+  scroll-margin-top: calc(-1 * clamp(40px, 6vw, 90px));
+}
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   gap: 14px;
   align-items: stretch;
 }
@@ -33,9 +37,6 @@
   width: min(250px, 58%);
   height: auto;
   pointer-events: none;
-}
-.contact-info .section-label {
-  color: var(--color-ink);
 }
 .contact-address {
   display: grid;
@@ -87,10 +88,10 @@
       0 24px 50px -34px rgb(var(--rgb-shadow) / 0.45);
   }
 }
-.contact-info p:not(.section-label) {
-  margin-top: 14px;
-  max-width: 30em;
-  color: color-mix(in srgb, var(--color-ink) 82%, transparent);
+.contact-intro {
+  margin: 14px 0 26px;
+  max-width: 36em;
+  color: var(--color-muted);
 }
 
 .contact-form {
@@ -133,6 +134,21 @@ textarea:focus {
   border-color: var(--color-accent-deep);
   box-shadow: 0 0 0 4px rgb(var(--rgb-accent) / 0.25);
 }
+/* a tick box with its text beside it, as tall as the field next to it */
+.checkbox {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  align-self: end;
+  min-height: 48px;
+  cursor: pointer;
+}
+.checkbox input {
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  accent-color: var(--color-accent-deep);
+}
 textarea {
   min-height: 120px;
   resize: vertical;
@@ -146,7 +162,7 @@ textarea {
 .form-status.is-error {
   color: var(--color-error);
 }
-input[aria-invalid='true'] {
+:is(input, select, textarea)[aria-invalid='true'] {
   border-color: var(--color-error);
   box-shadow: 0 0 0 4px rgb(163 52 31/0.14);
 }

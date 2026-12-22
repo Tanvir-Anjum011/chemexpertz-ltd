@@ -1,20 +1,38 @@
 ---
-/** One page per ingredient, made from src/content/ingredients.yaml. */
+/** One page per product, made from the files in src/content/. */
 import Vial from '../../components/products/Vial.astro';
-import Button from '../../components/ui/Button.astro';
+import LoopingClip from '../../components/ui/LoopingClip.astro';
+import ProductActions from '../../components/ui/ProductActions.astro';
 import { company } from '../../config/company';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getIngredients } from '../../lib/content';
+import { getProductPages } from '../../lib/content';
 import { NOT_STATED, productCode } from '../../lib/products';
 
 export async function getStaticPaths() {
-  const products = await getIngredients();
-  return products.map((product) => ({ params: { id: product.id }, props: { product } }));
+  const pages = await getProductPages();
+  return pages.map((page) => ({ params: { id: page.id }, props: { page } }));
 }
 
-const { product } = Astro.props;
-const request = (kind: 'sample' | 'details') =>
-  `/?${new URLSearchParams({ product: product.name, request: kind })}#contact`;
+const { page } = Astro.props;
+const product =
+  page.kind === 'ingredient'
+    ? {
+        name: page.ingredient.name,
+        label: productCode(page.ingredient),
+        facts: [
+          { name: 'Monograph', value: page.ingredient.monograph ?? NOT_STATED },
+          { name: 'Origin', value: page.ingredient.origin ?? NOT_STATED },
+        ],
+      }
+    : {
+        name: page.name,
+        label: page.group.filter,
+        facts: [
+          { name: 'Product group', value: page.group.name },
+          { name: 'Origin', value: page.group.origin },
+        ],
+      };
+const facts = [...product.facts, { name: 'Samples', value: 'Available before purchase' }];
 ---
 
 <BaseLayout
@@ -23,37 +41,32 @@ const request = (kind: 'sample' | 'details') =>
 >
   <section class="section product-page">
     <div class="container product-page-grid">
-      <div class="product-page-vial">
-        <Vial product={product} />
-      </div>
+      {page.kind === 'ingredient' ? (
+        <div class="product-page-vial">
+          <Vial product={page.ingredient} />
+        </div>
+      ) : (
+        <LoopingClip name={page.group.media} class="product-page-clip" />
+      )}
       <div>
         <p class="mono product-page-back">
           <a href="/#catalogue">All products</a>
         </p>
-        <p class="section-label mono">{productCode(product)}</p>
+        <p class="section-label mono">{product.label}</p>
         <h1>{product.name}</h1>
         <dl class="product-facts">
-          <div>
-            <dt class="mono">Monograph</dt>
-            <dd>{product.monograph ?? NOT_STATED}</dd>
-          </div>
-          <div>
-            <dt class="mono">Origin</dt>
-            <dd>{product.origin ?? NOT_STATED}</dd>
-          </div>
-          <div>
-            <dt class="mono">Samples</dt>
-            <dd>Available before purchase</dd>
-          </div>
+          {facts.map((fact) => (
+            <div>
+              <dt class="mono">{fact.name}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
         </dl>
-        <div class="product-page-actions">
-          <Button text="Request details" tone="dark" href={request('details')} />
-          <Button text="Request a sample" href={request('sample')} />
-        </div>
+        <ProductActions product={product.name} fromProductPage />
         <p class="disclaimer">
           For B2B professional use. This entry does not confirm availability. Specifications,
           documentation, supply terms, and regulatory suitability require product-specific and
-          supplier-specific confirmation. The vial is an illustration.
+          supplier-specific confirmation. The picture is an illustration.
         </p>
       </div>
     </div>

@@ -11,6 +11,19 @@ import { validateInquiry } from '../../src/server/inquiry/validate';
 const PRODUCTS = ['Nystatin', 'Milk Fat'];
 const settings = { apiKey: 'test-key', from: 'site@example.test', to: 'office@example.test' };
 
+type Line = [product: string, quantity: string];
+
+/** Adds the product lines the way the browser sends them: one pair of fields for each. */
+function withProducts(form: FormData, lines: Line[]) {
+  form.delete('product');
+  form.delete('quantity');
+  for (const [product, quantity] of lines) {
+    form.append('product', product);
+    form.append('quantity', quantity);
+  }
+  return form;
+}
+
 function formWith(changes: Record<string, string> = {}) {
   const form = new FormData();
   const values = {
@@ -53,14 +66,70 @@ describe('validation', () => {
   });
 
   it('rejects a product that is not in the list', () => {
-    const result = validateInquiry(formWith({ product: 'Something else' }), PRODUCTS);
-    expect(result).toMatchObject({ ok: false, errors: { product: expect.any(String) } });
+    const lines: Line[] = [
+      ['Nystatin', ''],
+      ['Something else', ''],
+    ];
+    const result = validateInquiry(withProducts(formWith(), lines), PRODUCTS);
+    expect(result).toMatchObject({ ok: false, errors: { products: expect.any(String) } });
   });
+
+  it('keeps each quantity with its product, drops empty lines and joins repeats', () => {
+    const lines: Line[] = [
+      ['', ''],
+      ['Milk Fat', '2 tonnes'],
+      ['Nystatin', ''],
+      ['Nystatin', '25 kg'],
+    ];
+    expect(validateInquiry(withProducts(formWith(), lines), PRODUCTS)).toMatchObject({
+      ok: true,
+      inquiry: {
+        products: [
+          { name: 'Milk Fat', quantity: '2 tonnes' },
+          { name: 'Nystatin', quantity: '25 kg' },
+        ],
+      },
+    });
+  });
+
+  it('allows no product, and calls a quantity without a product "Other"', () => {
+    expect(validateInquiry(withProducts(formWith(), [['', '']]), PRODUCTS)).toMatchObject({
+      inquiry: { products: [] },
+    });
+    expect(validateInquiry(withProducts(formWith(), [['', '5 kg']]), PRODUCTS)).toMatchObject({
+      inquiry: { products: [{ name: 'Other', quantity: '5 kg' }] },
+    });
+  });
+
+  it('limits the number of products', () => {
+    const names = Array.from({ length: 21 }, (_, index) => `Product ${index}`);
+    const form = withProducts(
+      formWith(),
+      names.map((name): Line => [name, '']),
+    );
+    expect(validateInquiry(form, names)).toMatchObject({
+      ok: false,
+      errors: { products: 'Please choose up to 20 products.' },
+    });
+  });
+
+  it.each(['+880 1711 267758', '(02) 9876-5432', '', '01711267758'])(
+    'accepts phone "%s"',
+    (phone) => expect(validateInquiry(formWith({ phone }), PRODUCTS).ok).toBe(true),
+  );
+
+  it.each(['call me', '12', '<b>123456</b>'])('rejects phone "%s"', (phone) =>
+    expect(validateInquiry(formWith({ phone }), PRODUCTS)).toMatchObject({
+      errors: { phone: 'Please check the phone number.' },
+    }),
+  );
 
   it.each([
     ['name', 101],
     ['company', 151],
     ['message', 3001],
+    ['quantity', 61],
+    ['country', 81],
   ])('rejects a %s that is too long', (field, length) => {
     const result = validateInquiry(formWith({ [field]: 'x'.repeat(length) }), PRODUCTS);
     expect(result.ok).toBe(false);
@@ -136,9 +205,25 @@ describe('email', () => {
     name: 'Test Person',
     company: '',
     email: 'person@example.test',
-    product: 'Nystatin',
+    phone: '+880 1711 000000',
+    products: [
+      { name: 'Nystatin', quantity: '25 kg' },
+      { name: 'Milk Fat', quantity: '' },
+    ],
+    samples: true,
+    country: 'Bangladesh',
     message: '<script>alert(1)</script>',
   };
+
+  it('lists every detail needed for a quotation', () => {
+    const { subject, text } = buildEmail(inquiry, settings);
+    expect(subject).toBe('Website inquiry: Nystatin and 1 more (Test Person)');
+    expect(text).toContain('- Nystatin: 25 kg');
+    expect(text).toContain('- Milk Fat: quantity not given');
+    expect(text).toContain('Samples requested: Yes');
+    expect(text).toContain('Destination country: Bangladesh');
+    expect(buildEmail({ ...inquiry, products: [] }, settings).subject).toContain('General inquiry');
+  });
 
   it('is plain text and answers go to the visitor', () => {
     const email = buildEmail(inquiry, settings);

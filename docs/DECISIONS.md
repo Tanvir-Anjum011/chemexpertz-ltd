@@ -58,3 +58,11 @@ Add new ones at the bottom: date, decision, reason.
 20. **2026-12-23 — The worldwide picture is an animated map.** Drawn from
     Natural Earth data (public domain), with routes from Dhaka to the 16
     countries of the company profile. It replaces the profile's stock map.
+21. **2026-12-23 — Buyers find products first.** The hero has a product
+    search as its main action, and every product name opens its own page.
+22. **2026-12-23 — "Send an inquiry" replaces "Book a meeting".** The form
+    has no date or time. One inquiry can hold up to 20 products, each with a
+    quantity, plus phone, destination country and a wish for samples.
+23. **2026-12-23 — Phones get a bottom bar (Call, Send inquiry)** and folded
+    product groups. Footer contact details are left out on the phone home
+    page, because the contact section above shows them.

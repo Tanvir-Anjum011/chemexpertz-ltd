@@ -21,7 +21,7 @@ The `--rgb-…` tokens repeat four colours as numbers for transparent shades. Ch
 ## Type
 
 Inter Tight for headlines and text; DM Mono in capitals for labels, codes and buttons. Both are served
-from our own site.
+from our own site. The smallest text is 13px.
 
 ## Shape
 
@@ -29,7 +29,7 @@ Large cards use `--radius-card`, `--surface-card` and `--shadow-card`. Inset are
 
 ## Components
 
-`Button` (light or dark), `Icon`, `MotionToggle`, `LoopingClip`, `Vial`. Use these before making new ones.
+`Button` (light or dark), `Icon`, `MotionToggle`, `LoopingClip`, `Vial`, `InquiryToggle`, `ProductActions`. Use these before making new ones.
 
 ## Motion
 

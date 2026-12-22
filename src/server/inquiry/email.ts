@@ -1,5 +1,6 @@
 /** Sends an inquiry to the company through Resend (https://resend.com/docs/api-reference). */
-import type { Inquiry } from './validate';
+import { GENERAL_INQUIRY } from '../../lib/inquiry-options';
+import type { Inquiry, InquiryProduct } from './validate';
 
 export interface EmailSettings {
   apiKey: string;
@@ -10,18 +11,33 @@ export interface EmailSettings {
 const RESEND_URL = 'https://api.resend.com/emails';
 const TIMEOUT_MS = 10_000;
 
+/** "Nystatin", or "Nystatin and 2 more". */
+function summarise(products: InquiryProduct[]) {
+  const [first, ...others] = products;
+  if (!first) return GENERAL_INQUIRY;
+  return others.length ? `${first.name} and ${others.length} more` : first.name;
+}
+
 /** Plain text only: whatever a visitor types can never run as code in the mail program. */
 export function buildEmail(inquiry: Inquiry, settings: Pick<EmailSettings, 'from' | 'to'>) {
+  const products = inquiry.products.map(
+    ({ name, quantity }) => `- ${name}: ${quantity || 'quantity not given'}`,
+  );
   return {
     from: settings.from,
     to: [settings.to],
     reply_to: inquiry.email,
-    subject: `Website inquiry: ${inquiry.product} (${inquiry.name})`,
+    subject: `Website inquiry: ${summarise(inquiry.products)} (${inquiry.name})`,
     text: [
       `Name: ${inquiry.name}`,
       `Company: ${inquiry.company || 'Not given'}`,
       `Email: ${inquiry.email}`,
-      `Product: ${inquiry.product}`,
+      `Phone: ${inquiry.phone || 'Not given'}`,
+      `Destination country: ${inquiry.country || 'Not given'}`,
+      `Samples requested: ${inquiry.samples ? 'Yes' : 'No'}`,
+      '',
+      'Products:',
+      ...(products.length ? products : [GENERAL_INQUIRY]),
       '',
       'Message:',
       inquiry.message || 'No message',

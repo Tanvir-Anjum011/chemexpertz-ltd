@@ -53,11 +53,12 @@
 .product-facts dd {
   margin: 4px 0 0;
 }
-.product-page-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+.product-page .product-actions {
+  justify-content: flex-start;
   margin-bottom: 28px;
+}
+.product-page-clip {
+  aspect-ratio: 4/3;
 }
 .message-page p {
   max-width: 34em;

@@ -6,7 +6,7 @@ const PORT = 4399;
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
-  workers: 4,
+  workers: 6,
   reporter: 'list',
   use: { baseURL: `http://localhost:${PORT}`, channel: 'chrome' },
   webServer: {

@@ -1,0 +1,21 @@
+---
+/**
+ * The bar at the bottom of the screen. On phones it offers a call and the inquiry form; on
+ * larger screens it appears once products are chosen. Behaviour: src/scripts/inquiry-bar.ts.
+ */
+import { company } from '../../config/company';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+
+const phone = company.phones[0];
+---
+
+<div class="inquiry-bar" id="inquiry-bar" role="region" aria-label="Your inquiry">
+  <p class="inquiry-bar-count" hidden></p>
+  <a class="btn btn--white inquiry-bar-call" href={phone.href} aria-label={`Call ${phone.label}`}>
+    <Icon name="phone" />
+    Call
+  </a>
+  <Button text="Send inquiry" tone="dark" href="/#contact" />
+</div>
+<p class="visually-hidden" id="inquiry-announcement" aria-live="polite"></p>

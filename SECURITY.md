@@ -22,6 +22,9 @@ The safest part is what does not exist: no database, no logins, no admin page, n
 | Site shown inside another site                    | `frame-ancestors 'none'`                                                                   | `security.spec.ts`         |
 | Database injection, fake payments, login guessing | Not possible: these features do not exist                                                  |                            |
 
+The products a visitor chooses are kept in the browser tab only (`sessionStorage`): names and quantities,
+no personal details. The server accepts at most 20 of them, and only names from our own list.
+
 Headers are set in `server/security-headers.mjs` for every response. Visitors' details are never logged
 or stored on the server.
 
