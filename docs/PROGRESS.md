@@ -13,7 +13,7 @@ Keep it short: one line per item, newest last. Dates are YYYY-MM-DD.
 - [x] chemexpertz-assets/ (profile, leaflet, video) kept on the Mac only and ignored by Git (2026-12-22)
 
 ## In progress
-- [ ] Final HTML prototype (local only, never pushed). 2026-12-22: brand orange #F15A24 palette and company profile content applied
+- [ ] Final HTML prototype (local only, never pushed). 2026-12-22: brand orange #FB8136, company profile content, FAQ removed, hero told as a short film in code (stand-in for the AI video in decision 7; Higgsfield had 0 credits)
 
 ## Next
 - [ ] Meet the chairman and MD with the prototype; collect corrections and missing facts
