@@ -1,13 +1,10 @@
 ---
-import { getImage } from 'astro:assets';
-import map from '../../assets/images/world-map.webp';
-import { company } from '../../config/company';
 import { getServices } from '../../lib/content';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
+import WorldMap from './WorldMap.astro';
 
 const services = await getServices();
-const mapImage = await getImage({ src: map, format: 'webp', quality: 60 });
 ---
 
 <section class="panel services-panel" id="services" aria-labelledby="services-title">
@@ -57,23 +54,6 @@ const mapImage = await getImage({ src: map, format: 'webp', quality: 60 });
         </article>
       ))}
     </div>
-    <div class="worldwide">
-      <p class="mono">We are worldwide</p>
-      <div class="worldwide-map">
-        <img
-          src={mapImage.src}
-          alt=""
-          width={map.width}
-          height={map.height}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <ul>
-        {company.countries.map((country) => (
-          <li>{country}</li>
-        ))}
-      </ul>
-    </div>
+    <WorldMap />
   </div>
 </section>

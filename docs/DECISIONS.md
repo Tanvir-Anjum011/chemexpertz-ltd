@@ -52,3 +52,9 @@ Add new ones at the bottom: date, decision, reason.
     Actions.** It also works when JavaScript is off.
 18. **2026-12-23 — Build first, refine later.** Version 1 follows the
     prototype; design changes now happen in the real site.
+19. **2026-12-23 — The navigation bar is orange #F36F21.** Chosen by the
+    owner. The logo keeps its official colours on a white plate, because it
+    would disappear on the orange. The brand colour elsewhere stays #FB8136.
+20. **2026-12-23 — The worldwide picture is an animated map.** Drawn from
+    Natural Earth data (public domain), with routes from Dhaka to the 16
+    countries of the company profile. It replaces the profile's stock map.

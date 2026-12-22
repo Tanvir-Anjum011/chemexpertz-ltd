@@ -1,0 +1,44 @@
+---
+/** Animated map: routes from Dhaka to each country in turn. Movement: src/scripts/world-map.ts. */
+import { company } from '../../config/company';
+import { DHAKA, MAP_HEIGHT, MAP_WIDTH, project, routeTo } from '../../lib/world-map';
+import MotionToggle from '../ui/MotionToggle.astro';
+
+const routes = company.countries.map(routeTo);
+const dhaka = project(DHAKA);
+---
+
+<div class="worldwide" id="world-map">
+  <p class="mono">We are worldwide</p>
+  <div class="map-panel">
+    <div class="map-canvas" aria-hidden="true">
+      <div class="map-land"></div>
+      <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}>
+        {routes.map((route) => (
+          <g class="map-route">
+            <path class="map-line" d={route.path} pathLength="1" />
+            <path class="map-pulse" d={route.path} pathLength="1" />
+            <circle class="map-ring" cx={route.end.x} cy={route.end.y} r="9" />
+            <circle class="map-point" cx={route.end.x} cy={route.end.y} r="3.6" />
+          </g>
+        ))}
+        <circle class="map-home-ring" cx={dhaka.x} cy={dhaka.y} r="16"></circle>
+        <circle class="map-home" cx={dhaka.x} cy={dhaka.y} r="6"></circle>
+      </svg>
+    </div>
+    <p class="map-caption mono" aria-hidden="true">
+      <span>Dhaka</span>
+      <span class="map-caption-country"></span>
+    </p>
+    <MotionToggle class="map-toggle" subject="world map" />
+  </div>
+  <ul>
+    {company.countries.map((country) => (
+      <li>{country}</li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  import '../../scripts/world-map';
+</script>

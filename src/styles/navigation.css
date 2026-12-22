@@ -11,11 +11,7 @@
   gap: 16px;
   padding: 14px clamp(14px, 2vw, 24px);
   border-radius: clamp(20px, 2.4vw, 32px) clamp(20px, 2.4vw, 32px) 18px 18px;
-  background:
-    linear-gradient(180deg, rgb(255 255 255/0.38), rgb(255 255 255/0.06) 62%, rgb(255 255 255/0)),
-    color-mix(in srgb, var(--color-nav) 90%, transparent);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  backdrop-filter: blur(16px) saturate(150%);
+  background: var(--color-nav);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255/0.75),
     inset 0 -1px 0 rgb(var(--rgb-accent) / 0.3),
@@ -79,6 +75,12 @@
 }
 .footer-card .brand .logo {
   width: clamp(210px, 20vw, 264px);
+}
+/* the official orange-red logo needs a light plate on the orange bar */
+.site-nav .brand {
+  padding: 0 12px;
+  border-radius: 10px;
+  background: #fff;
 }
 /* logo: wipes in from the left once, then the tick lands; the tick repeats on hover */
 .site-nav .logo {
@@ -219,7 +221,7 @@
   height: 4px;
   margin-left: -2px;
   border-radius: 50%;
-  background: var(--color-accent-text);
+  background: #fff;
 }
 .nav-actions {
   display: flex;
@@ -309,8 +311,7 @@
     right: 8px;
     padding: 8px;
     border-radius: 18px;
-    background:
-      linear-gradient(180deg, rgb(255 255 255/0.3), rgb(255 255 255/0) 40%), var(--color-nav);
+    background: var(--color-nav);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255/0.7),
       0 0 0 1px rgb(var(--rgb-accent) / 0.32),

@@ -33,7 +33,7 @@
   --color-soft: #fee2cf;
   --color-cream: #f4efea;
   --color-deep: #2b2a2c;
-  --color-nav: #fdd1b3;
+  --color-nav: #f36f21;
   --color-error: #a3341f;
   --color-line: color-mix(in srgb, var(--color-ink) 12%, transparent);
   --color-tab-hover: color-mix(in srgb, var(--color-accent) 62%, #fff);

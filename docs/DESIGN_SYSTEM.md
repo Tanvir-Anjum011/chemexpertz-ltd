@@ -4,16 +4,17 @@ The values live in `src/styles/tokens.css`; this page explains how to use them.
 
 ## Colour
 
-| Token                           | Value             | Use                                                    |
-| ------------------------------- | ----------------- | ------------------------------------------------------ |
-| `--color-accent`                | #FB8136           | Brand orange: shapes, icons, accents. Never small text |
-| `--color-accent-text`           | #99542B           | Small labels                                           |
-| `--color-accent-deep`           | #CE6D31           | Icon tiles, progress                                   |
-| `--color-soft`                  | #FEE2CF           | Peach surfaces                                         |
-| `--color-bg`                    | #F7F5F2           | Page                                                   |
-| `--color-ink` / `--color-muted` | #1C1B1D / #5F5A57 | Text / secondary text                                  |
-| `--color-deep`                  | #2B2A2C           | Dark buttons                                           |
-| `--color-error`                 | #A3341F           | Form errors                                            |
+| Token                           | Value             | Use                                                       |
+| ------------------------------- | ----------------- | --------------------------------------------------------- |
+| `--color-accent`                | #FB8136           | Brand orange: shapes, icons, accents. Never small text    |
+| `--color-accent-text`           | #99542B           | Small labels                                              |
+| `--color-accent-deep`           | #CE6D31           | Icon tiles, progress                                      |
+| `--color-nav`                   | #F36F21           | Navigation bar only. The logo sits on a white plate there |
+| `--color-soft`                  | #FEE2CF           | Peach surfaces                                            |
+| `--color-bg`                    | #F7F5F2           | Page                                                      |
+| `--color-ink` / `--color-muted` | #1C1B1D / #5F5A57 | Text / secondary text                                     |
+| `--color-deep`                  | #2B2A2C           | Dark buttons                                              |
+| `--color-error`                 | #A3341F           | Form errors                                               |
 
 The `--rgb-…` tokens repeat four colours as numbers for transparent shades. Change both together.
 

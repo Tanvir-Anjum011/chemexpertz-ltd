@@ -72,6 +72,44 @@ for (const path of PAGES) {
   }
 }
 
+test('the headline fills two lines at every width', async ({ page }) => {
+  await page.goto('/');
+  for (const width of [...WIDTHS, 1920]) {
+    await page.setViewportSize({ width, height: 800 });
+    const lines = await page.evaluate(() => {
+      const heading = document.querySelector('h1')!;
+      const room = heading.clientWidth;
+      return [...heading.children].map((line) => {
+        const range = document.createRange();
+        range.selectNodeContents(line);
+        return {
+          rows: range.getClientRects().length,
+          fits: range.getBoundingClientRect().width <= room,
+        };
+      });
+    });
+    expect(lines, `${width}px`).toEqual([
+      { rows: 1, fits: true },
+      { rows: 1, fits: true },
+    ]);
+  }
+});
+
+test('the world map moves from country to country and can be paused', async ({ page }) => {
+  await page.goto('/');
+  const map = page.locator('#world-map');
+  const active = map.locator('li.is-active');
+  await map.scrollIntoViewIfNeeded();
+  await expect(active).toHaveText('Belgium');
+  await expect(active).toHaveText('Canada');
+  await map.getByRole('button', { name: 'Pause world map' }).click();
+  const paused = await active.textContent();
+  await page.waitForTimeout(3000);
+  await expect(active).toHaveText(paused!);
+  await map.getByText('Japan', { exact: true }).hover();
+  await expect(map.locator('.map-caption')).toHaveText('DhakaJapan');
+});
+
 test('the phone menu opens, closes with Escape and leads to a section', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto('/');

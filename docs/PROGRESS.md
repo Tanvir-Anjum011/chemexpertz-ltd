@@ -13,6 +13,7 @@ Keep it short: one line per item, newest last. Dates are YYYY-MM-DD.
 - [x] chemexpertz-assets/ (profile, leaflet, video) kept on the Mac only and ignored by Git (2026-12-22)
 - [x] Tech stack chosen: Astro, TypeScript, plain CSS, Node server, Resend (2026-12-22)
 - [x] Version 1 of the real site built from the prototype: home page, 64 product pages, inquiry form, tests, security headers, documents (2026-12-23)
+- [x] First owner changes: headline in two lines, partners heading centred, animated world map, orange navigation bar (2026-12-23)
 
 ## In progress
 - [ ] Owner reviews version 1 (`npm run dev`) and lists the changes wanted
@@ -30,7 +31,7 @@ Keep it short: one line per item, newest last. Dates are YYYY-MM-DD.
 - Spelling of "Cabergolin", "Olapatadine HCl" and "Tretinon" in the product list.
 - What the 16 "We are worldwide" countries mean (suppliers, principals or customers?).
 - Partner logos: shown in the prototype at the owner's request. Before launch, confirm each company's permission, get official logo files (the profile's are only about 100 px wide) and name the flower logo.
-- Licences for the profile's stock pictures (cover, map, vials, tablets, cows, glassware) before the public site uses them.
+- Licences for the profile's stock pictures (cover, vials, tablets, cows, glassware) before the public site uses them.
 - "Leading" distributor is now used at the owner's request; have something to support it before launch.
 - Which hosting was bought with the domain, and does it run Node.js?
 - Which address should receive inquiries: elite@chemexpertz.com?
