@@ -13,7 +13,7 @@ Keep it short: one line per item, newest last. Dates are YYYY-MM-DD.
 - [x] chemexpertz-assets/ (profile, leaflet, video) kept on the Mac only and ignored by Git (2026-12-22)
 
 ## In progress
-- [ ] Final HTML prototype (local only, never pushed). 2026-12-22: brand orange #FB8136, company profile content, FAQ removed, hero told as a short film in code (stand-in for the AI video in decision 7; Higgsfield had 0 credits), partners section with 37 rolling logos, About section and profile pictures The official company logo is in the navbar and footer. A plain flat restyle was tried on 2026-12-22 and rejected by the owner; keep the current design.
+- [ ] Final HTML prototype (local only, never pushed). 2026-12-22: brand orange #FB8136, company profile content, FAQ removed, hero told as a short film in code (stand-in for the AI video in decision 7; Higgsfield had 0 credits), partners section with 37 rolling logos, About section. Stock photos in About us and Products replaced by five looping clips made for the site; official logo redrawn as vector from the profile PDF, in the navbar and footer; dots before section labels removed. A plain flat restyle was tried on 2026-12-22 and rejected by the owner; keep the current design.
 
 ## Next
 - [ ] Meet the chairman and MD with the prototype; collect corrections and missing facts
