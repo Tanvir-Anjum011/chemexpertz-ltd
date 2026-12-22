@@ -37,7 +37,7 @@
   letter-spacing: 0.03em;
   text-transform: uppercase;
   line-height: 1;
-  color: var(--color-ink);
+  color: var(--color-on-light);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   background-color: var(--btn-bottom);
@@ -160,7 +160,7 @@
     --sx: 150%;
     --btn-top: color-mix(in srgb, var(--color-accent) 80%, #fff);
     --btn-bottom: var(--color-accent);
-    color: var(--color-ink);
+    color: var(--color-on-light);
     box-shadow:
       0 2px 4px rgb(var(--rgb-shadow) / 0.25),
       0 16px 30px -12px rgb(var(--rgb-accent) / 0.75),

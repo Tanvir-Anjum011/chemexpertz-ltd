@@ -17,8 +17,53 @@ export interface NumberedIngredient extends Ingredient {
   colour: string;
 }
 
+export interface Fact {
+  key: 'monograph' | 'group' | 'origin' | 'samples';
+  label: string;
+  value: string;
+  note: string;
+}
+
 /** Shown when the company has not stated a monograph or origin. */
-export const NOT_STATED = 'Confirmed on request';
+const NOT_STATED = { value: 'On request', note: 'Confirmed when you ask' };
+
+const PHARMACOPOEIAS: Record<string, string> = {
+  BP: 'British',
+  USP: 'United States',
+  EP: 'European',
+};
+
+/** Writes out the letters of a monograph: "BP/USP" is in the British and United States pharmacopoeias. */
+export function explainMonograph(monograph: string) {
+  if (monograph === 'INN') return 'International nonproprietary name';
+  const names = monograph.split('/').map((code) => PHARMACOPOEIAS[code]);
+  if (names.includes(undefined)) return '';
+  return names.length === 1 ? `${names[0]} pharmacopoeia` : `${names.join(' and ')} pharmacopoeias`;
+}
+
+const spaced = (value: string) => value.replaceAll('/', ' / ');
+
+export function originFact(origin: string | undefined): Fact {
+  const note = origin?.includes('/') ? 'Countries of origin' : 'Country of origin';
+  const text = origin ? { value: spaced(origin), note } : NOT_STATED;
+  return { key: 'origin', label: 'Origin', ...text };
+}
+
+export const SAMPLES_FACT: Fact = {
+  key: 'samples',
+  label: 'Samples',
+  value: 'Available',
+  note: 'Before purchase',
+};
+
+/** What the company states about an ingredient, in the order it is shown. */
+export function ingredientFacts(item: Pick<Ingredient, 'monograph' | 'origin'>): Fact[] {
+  const { monograph } = item;
+  const text = monograph
+    ? { value: spaced(monograph), note: explainMonograph(monograph) }
+    : NOT_STATED;
+  return [{ key: 'monograph', label: 'Monograph', ...text }, originFact(item.origin), SAMPLES_FACT];
+}
 
 /** Off-white powder shades, for the drawings only. They say nothing about the real product. */
 const POWDER_COLOURS = ['#F4F3EE', '#EFEDE4', '#F2F0E8', '#ECEAE0', '#F5F4EF', '#EEE9DA'];

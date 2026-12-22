@@ -87,8 +87,7 @@
   background: none;
 }
 .catalogue-search input:focus {
-  background: none;
-  box-shadow: none;
+  outline: none; /* the box around it shows the focus */
 }
 .catalogue-list {
   display: grid;
@@ -218,7 +217,7 @@
 }
 .disclaimer {
   max-width: none;
-  margin: 16px 0 0;
+  margin: 14px 0 0;
   padding: 14px 18px;
   color: var(--color-muted);
   font-size: 14px;
@@ -230,18 +229,6 @@
   }
   .line-name {
     font-size: 14px;
-  }
-  .product-detail {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .product-detail dl {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .product-actions {
-    justify-content: stretch;
-  }
-  .product-actions .btn {
-    flex: 1 1 200px;
   }
 }
 /* product filters: scroll-free wrap on narrow phones, so labels never touch */

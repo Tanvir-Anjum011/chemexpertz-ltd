@@ -1,0 +1,132 @@
+/* facts about a product: cells divided by fine lines, each with an icon that reacts to the pointer */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+}
+.fact {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: clamp(18px, 1.7vw, 26px);
+  transition: background-color 0.35s;
+}
+/* dividing line that fades out at both ends */
+.fact + .fact::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 16px;
+  bottom: 16px;
+  width: 1px;
+  background: linear-gradient(
+    rgb(var(--rgb-shadow) / 0),
+    rgb(var(--rgb-shadow) / 0.34) 24% 76%,
+    rgb(var(--rgb-shadow) / 0)
+  );
+}
+/* copper line that grows along the bottom of the cell under the pointer */
+.fact::after {
+  content: '';
+  position: absolute;
+  left: clamp(18px, 1.7vw, 26px);
+  right: clamp(18px, 1.7vw, 26px);
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-accent), rgb(var(--rgb-accent) / 0));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.fact dt {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--color-accent-text);
+}
+.fact dd {
+  margin: 0;
+}
+.fact-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: linear-gradient(160deg, #fff, var(--tint-light));
+  box-shadow: inset 0 0 0 1px rgb(var(--rgb-shadow) / 0.24);
+  transition:
+    color 0.3s,
+    transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1),
+    box-shadow 0.3s;
+}
+.fact-value {
+  display: block;
+  font-size: clamp(20px, 1.75vw, 26px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.fact-note {
+  display: block;
+  margin-top: 5px;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+@media (hover: hover) {
+  .fact:hover {
+    background-color: rgb(var(--rgb-accent) / 0.07);
+  }
+  .fact:hover::after {
+    transform: none;
+  }
+  .fact:hover .fact-icon {
+    background: var(--color-deep);
+    box-shadow: none;
+    color: #fff;
+    transform: translateY(-2px) rotate(-6deg);
+  }
+}
+@media (max-width: 640px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fact {
+    grid-template-columns: 130px minmax(0, 1fr); /* room for the longest label */
+    align-items: center;
+    gap: 12px;
+    padding: 13px 18px;
+  }
+  .fact + .fact::before {
+    left: 18px;
+    right: 18px;
+    top: 0;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+    background: rgb(var(--rgb-shadow) / 0.2);
+  }
+  .fact-value {
+    font-size: 18px;
+  }
+  .fact-note {
+    margin-top: 2px;
+  }
+}
+@media (max-width: 360px) {
+  .fact {
+    grid-template-columns: 118px minmax(0, 1fr);
+    gap: 8px;
+    padding-inline: 14px;
+  }
+  .fact dt {
+    gap: 8px;
+  }
+  .fact-icon {
+    width: 34px;
+    height: 34px;
+  }
+}

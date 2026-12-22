@@ -43,7 +43,7 @@ const facts = [
   { name: 'Founded', value: String(company.founded), note: 'Specialty chemicals distributor' },
   { name: 'Customers and principals', value: '150+', note: 'At home and abroad' },
   { name: 'Monographs', value: 'BP / USP / EP', note: 'British, US and European pharmacopoeias' },
-  { name: 'Head office', value: 'Dhaka', note: 'Banani, Bangladesh' },
+  { name: 'Office', value: 'Dhaka', note: 'Banani, Bangladesh' },
 ];
 ---
 
@@ -87,8 +87,8 @@ const facts = [
           </div>
         </div>
       ))}
-      <div class="spotlight">
-        <div class="spotlight-vial">
+      <div class="spotlight card">
+        <div class="spotlight-vial well">
           {featured.map((product, index) => (
             <span hidden={index > 0}>
               <Vial product={product} />
@@ -131,7 +131,7 @@ const facts = [
       </div>
     </div>
 
-    <article class="director-card">
+    <article class="director-card card">
       <div class="director-photo">
         <i>
           <img
@@ -155,7 +155,7 @@ const facts = [
 
     <ul class="stats">
       {facts.map((fact) => (
-        <li>
+        <li class="card">
           <span class="stat-name">{fact.name}</span>
           <b>{fact.value}</b>
           <span class="mono">{fact.note}</span>

@@ -1,6 +1,8 @@
 ---
-import logo from '../../assets/images/logo.svg?url';
+/** Closing card of the page: logo, menu, invitation and contact details. */
+import logo from '../../assets/images/logo-reversed.svg?url';
 import { company } from '../../config/company';
+import { navigation } from '../../config/navigation';
 import Button from '../ui/Button.astro';
 import ContactDetails from '../ui/ContactDetails.astro';
 
@@ -8,28 +10,33 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <div class="container">
-    <div class="footer-card">
-      <div>
-        <a class="brand" href="/#home" aria-label={`${company.name}, home`}>
-          <img class="logo" src={logo} alt="" width="976" height="184" loading="lazy" />
-        </a>
-        <p class="footer-tagline">{company.slogan.join(' ')}</p>
-        <p class="footer-about">
-          A specialty chemicals distributor in Bangladesh since {company.founded}, serving more than
-          150 customers and principals at home and abroad.
-        </p>
-      </div>
+  <div class="container footer-card card card--dark">
+    <div class="footer-top">
+      <a class="brand" href="/#home" aria-label={`${company.name}, home`}>
+        <img class="logo" src={logo} alt="" width="976" height="184" loading="lazy" />
+      </a>
+      <nav aria-label="Footer">
+        <ul>
+          {navigation.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-main">
+      <p class="footer-tagline">
+        {company.slogan.map((line) => (
+          <span>{line} </span>
+        ))}
+      </p>
       <div class="footer-invite">
-        <p>
-          <span class="mono">Samples available before purchase</span>
-          <br />
-          Looking for an ingredient?
-        </p>
+        <p>Looking for an ingredient? Samples are available before purchase.</p>
         <Button text="Send an inquiry" tone="dark" href="/#contact" />
       </div>
-      <ContactDetails class="footer-contact" addressLabel="Head office" />
     </div>
+    <ContactDetails class="footer-contact" />
     <div class="footer-bar">
       <small>
         © {year} {company.name} All rights reserved.

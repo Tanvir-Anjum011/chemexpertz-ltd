@@ -54,7 +54,7 @@ const filters = [
 ];
 ---
 
-<div class="catalogue" id="catalogue" tabindex="-1" data-total={total}>
+<div class="catalogue card" id="catalogue" tabindex="-1" data-total={total}>
   <div class="catalogue-head">
     <div>
       <p class="mono">Full list</p>
@@ -63,7 +63,7 @@ const filters = [
       </h3>
     </div>
     <div class="catalogue-tools">
-      <div class="catalogue-filters" role="group" aria-label="Filter by product group">
+      <div class="catalogue-filters well" role="group" aria-label="Filter by product group">
         {filters.map((filter) => (
           <button
             class="filter-button"

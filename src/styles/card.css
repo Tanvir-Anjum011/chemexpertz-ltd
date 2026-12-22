@@ -1,0 +1,104 @@
+/* Cards: the frame every panel on the site shares.
+   A fine copper line runs around the edge and glows at two opposite corners, like light on a bevelled
+   glass plate. Under a pointer the glow grows and follows it along the edge
+   (src/scripts/press-effect.ts sets --light-x and --light-y). */
+.card {
+  --edge: rgb(var(--rgb-shadow) / 0.26);
+  --edge-glow: var(--rgb-accent);
+  --light: 0;
+  --corner: 130px;
+  position: relative;
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+.card::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      260px circle at var(--light-x, 50%) var(--light-y, 50%),
+      rgb(var(--edge-glow) / var(--light)),
+      rgb(var(--edge-glow) / 0) 78%
+    ),
+    radial-gradient(
+      var(--corner) circle at 0 0,
+      rgb(var(--edge-glow) / 0.95),
+      rgb(var(--edge-glow) / 0) 82%
+    ),
+    radial-gradient(
+      var(--corner) circle at 100% 100%,
+      rgb(var(--edge-glow) / 0.95),
+      rgb(var(--edge-glow) / 0) 82%
+    ),
+    linear-gradient(var(--edge), var(--edge));
+  /* only the outer line is painted: the inside is cut away */
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition:
+    --light 0.35s,
+    --corner 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (hover: hover) {
+  .card:hover {
+    --light: 1;
+    --corner: 230px;
+  }
+}
+
+/* dark cards: charcoal with a warm glow, for the few places that should stand out. The colour tokens
+   change inside them, so everything placed on them stays readable. */
+.card--dark {
+  --color-ink: #fff;
+  --color-muted: #cfc7c1;
+  --color-accent-text: #ffb183;
+  --color-line: rgb(255 255 255/0.16);
+  --edge: rgb(255 255 255/0.2);
+  color: var(--color-ink);
+  background:
+    radial-gradient(
+      70% 110% at 92% 0%,
+      rgb(var(--rgb-accent) / 0.26),
+      rgb(var(--rgb-accent) / 0) 70%
+    ),
+    linear-gradient(155deg, #3a373b, #211f22 58%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255/0.14),
+    0 2px 6px -2px rgb(var(--rgb-ink) / 0.3),
+    0 44px 80px -40px rgb(var(--rgb-ink) / 0.6);
+}
+/* a dark button would vanish here, so it starts orange and turns white */
+.card--dark .btn.btn--dark {
+  --btn-top: color-mix(in srgb, var(--color-accent) 84%, #fff);
+  --btn-bottom: var(--color-accent);
+  --g1: 0.3;
+  --g2: 0.08;
+  color: var(--color-on-light);
+}
+.card--dark .btn.btn--dark .btn-arrow {
+  background: var(--color-deep);
+}
+@media (hover: hover) {
+  .card--dark .btn.btn--dark:not(:disabled, [aria-disabled='true']):hover {
+    --btn-top: #fff;
+    --btn-bottom: #fff;
+  }
+}
+
+/* wells: quiet areas inside a card, drawn with a line instead of a block of colour */
+.well {
+  border-radius: 18px;
+  background: var(--surface-inset);
+  box-shadow: var(--shadow-inset);
+}

@@ -5,7 +5,7 @@ import { FIELD_LIMITS, OTHER_PRODUCT } from '../../lib/inquiry-options';
 import type { NumberedIngredient } from '../../lib/products';
 import { TRAP_FIELD } from '../../server/inquiry/handle';
 import Button from '../ui/Button.astro';
-import ContactDetails from '../ui/ContactDetails.astro';
+import ContactList from '../ui/ContactList.astro';
 import Icon from '../ui/Icon.astro';
 import Molecule from '../ui/Molecule.astro';
 
@@ -16,18 +16,22 @@ interface Props {
 const { products, groups } = Astro.props;
 ---
 
-<section class="section" id="contact" aria-labelledby="contact-title">
+<section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="container contact-grid">
-    <div class="contact-panel contact-form-panel">
-      <p class="section-label mono">Get in touch</p>
-      <h2 id="contact-title">Contact Us</h2>
-      <p class="contact-intro">
-        Tell us which ingredient you're looking for, your quantity and destination, and we'll come
-        back with the next steps.
-      </p>
+    <div class="contact-form-panel card">
+      <div class="contact-head">
+        <div>
+          <p class="section-label mono">Get in touch</p>
+          <h2 id="contact-title">Contact Us</h2>
+        </div>
+        <p>
+          Tell us which ingredient you're looking for, your quantity and destination, and we'll come
+          back with the next steps.
+        </p>
+      </div>
       <form class="contact-form" id="contact-form" action="/api/inquiry" method="post">
-        <label>
-          <span>
+        <label class="field">
+          <span class="field-label">
             Name{' '}
             <span class="required" aria-hidden="true">
               *
@@ -42,8 +46,8 @@ const { products, groups } = Astro.props;
           />
           <span class="field-error" id="error-name"></span>
         </label>
-        <label>
-          Company
+        <label class="field">
+          <span class="field-label">Company</span>
           <input
             name="company"
             autocomplete="organization"
@@ -52,8 +56,8 @@ const { products, groups } = Astro.props;
           />
           <span class="field-error" id="error-company"></span>
         </label>
-        <label>
-          <span>
+        <label class="field">
+          <span class="field-label">
             Email{' '}
             <span class="required" aria-hidden="true">
               *
@@ -69,8 +73,8 @@ const { products, groups } = Astro.props;
           />
           <span class="field-error" id="error-email"></span>
         </label>
-        <label>
-          Phone
+        <label class="field">
+          <span class="field-label">Phone</span>
           <input
             name="phone"
             type="tel"
@@ -81,12 +85,12 @@ const { products, groups } = Astro.props;
           <span class="field-error" id="error-phone"></span>
         </label>
 
-        <fieldset class="field--full inquiry-products">
-          <legend>Products</legend>
+        <fieldset class="inquiry-products field--full">
+          <legend class="visually-hidden">Products</legend>
           <ul class="inquiry-list" id="inquiry-list" aria-label="Products in your inquiry"></ul>
           <div class="inquiry-line">
-            <label>
-              Product
+            <label class="field field--select">
+              <span class="field-label">Product</span>
               <select name="product" id="inquiry-product" aria-describedby="error-products">
                 <option value="">Choose a product</option>
                 <optgroup label="Active pharmaceutical ingredients">
@@ -103,10 +107,11 @@ const { products, groups } = Astro.props;
                 ))}
                 <option>{OTHER_PRODUCT}</option>
               </select>
+              <Icon name="chevron-down" />
               <span class="field-error" id="error-products"></span>
             </label>
-            <label>
-              Quantity
+            <label class="field">
+              <span class="field-label">Quantity</span>
               <input
                 name="quantity"
                 id="inquiry-quantity"
@@ -123,11 +128,7 @@ const { products, groups } = Astro.props;
             <li>
               <input type="hidden" name="product" />
               <span class="inquiry-row-name"></span>
-              <input
-                name="quantity"
-                maxlength={FIELD_LIMITS.quantity}
-                placeholder="Quantity, for example 25 kg"
-              />
+              <input name="quantity" maxlength={FIELD_LIMITS.quantity} placeholder="Quantity" />
               <button class="inquiry-remove" type="button">
                 <Icon name="close" />
               </button>
@@ -135,8 +136,8 @@ const { products, groups } = Astro.props;
           </template>
         </fieldset>
 
-        <label>
-          Destination country
+        <label class="field">
+          <span class="field-label">Destination country</span>
           <input
             name="country"
             autocomplete="country-name"
@@ -145,13 +146,15 @@ const { products, groups } = Astro.props;
           />
           <span class="field-error" id="error-country"></span>
         </label>
-        <label class="checkbox">
-          <input name="samples" type="checkbox" value="yes" />I would like samples
+        <label class="field field--check">
+          <input name="samples" type="checkbox" value="yes" />
+          <span>I would like samples</span>
         </label>
-        <label class="field--full">
-          Message
+        <label class="field field--full">
+          <span class="field-label">Message</span>
           <textarea
             name="message"
+            rows="2"
             maxlength={FIELD_LIMITS.message}
             placeholder="Documents you need, delivery date or questions"
             aria-describedby="error-message"
@@ -164,18 +167,18 @@ const { products, groups } = Astro.props;
             <input name={TRAP_FIELD} tabindex="-1" autocomplete="off" />
           </label>
         </div>
-        <div class="field--full">
+        <div class="form-end field--full">
           <Button text="Send inquiry" tone="dark" type="submit" />
           <p class="form-note">
             Fields marked <span class="required">*</span> are required.
           </p>
+          <p class="form-status" id="form-status" role="status"></p>
         </div>
-        <p class="form-status" id="form-status" role="status"></p>
       </form>
     </div>
-    <div class="contact-panel contact-info">
+    <div class="contact-info card">
       <h3>Visit, call or email</h3>
-      <ContactDetails class="contact-address" addressLabel="Office" />
+      <ContactList />
       <Molecule />
     </div>
   </div>

@@ -1,4 +1,6 @@
 # Partner logos in the rolling section. "logo" is a file in src/assets/partners/.
+# The logos were rebuilt from the small picture in the company profile; replace each with the official file.
+# "unnamed" hides the caption while a company's name is not known.
 # "width" is the shown width in pixels, tuned by eye so the logos look equal in size.
 # "order" is the position in the row, "row" is 1 (upper) or 2 (lower).
 # Before launch: written permission and an official logo file from every company.
@@ -7,257 +9,258 @@
   order: 1
   name: Square
   logo: ../assets/partners/square.webp
-  width: 78
+  width: 94
   row: 1
 
 - id: opsonin
   order: 2
   name: Opsonin Pharma
   logo: ../assets/partners/opsonin.webp
-  width: 114
+  width: 137
   row: 1
 
 - id: incepta
   order: 3
   name: Incepta
   logo: ../assets/partners/incepta.webp
-  width: 133
+  width: 160
   row: 1
 
 - id: aci
   order: 4
   name: ACI
   logo: ../assets/partners/aci.webp
-  width: 93
+  width: 112
   row: 1
 
 - id: beximco
   order: 5
   name: Beximco Pharma
   logo: ../assets/partners/beximco.webp
-  width: 130
+  width: 156
   row: 1
 
 - id: acme
   order: 6
   name: ACME
   logo: ../assets/partners/acme.webp
-  width: 95
+  width: 114
   row: 1
 
 - id: skf
   order: 7
   name: SK+F
   logo: ../assets/partners/skf.webp
-  width: 100
+  width: 120
   row: 1
 
 - id: aristopharma
   order: 8
   name: Aristopharma Ltd.
   logo: ../assets/partners/aristopharma.webp
-  width: 164
+  width: 197
   row: 1
 
 - id: nipro-jmi
   order: 9
   name: Nipro JMI Pharma
   logo: ../assets/partners/nipro-jmi.webp
-  width: 152
+  width: 182
   row: 1
 
 - id: healthcare
   order: 10
   name: Healthcare
   logo: ../assets/partners/healthcare.webp
-  width: 109
+  width: 131
   row: 1
 
 - id: kumudini
   order: 11
   name: Kumudini Pharma Limited
   logo: ../assets/partners/kumudini.webp
-  width: 99
+  width: 119
   row: 1
 
 - id: orion
   order: 12
   name: Orion Pharma Ltd.
   logo: ../assets/partners/orion.webp
-  width: 93
+  width: 112
   row: 1
 
 - id: popular
   order: 13
   name: Popular
   logo: ../assets/partners/popular.webp
-  width: 95
+  width: 114
   row: 1
 
 - id: everest
   order: 14
   name: Everest
   logo: ../assets/partners/everest.webp
-  width: 99
+  width: 119
   row: 1
 
 - id: globe
   order: 15
   name: Globe Pharmaceuticals Ltd.
   logo: ../assets/partners/globe.webp
-  width: 110
+  width: 132
   row: 1
 
 - id: alco
   order: 16
   name: Alco
   logo: ../assets/partners/alco.webp
-  width: 93
+  width: 112
   row: 1
 
 - id: shinil
   order: 17
   name: Shinil Pharma Ltd
   logo: ../assets/partners/shinil.webp
-  width: 164
+  width: 197
   row: 1
 
 - id: euro
   order: 18
   name: Euro
   logo: ../assets/partners/euro.webp
-  width: 100
+  width: 120
   row: 1
 
 - id: dbl
   order: 19
   name: DBL Group
   logo: ../assets/partners/dbl.webp
-  width: 97
+  width: 116
   row: 1
 
 - id: flower
+  unnamed: true
   order: 20
   name: Partner company, name to confirm
   logo: ../assets/partners/flower.webp
-  width: 107
+  width: 128
   row: 2
 
 - id: biopharma
   order: 21
   name: BioPharma
   logo: ../assets/partners/biopharma.webp
-  width: 123
+  width: 148
   row: 2
 
 - id: apex
   order: 22
   name: Apex Pharma
   logo: ../assets/partners/apex.webp
-  width: 155
+  width: 186
   row: 2
 
 - id: team
   order: 23
   name: Team
   logo: ../assets/partners/team.webp
-  width: 117
+  width: 140
   row: 2
 
 - id: radiant
   order: 24
   name: Radiant Pharmaceuticals
   logo: ../assets/partners/radiant.webp
-  width: 140
+  width: 168
   row: 2
 
 - id: chemist
   order: 25
   name: Chemist
   logo: ../assets/partners/chemist.webp
-  width: 149
+  width: 179
   row: 2
 
 - id: beacon
   order: 26
   name: Beacon Pharmaceuticals Limited
   logo: ../assets/partners/beacon.webp
-  width: 161
+  width: 193
   row: 2
 
 - id: julphar
   order: 27
   name: Julphar
   logo: ../assets/partners/julphar.webp
-  width: 153
+  width: 184
   row: 2
 
 - id: pharmasia
   order: 28
   name: Pharmasia
   logo: ../assets/partners/pharmasia.webp
-  width: 142
+  width: 170
   row: 2
 
 - id: ethical
   order: 29
   name: Ethical Drugs Ltd
   logo: ../assets/partners/ethical.webp
-  width: 116
+  width: 139
   row: 2
 
 - id: unimed
   order: 30
   name: UniMed UniHealth
   logo: ../assets/partners/unimed.webp
-  width: 153
+  width: 184
   row: 2
 
 - id: general
   order: 31
   name: General Pharmaceuticals Ltd.
   logo: ../assets/partners/general.webp
-  width: 164
+  width: 197
   row: 2
 
 - id: albion
   order: 32
   name: Albion
   logo: ../assets/partners/albion.webp
-  width: 99
+  width: 119
   row: 2
 
 - id: ziska
   order: 33
   name: Ziska Pharma
   logo: ../assets/partners/ziska.webp
-  width: 119
+  width: 143
   row: 2
 
 - id: advent
   order: 34
   name: Advent Pharma Limited
   logo: ../assets/partners/advent.webp
-  width: 131
+  width: 157
   row: 2
 
 - id: bridge
   order: 35
   name: Bridge
   logo: ../assets/partners/bridge.webp
-  width: 91
+  width: 109
   row: 2
 
 - id: sharif
   order: 36
   name: Sharif Pharma
   logo: ../assets/partners/sharif.webp
-  width: 93
+  width: 112
   row: 2
 
 - id: delta
   order: 37
   name: Delta
   logo: ../assets/partners/delta.webp
-  width: 96
+  width: 115
   row: 2

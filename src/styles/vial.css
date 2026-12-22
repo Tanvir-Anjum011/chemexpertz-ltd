@@ -10,12 +10,12 @@
   font-weight: 600;
 }
 .vial-name {
-  fill: var(--color-ink);
+  fill: var(--color-on-light);
 }
 .vial-code {
   font-family: var(--font-mono);
   font-size: 4.2px;
-  fill: var(--color-muted);
+  fill: #5f5a57;
 }
 .vial-ink-deep {
   fill: var(--color-deep);

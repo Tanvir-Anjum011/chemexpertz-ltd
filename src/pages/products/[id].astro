@@ -1,74 +1,101 @@
 ---
-/** One page per product, made from the files in src/content/. */
-import Vial from '../../components/products/Vial.astro';
-import LoopingClip from '../../components/ui/LoopingClip.astro';
+/** One page per product, made from the files in src/content/. It fills the screen and has no footer. */
+import ProductFacts from '../../components/products/ProductFacts.astro';
+import ProductStage from '../../components/products/ProductStage.astro';
+import Icon from '../../components/ui/Icon.astro';
 import ProductActions from '../../components/ui/ProductActions.astro';
 import { company } from '../../config/company';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getProductPages } from '../../lib/content';
-import { NOT_STATED, productCode } from '../../lib/products';
+import {
+  ingredientFacts,
+  originFact,
+  productPath,
+  SAMPLES_FACT,
+  type Fact,
+} from '../../lib/products';
 
 export async function getStaticPaths() {
   const pages = await getProductPages();
-  return pages.map((page) => ({ params: { id: page.id }, props: { page } }));
+  const nameOf = (page: (typeof pages)[number]) =>
+    page.kind === 'ingredient' ? page.ingredient.name : page.name;
+  const linkTo = (page: (typeof pages)[number]) => ({
+    name: nameOf(page),
+    path: productPath(page.id),
+  });
+  return pages.map((page, index) => ({
+    params: { id: page.id },
+    props: {
+      page,
+      name: nameOf(page),
+      place: index + 1,
+      total: pages.length,
+      // The first and the last product are neighbours, so the arrows never end.
+      previous: linkTo(pages.at(index - 1)!),
+      next: linkTo(pages[(index + 1) % pages.length]!),
+    },
+  }));
 }
 
-const { page } = Astro.props;
-const product =
+const { page, name, place, total, previous, next } = Astro.props;
+const label = page.kind === 'ingredient' ? 'Active pharmaceutical ingredient' : page.group.filter;
+const facts: Fact[] =
   page.kind === 'ingredient'
-    ? {
-        name: page.ingredient.name,
-        label: productCode(page.ingredient),
-        facts: [
-          { name: 'Monograph', value: page.ingredient.monograph ?? NOT_STATED },
-          { name: 'Origin', value: page.ingredient.origin ?? NOT_STATED },
-        ],
-      }
-    : {
-        name: page.name,
-        label: page.group.filter,
-        facts: [
-          { name: 'Product group', value: page.group.name },
-          { name: 'Origin', value: page.group.origin },
-        ],
-      };
-const facts = [...product.facts, { name: 'Samples', value: 'Available before purchase' }];
+    ? ingredientFacts(page.ingredient)
+    : [
+        { key: 'group', label: 'Group', value: page.group.filter, note: page.group.name },
+        originFact(page.group.origin),
+        SAMPLES_FACT,
+      ];
 ---
 
 <BaseLayout
-  title={`${product.name} | ${company.name}`}
-  description={`${product.name} from ${company.name}, a specialty chemicals distributor in Bangladesh. Samples available before purchase.`}
+  title={`${name} | ${company.name}`}
+  description={`${name} from ${company.name}, a specialty chemicals distributor in Bangladesh. Samples available before purchase.`}
+  footer={false}
 >
-  <section class="section product-page">
-    <div class="container product-page-grid">
-      {page.kind === 'ingredient' ? (
-        <div class="product-page-vial">
-          <Vial product={page.ingredient} />
-        </div>
-      ) : (
-        <LoopingClip name={page.group.media} class="product-page-clip" />
-      )}
-      <div>
-        <p class="mono product-page-back">
-          <a href="/#catalogue">All products</a>
+  <article class="product-view">
+    {page.kind === 'ingredient' ? (
+      <ProductStage ingredient={page.ingredient} />
+    ) : (
+      <ProductStage clip={page.group.media} />
+    )}
+    <div class="product-info">
+      <nav class="product-nav" aria-label="Products">
+        <a class="product-back" href="/#catalogue">
+          <Icon name="arrow-left" />
+          All products
+        </a>
+        <p class="mono">
+          <span class="visually-hidden">Product </span>
+          {String(place).padStart(2, '0')}
+          <span aria-hidden="true">/</span>
+          <span class="visually-hidden">of</span>
+          {total}
         </p>
-        <p class="section-label mono">{product.label}</p>
-        <h1>{product.name}</h1>
-        <dl class="product-facts">
-          {facts.map((fact) => (
-            <div>
-              <dt class="mono">{fact.name}</dt>
-              <dd>{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <ProductActions product={product.name} fromProductPage />
-        <p class="disclaimer">
+        <a class="btn btn--icon btn--white" href={previous.path} title={previous.name}>
+          <Icon name="arrow-left" />
+          <span class="visually-hidden">Previous product: {previous.name}</span>
+        </a>
+        <a class="btn btn--icon btn--white" href={next.path} title={next.name}>
+          <Icon name="arrow-right" />
+          <span class="visually-hidden">Next product: {next.name}</span>
+        </a>
+      </nav>
+      <div class="product-title">
+        <p class="section-label mono">{label}</p>
+        <h1 class:list={[name.length > 26 && 'is-long']}>{name}</h1>
+      </div>
+      <ProductFacts facts={facts} class="card" />
+      <ProductActions product={name} fromProductPage />
+      <p class="product-note">
+        <Icon name="info" />
+        <span>
           For B2B professional use. This entry does not confirm availability. Specifications,
           documentation, supply terms, and regulatory suitability require product-specific and
-          supplier-specific confirmation. The picture is an illustration.
-        </p>
-      </div>
+          supplier-specific confirmation.
+        </span>
+      </p>
     </div>
-  </section>
+  </article>
 </BaseLayout>

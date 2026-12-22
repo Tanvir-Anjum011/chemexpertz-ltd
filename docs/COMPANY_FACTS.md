@@ -7,7 +7,7 @@ Sources: the old website chemexpertz.com (checked 2026-12-11), the product leafl
 
 ## Company
 - **Name:** Chemexpertz Ltd. (spelling confirmed by the owner, 2026-12-11). The leaflet and profile print "Chem Expertz Limited".
-- **Business:** Specialty chemicals distributor in Bangladesh. The profile calls it "a leading specialty chemicals distributor in Bangladesh" [TO CONFIRM: "leading" is a claim; do not use it on the site unless the owner can support it].
+- **Business:** Specialty chemicals distributor in Bangladesh. The profile calls it "a leading specialty chemicals distributor in Bangladesh" ("leading" is used at the owner's request, see About) [TO CONFIRM: something to support it].
 - **Founded:** 2010 (old website)
 - **Customers:** More than 150 customers and principals, at home and abroad
 - **Tagline:** "Your satisfaction is our achievement"
@@ -18,6 +18,9 @@ Sources: the old website chemexpertz.com (checked 2026-12-11), the product leafl
 - **Chair Person:** Noor Mohammad Abdul Mukit
 - **Managing Director:** G.M. Khalilur Rahman
 - **Director:** G.M. Ziaur Rahman
+
+## Managing Director's message (owner's text, supplied during the prototype, 2026-12)
+"Chemexpertz Ltd. is dedicated to delivering quality chemical and pharmaceutical solutions with a strong focus on trust, reliability, and long-term relationships. We work with trusted partners to serve our customers with care, professionalism, and expertise. Under the leadership of Managing Director G.M. Khalilur Rahman, we continue to grow with a commitment to excellence and lasting partnerships."
 
 ## Contact (company profile, 2026-12-22; the leaflet agrees)
 - **Address:** House-91, Flat-1B, Block-B, Road-04, Banani-1213, Dhaka, Bangladesh

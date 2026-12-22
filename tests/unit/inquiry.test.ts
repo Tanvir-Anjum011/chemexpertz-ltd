@@ -135,6 +135,18 @@ describe('validation', () => {
     expect(result.ok).toBe(false);
   });
 
+  it('removes invisible marks but keeps the joiners that Bangla spelling needs', () => {
+    const bangla = 'র\u200D্যাব ক্\u200Cষ'; // with both kinds of joiner
+    const result = validateInquiry(
+      formWith({ name: `${bangla}\u202E`, message: `${bangla}\u202E\u0007\n২৫ কেজি` }),
+      PRODUCTS,
+    );
+    expect(result).toMatchObject({
+      ok: true,
+      inquiry: { name: bangla, message: `${bangla}\n২৫ কেজি` },
+    });
+  });
+
   it('turns line breaks in the name into spaces, so no email header can be added', () => {
     const result = validateInquiry(formWith({ name: 'Eve\r\nBcc: all@example.test' }), PRODUCTS);
     expect(result).toMatchObject({ ok: true, inquiry: { name: 'Eve Bcc: all@example.test' } });

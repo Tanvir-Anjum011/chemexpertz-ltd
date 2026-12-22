@@ -1,61 +1,67 @@
 ---
-/** Two rows of partner logos gliding in opposite directions. Movement: src/scripts/partners.ts. */
-import { getImage } from 'astro:assets';
+/** Partner logos in two rows that rest and glide. Movement: src/scripts/partners.ts. */
 import { getPartners } from '../../lib/content';
+import Icon from '../ui/Icon.astro';
 import MotionToggle from '../ui/MotionToggle.astro';
 
-const partners = await Promise.all(
-  (await getPartners()).map(async ({ name, logo, width, row }) => {
-    // Twice the shown width keeps logos sharp on high-density screens.
-    const image = await getImage({
-      src: logo,
-      width: Math.min(width * 2, logo.width),
-      format: 'webp',
-    });
-    return {
-      name,
-      row,
-      src: image.src,
-      width,
-      height: Math.round((width * logo.height) / logo.width),
-    };
-  }),
-);
+const partners = await getPartners();
 const rows = [1, 2].map((row) => partners.filter((partner) => partner.row === row));
 ---
 
 <section class="section partners" id="partners" aria-labelledby="partners-title">
-  <div class="container partners-head">
-    <div class="section-head">
-      <p class="section-label mono">Our partners</p>
-      <h2 id="partners-title">Trusted partners</h2>
-      <p>
-        We consult with customers and principals to develop new ways to create value for our
-        partners.
-      </p>
-    </div>
-    <MotionToggle id="partners-toggle" subject="partner logos" />
+  <div class="container section-head partners-head">
+    <p class="section-label mono">Our partners</p>
+    <h2 id="partners-title">Trusted partners</h2>
+    <p>
+      We consult with customers and principals to develop new ways to create value for our partners.
+    </p>
   </div>
   <div class="partner-rows">
     {rows.map((row, index) => (
       <div class="partner-row" data-reverse={index === 1 ? '' : undefined}>
         <ul class="partner-track">
           {row.map((partner) => (
-            <li>
+            <li class="partner-card card">
               <img
-                src={partner.src}
+                src={partner.logo.src}
                 alt={partner.name}
                 width={partner.width}
-                height={partner.height}
+                height={Math.round((partner.width * partner.logo.height) / partner.logo.width)}
+                loading="lazy"
                 decoding="async"
-                fetchpriority="low"
                 draggable="false"
               />
+              {!partner.unnamed && (
+                <span class="partner-name" aria-hidden="true">
+                  {partner.name}
+                </span>
+              )}
             </li>
           ))}
         </ul>
       </div>
     ))}
+  </div>
+  <div class="partner-controls">
+    <button
+      class="btn btn--icon btn--white"
+      id="partners-previous"
+      type="button"
+      aria-label="Previous partners"
+      title="Previous partners"
+    >
+      <Icon name="arrow-left" />
+    </button>
+    <MotionToggle id="partners-toggle" subject="partner logos" />
+    <button
+      class="btn btn--icon btn--white"
+      id="partners-next"
+      type="button"
+      aria-label="Next partners"
+      title="Next partners"
+    >
+      <Icon name="arrow-right" />
+    </button>
   </div>
 </section>
 

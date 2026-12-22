@@ -57,6 +57,7 @@ const partners = defineCollection({
       order: z.number().int(),
       name: z.string().min(1),
       logo: image(),
+      unnamed: z.boolean().optional(),
       width: z.number().int().positive(),
       row: z.union([z.literal(1), z.literal(2)]),
     }),

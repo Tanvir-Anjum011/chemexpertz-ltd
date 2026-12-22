@@ -249,17 +249,18 @@
     display: none;
   }
 }
+/* the panel below the line: name and actions, then the facts */
 .product-detail {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 20px 32px;
-  max-width: none;
   margin: 28px 0 0;
-  padding: 22px 24px;
 }
-.product-detail.is-switching {
-  animation: pdin 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+.product-detail.is-switching > * {
+  animation: detail-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 @keyframes menuin {
   from {
@@ -267,14 +268,21 @@
     transform: translateY(-6px);
   }
 }
-@keyframes pdin {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
+.product-detail-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px 32px;
+  padding: clamp(18px, 1.9vw, 28px) clamp(18px, 1.7vw, 26px);
+  border-bottom: 1px solid var(--color-line);
 }
-.product-detail .mono {
+.product-detail-head .mono {
   color: var(--color-accent-text);
+}
+.product-detail h3 {
+  margin-top: 6px;
+  font-size: clamp(28px, 2.9vw, 42px);
+  letter-spacing: -0.04em;
 }
 .product-detail h3 a {
   display: inline-block;
@@ -283,12 +291,8 @@
 }
 .product-detail h3 a:hover {
   text-decoration: underline;
-  text-underline-offset: 5px;
   text-decoration-thickness: 2px;
-}
-.product-detail h3 {
-  margin-top: 6px;
-  font-size: clamp(26px, 2.6vw, 34px);
+  text-underline-offset: 6px;
 }
 .product-actions {
   display: flex;
@@ -296,32 +300,16 @@
   gap: 8px;
   justify-content: flex-end;
 }
-.product-detail dl {
-  grid-column: 1/-1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0;
-  padding-top: 16px;
-  border-top: 1px solid var(--color-line);
-}
-.product-detail dt {
-  color: var(--color-accent-text);
-}
-.product-detail dd {
-  margin: 4px 0 0;
-  font-size: 15px;
-}
-
-@media (max-width: 640px) {
-  /* each fact on one line */
-  .product-detail dl div {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
+@media (max-width: 1100px) {
+  .product-detail-head {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .product-detail dd {
-    margin: 0;
-    text-align: right;
+  .product-actions {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 640px) {
+  .product-actions .btn {
+    flex: 1 1 200px;
   }
 }

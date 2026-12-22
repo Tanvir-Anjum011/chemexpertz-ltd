@@ -1,14 +1,16 @@
 /**
  * Geometry of the world map: where a place sits, and the curved routes from Dhaka.
- * The dotted land in src/assets/images/world-dots.svg was drawn once with the same projection,
- * from Natural Earth land data (public domain, https://www.naturalearthdata.com).
+ * The dots in src/lib/world-map-dots.json were drawn once with the same projection, from Natural Earth
+ * data (public domain, https://www.naturalearthdata.com).
  */
 export const MAP_WIDTH = 1000;
-export const MAP_HEIGHT = 452;
+export const MAP_HEIGHT = 432;
 
-const WEST = -169; // the map runs from here once around the world
-const NORTH = 78;
-const UNITS_PER_RADIAN = MAP_WIDTH / (2 * Math.PI);
+/** The part of the world shown: from the American west coast to Japan and Australia. */
+const WEST = -132;
+const EAST = 162;
+const NORTH = 72;
+const UNITS_PER_RADIAN = MAP_WIDTH / (((EAST - WEST) * Math.PI) / 180);
 
 interface Place {
   latitude: number;
@@ -25,9 +27,8 @@ const miller = (latitude: number) => 1.25 * Math.asinh(Math.tan(0.8 * toRadians(
 const round = (value: number) => Math.round(value * 10) / 10;
 
 export function project({ latitude, longitude }: Place): Point {
-  const east = (longitude - WEST + 360) % 360;
   return {
-    x: round(toRadians(east) * UNITS_PER_RADIAN),
+    x: round(toRadians(longitude - WEST) * UNITS_PER_RADIAN),
     y: round((miller(NORTH) - miller(latitude)) * UNITS_PER_RADIAN),
   };
 }
@@ -60,8 +61,8 @@ export function routeTo(country: string) {
   if (!capital) throw new Error(`Add the capital of ${country} to src/lib/world-map.ts`);
   const start = project(DHAKA);
   const end = project(capital);
-  const lift = Math.hypot(end.x - start.x, end.y - start.y) * 0.32;
+  const lift = Math.hypot(end.x - start.x, end.y - start.y) * 0.3;
   const bendX = round((start.x + end.x) / 2);
-  const bendY = round(Math.max(8, (start.y + end.y) / 2 - lift));
+  const bendY = round(Math.max(6, (start.y + end.y) / 2 - lift));
   return { country, end, path: `M${start.x} ${start.y}Q${bendX} ${bendY} ${end.x} ${end.y}` };
 }

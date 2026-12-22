@@ -1,5 +1,5 @@
 ---
-/** The three things a buyer can do with a product. */
+/** The three things a buyer can do with a product. The most important one comes first on product pages. */
 import Button from './Button.astro';
 import InquiryToggle from './InquiryToggle.astro';
 
@@ -14,14 +14,16 @@ const link = (request: 'sample' | 'details') =>
 ---
 
 <div class="product-actions">
-  <InquiryToggle product={product} look="text" />
-  <Button
-    text="Request a sample"
-    href={link('sample')}
-    data-request="sample"
-    data-product={product}
-    aria-label={`Request a sample of ${product}`}
-  />
+  {!fromProductPage && <InquiryToggle product={product} look="text" />}
+  {!fromProductPage && (
+    <Button
+      text="Request a sample"
+      href={link('sample')}
+      data-request="sample"
+      data-product={product}
+      aria-label={`Request a sample of ${product}`}
+    />
+  )}
   <Button
     text="Request details"
     tone="dark"
@@ -30,4 +32,14 @@ const link = (request: 'sample' | 'details') =>
     data-product={product}
     aria-label={`Request details for ${product}`}
   />
+  {fromProductPage && (
+    <Button
+      text="Request a sample"
+      href={link('sample')}
+      data-request="sample"
+      data-product={product}
+      aria-label={`Request a sample of ${product}`}
+    />
+  )}
+  {fromProductPage && <InquiryToggle product={product} look="text" />}
 </div>

@@ -189,7 +189,7 @@ function drawLabel({ context, shape, palette }: Drawing, product: SceneProduct) 
   context.font = `600 ${small * 0.7}px ${SANS}`;
   context.textAlign = 'center';
   context.textBaseline = 'middle';
-  context.fillText('CE', textLeft + small * 0.8, headLine + small * 0.04);
+  context.fillText('CX', textLeft + small * 0.8, headLine + small * 0.04);
 
   const codeFont = `400 ${small * 0.72}px ${MONO}`;
   context.textAlign = 'left';

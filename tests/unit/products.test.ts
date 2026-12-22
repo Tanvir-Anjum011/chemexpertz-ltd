@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  explainMonograph,
   featuredIngredients,
+  ingredientFacts,
   nameLines,
   numberIngredients,
   productCode,
@@ -39,6 +41,23 @@ describe('products', () => {
     expect(productCode(list[1]!)).toBe('02 / Pellets');
     expect(nameLines('Cod Liver Oil')).toEqual(['Cod', 'Liver Oil']);
     expect(nameLines('Nystatin')).toEqual(['Nystatin', '']);
+  });
+
+  it('writes out what a monograph stands for, and nothing for one it does not know', () => {
+    expect(explainMonograph('BP')).toBe('British pharmacopoeia');
+    expect(explainMonograph('EP/USP')).toBe('European and United States pharmacopoeias');
+    expect(explainMonograph('INN')).toBe('International nonproprietary name');
+    expect(explainMonograph('XYZ')).toBe('');
+  });
+
+  it('never fills in a monograph or origin that the company has not stated', () => {
+    const [monograph, origin] = ingredientFacts({});
+    expect(monograph).toMatchObject({ value: 'On request', note: 'Confirmed when you ask' });
+    expect(origin).toMatchObject({ value: 'On request', note: 'Confirmed when you ask' });
+    expect(ingredientFacts({ origin: 'India/China' })[1]).toMatchObject({
+      value: 'India / China',
+      note: 'Countries of origin',
+    });
   });
 
   it('makes web addresses from names', () => {

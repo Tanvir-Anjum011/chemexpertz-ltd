@@ -2,12 +2,16 @@
 import { z } from 'astro/zod';
 import { FIELD_LIMITS, MAX_PRODUCTS, OTHER_PRODUCT } from '../../lib/inquiry-options';
 
-/** Removes control characters, so a field can never add its own email header or hidden text. */
-const singleLine = (value: string) => value.replace(/[\p{Cc}\p{Cf}\u2028\u2029]+/gu, ' ').trim();
+/**
+ * These remove control characters and invisible marks, so a field can never add its own email header, hide
+ * text or turn its direction around. The two joiners (200C, 200D) stay, because Bangla spelling needs them.
+ */
+const singleLine = (value: string) =>
+  value.replace(/[[\p{Cc}\p{Cf}\u2028\u2029]--[\u200C\u200D]]+/gv, ' ').trim();
 const multiLine = (value: string) =>
   value
     .replace(/\r\n?/g, '\n')
-    .replace(/[^\P{Cc}\n\t]/gu, '')
+    .replace(/[[\p{Cc}\p{Cf}]--[\n\t\u200C\u200D]]+/gv, '')
     .trim();
 
 const line = (limit: number, tooLong: string) =>

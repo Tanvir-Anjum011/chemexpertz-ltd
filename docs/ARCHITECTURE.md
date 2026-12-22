@@ -35,9 +35,10 @@ src/
   scripts/              browser behaviour, one file per feature
     hero/               the hero scene: drawing, timing, spotlight
   server/inquiry/       form rules: limit, validation, email
+  server/not-found.ts   closes Astro's picture resizer, which the site does not need
   styles/               tokens first, then one file per section
-tests/unit/             logic
-tests/e2e/              the built site in Chrome
+tests/unit/             logic, and a check of all content against docs/COMPANY_FACTS.md
+tests/e2e/              the built site in Chrome: screens, motion, behaviour (site) and attacks (security)
 ```
 
 ## How a page is made
@@ -61,6 +62,12 @@ components → finished HTML in `dist/`.
 - Content and company facts never sit inside scripts.
 - No inline styles or scripts: the security policy blocks them.
 - Everything that moves asks `src/scripts/motion.ts` first.
+
+## Browser tests
+
+`npm run test:e2e` starts the built site twice: once without email, and once with a pretend email service, so
+sending is tested without sending anything. To run parts at the same time, give each its own port:
+`E2E_PORT=4700 npx playwright test tests/e2e/motion.spec.ts`.
 
 ## Later options
 

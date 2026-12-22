@@ -1,0 +1,52 @@
+---
+/**
+ * The picture side of a product page: a small photo studio with the drawn vial or the group's clip. Under
+ * the pointer the vial lifts, opens and lets its contents rise; the clip leans towards the pointer.
+ * Movement: src/scripts/product-stage.ts and src/styles/product-page.css.
+ */
+import type { MediaName } from '../../lib/media';
+import type { NumberedIngredient } from '../../lib/products';
+import LoopingClip from '../ui/LoopingClip.astro';
+import MotionToggle from '../ui/MotionToggle.astro';
+import Vial from './Vial.astro';
+
+type Props =
+  { ingredient: NumberedIngredient; clip?: never } | { clip: MediaName; ingredient?: never };
+const { ingredient, clip } = Astro.props;
+---
+
+<div class:list={['product-stage', clip && 'product-stage--clip']} id="product-stage">
+  <span class="stage-sun" aria-hidden="true"></span>
+  <svg class="stage-dial" viewBox="-300 -300 600 600" aria-hidden="true" focusable="false">
+    <circle class="dial-line" r="291"></circle>
+    <g class="dial-scale">
+      <circle class="dial-ticks" r="279" pathLength="120"></circle>
+      <circle class="dial-ticks dial-ticks--long" r="275" pathLength="24"></circle>
+    </g>
+    <circle class="dial-line" r="232"></circle>
+    <circle class="dial-arc" r="291" pathLength="100"></circle>
+  </svg>
+  {ingredient && (
+    <>
+      <span class="stage-plinth" aria-hidden="true" />
+      <span class="stage-shadow" aria-hidden="true" />
+    </>
+  )}
+  <div class="stage-object">
+    <div class="stage-tilt">
+      {ingredient && <Vial product={ingredient} live openable />}
+      {clip && (
+        <span class="stage-clip card">
+          <LoopingClip name={clip} />
+          <span class="stage-glare" />
+        </span>
+      )}
+    </div>
+  </div>
+  <p class="stage-note">Illustration</p>
+  <MotionToggle subject="product picture" />
+</div>
+
+<script>
+  import '../../scripts/product-stage';
+</script>

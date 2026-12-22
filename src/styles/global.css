@@ -2,6 +2,8 @@
 @import './tokens.css';
 @import './base.css';
 @import './buttons.css';
+@import './card.css';
+@import './facts.css';
 @import './media-frame.css';
 @import './vial.css';
 @import './navigation.css';
@@ -17,4 +19,3 @@
 @import './footer.css';
 @import './inquiry.css';
 @import './product-page.css';
-@import './surfaces.css';

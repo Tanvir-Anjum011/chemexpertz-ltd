@@ -1,0 +1,29 @@
+---
+/** What is known about a product: one cell for each fact. Used on product pages and the home page. */
+import type { Fact } from '../../lib/products';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  facts: Fact[];
+  class?: string;
+}
+const { facts, class: className } = Astro.props;
+const icons = { monograph: 'document', group: 'layers', origin: 'pin', samples: 'vial' } as const;
+---
+
+<dl class:list={['facts', className]}>
+  {facts.map((fact) => (
+    <div class="fact" data-fact={fact.key}>
+      <dt>
+        <span class="fact-icon">
+          <Icon name={icons[fact.key]} size={20} />
+        </span>
+        <span class="mono">{fact.label}</span>
+      </dt>
+      <dd>
+        <span class="fact-value">{fact.value}</span>
+        <span class="fact-note">{fact.note}</span>
+      </dd>
+    </div>
+  ))}
+</dl>

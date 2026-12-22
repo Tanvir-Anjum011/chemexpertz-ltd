@@ -81,15 +81,11 @@
   grid-template-columns: auto minmax(0, 1fr);
   gap: 18px;
   padding: 22px;
-  transition:
-    transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1),
-    box-shadow 0.4s;
+  border-radius: clamp(20px, 2vw, 26px);
+  transition: translate 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 .service-card:hover {
-  transform: translateY(-3px);
-  box-shadow:
-    0 0 0 1px rgb(255 255 255/0.95),
-    0 24px 44px -26px rgb(var(--rgb-shadow) / 0.55);
+  translate: 0 -4px;
 }
 .service-icon {
   display: grid;
@@ -105,11 +101,8 @@
   );
   box-shadow: 0 0 0 5px rgb(255 255 255/0.6);
 }
-.service-card .mono {
-  color: var(--color-accent-text);
-}
 .service-card h3 {
-  margin-top: 6px;
+  margin-top: 0;
   font-size: clamp(22px, 6.4vw, 26px);
 }
 @media (max-width: 480px) {
@@ -119,7 +112,7 @@
     padding: 20px;
   }
 }
-.service-card p:not(.mono) {
+.service-card p {
   margin-top: 8px;
   color: var(--color-muted);
   font-size: 15px;

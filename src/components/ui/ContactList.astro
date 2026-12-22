@@ -1,0 +1,43 @@
+---
+/** The ways to reach the company, each with an icon. Used beside the inquiry form. */
+import { company } from '../../config/company';
+import Icon from './Icon.astro';
+
+// Hyphens that never break, so "Banani-1213" stays on one line.
+const address = company.address.replaceAll('-', '\u2011');
+const map = `https://www.google.com/maps/search/?${new URLSearchParams({ api: '1', query: company.address })}`;
+
+const rows = [
+  { icon: 'pin', label: 'Office', links: [{ label: address, href: map, newTab: true }] },
+  { icon: 'phone', label: 'Mobile', links: company.phones },
+  {
+    icon: 'mail',
+    label: 'Email',
+    links: company.emails.map((email) => ({ label: email, href: `mailto:${email}` })),
+  },
+  { icon: 'globe', label: 'Website', links: [company.website] },
+] as const;
+---
+
+<address class="contact-list">
+  {rows.map((row) => (
+    <div class="contact-row">
+      <span class="contact-icon">
+        <Icon name={row.icon} size={20} />
+      </span>
+      <div>
+        <p class="mono">{row.label}</p>
+        {row.links.map((link) =>
+          'newTab' in link ? (
+            <a href={link.href} target="_blank" rel="noopener noreferrer">
+              {link.label}
+              <span class="visually-hidden"> (opens Google Maps in a new tab)</span>
+            </a>
+          ) : (
+            <a href={link.href}>{link.label}</a>
+          ),
+        )}
+      </div>
+    </div>
+  ))}
+</address>

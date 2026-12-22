@@ -69,3 +69,17 @@ Add new ones at the bottom: date, decision, reason.
 24. **2026-12-23 — Buttons swap colours on hover, cards are glass.** Asked
     for by the owner, with a glass contact form as the example. The form lies
     partly over the orange panel. Every text was measured to stay readable.
+25. **2026-12-23 — The logo stands free, without a box.** White on the orange
+    bar, orange and white on dark. Replaces the white plate of decision 19.
+26. **2026-12-23 — Product pages fill the screen and have no footer.** Asked
+    for by the owner. The vial opens under the pointer or after a tap; arrows
+    lead to the next product.
+27. **2026-12-23 — The map is a dark card of dots that lights up whole
+    countries,** as in the company profile. Countries are buttons.
+28. **2026-12-23 — Cards share one frame: a hairline with copper light in two
+    corners.** The map and the footer are dark cards.
+29. **2026-12-23 — Partner logos rest, then glide on by one card,** so they
+    can be read. They were redrawn sharper from the profile's small picture;
+    official files are still needed before launch.
+30. **2026-12-23 — Astro's picture resizer is closed in the finished site.**
+    It let anyone keep the server busy, and all pictures are made in advance.

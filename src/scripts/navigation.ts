@@ -69,7 +69,10 @@ export function startNavigation() {
 
   /* current section, scrolled look, back to top */
   const findCurrent = () => {
-    if (!sections.some(Boolean)) return undefined;
+    if (!sections.some(Boolean)) {
+      const onProduct = location.pathname.startsWith('/products/');
+      return onProduct ? tabs.find((tab) => tab.hash === '#products') : undefined;
+    }
     const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
     if (atEnd) return tabs.at(-1);
     const line = innerHeight * 0.4;

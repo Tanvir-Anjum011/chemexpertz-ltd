@@ -67,23 +67,20 @@
   letter-spacing: -0.02em;
   white-space: nowrap;
 }
-.brand {
-  --lgrey: #5f6063;
-}
 .brand .logo {
   display: block;
   width: clamp(166px, 14.6vw, 210px);
   height: auto;
   overflow: visible;
 }
-.footer-card .brand .logo {
-  width: clamp(210px, 20vw, 264px);
-}
-/* the official orange-red logo needs a light plate on the orange bar */
+/* on the orange bar the logo is all white, without a box behind it */
 .site-nav .brand {
-  padding: 0 12px;
-  border-radius: 10px;
-  background: #fff;
+  --logo-name: #fff;
+  --logo-name-end: #fff;
+  --logo-tick: #fff;
+}
+.site-nav .logo {
+  width: clamp(176px, 14.6vw, 226px);
 }
 /* logo: wipes in from the left once, then the tick lands; the tick repeats on hover */
 .site-nav .logo {

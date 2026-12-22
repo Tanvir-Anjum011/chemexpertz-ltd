@@ -20,6 +20,8 @@ The safest part is what does not exist: no database, no logins, no admin page, n
 | Forms from other websites (CSRF)                  | Origin check                                                                               | `security.spec.ts`         |
 | Spam and floods                                   | Hidden trap field; 5 messages per visitor in 10 minutes; 60 in total per hour; 64 KB limit | both                       |
 | Site shown inside another site                    | `frame-ancestors 'none'`                                                                   | `security.spec.ts`         |
+| Keeping the server busy                           | Astro's picture resizer is closed; long and odd input is refused quickly                   | `security.spec.ts`         |
+| False host names, links that lead elsewhere       | Only our own domain is trusted; nothing from the request is repeated in a page             | `security.spec.ts`         |
 | Database injection, fake payments, login guessing | Not possible: these features do not exist                                                  |                            |
 
 The products a visitor chooses are kept in the browser tab only (`sessionStorage`): names and quantities,
@@ -27,6 +29,10 @@ no personal details. The server accepts at most 20 of them, and only names from 
 
 Headers are set in `server/security-headers.mjs` for every response. Visitors' details are never logged
 or stored on the server.
+
+Also tried by hand on 2026-12-23, with raw connections: 38 odd addresses, 14 forged headers on two host
+names and 17 kinds of broken requests. None crashed the server, led to another site or showed technical
+details.
 
 Rules follow the OWASP Cheat Sheet Series. Any new login, upload, database or outside script needs a
 security review first.
@@ -39,6 +45,8 @@ security review first.
   the built site and never handle visitors' data. `npm audit fix` changes nothing, and the forced fix would
   go back two major versions of Astro, so we wait for an update and check again before launch.
 - The per-visitor limit counts in the server's memory: a restart resets it.
+- Someone with many addresses could use up the 60 messages per hour. The form then asks visitors to write to
+  the email address instead, until the hour is over.
 
 ## Before launch
 

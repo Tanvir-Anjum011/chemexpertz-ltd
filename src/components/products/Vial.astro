@@ -1,20 +1,31 @@
 ---
-/** A drawn sample vial with the product's name on the label. `live` adds the moving reflections. */
+/**
+ * A drawn sample vial with the product's name on the label. `live` adds reflections that a script can
+ * move; `openable` adds a lid that can lift off, with small particles that rise from the vial.
+ */
 import { nameLines, type NumberedIngredient } from '../../lib/products';
 
 interface Props {
   product: NumberedIngredient;
   live?: boolean;
+  openable?: boolean;
 }
-const { product, live = false } = Astro.props;
+const { product, live = false, openable = false } = Astro.props;
 const [first, second] = nameLines(product.name);
-const filling = product.type === 'Pellets' ? '#vial-pellets' : '#vial-powder';
+const pellets = product.type === 'Pellets';
+const motes = Array.from({ length: 10 }, (_, index) =>
+  pellets ? '#mote-pellet' : `#mote-${(index % 3) + 1}`,
+);
 ---
 
 <svg class="vial" viewBox="0 0 100 196" aria-hidden="true" focusable="false">
   <ellipse class="vial-shadow" cx="50" cy="189" rx="36" ry="5" fill="url(#vial-shadow)"></ellipse>
   <use href="#vial-back"></use>
-  <use href={filling} color={product.colour}></use>
+  <use
+    class="vial-contents"
+    href={pellets ? '#vial-pellets' : '#vial-powder'}
+    color={product.colour}
+  ></use>
   <use href="#vial-label"></use>
   <g clip-path="url(#vial-clip)">
     <text class="vial-text vial-name" x="19" y="106.6" font-size="6.4">
@@ -33,12 +44,8 @@ const filling = product.type === 'Pellets' ? '#vial-pellets' : '#vial-powder';
   <use href="#vial-outline"></use>
   {live ? (
     <g clip-path="url(#vial-clip)">
-      <rect x="15.2" y="64" width="2.2" height="106" rx="1.1" fill="#fff" opacity=".35" />
-      <g class="vial-glint" transform="translate(30 0)">
-        <rect x="-12" y="48" width="24" height="132" fill="url(#vial-sheen)" opacity=".6" />
-        <rect x="-1.6" y="52" width="3.2" height="30" rx="1.6" fill="#fff" opacity=".7" />
-        <rect x="-1.6" y="130" width="3.2" height="46" rx="1.6" fill="#fff" opacity=".6" />
-      </g>
+      <use href="#vial-edge-light" />
+      <use class="vial-glint" href="#vial-glint" transform="translate(30 0)" />
     </g>
   ) : (
     <g fill="#fff">
@@ -46,13 +53,24 @@ const filling = product.type === 'Pellets' ? '#vial-pellets' : '#vial-powder';
       <rect x="80" y="66" width="2" height="100" rx="1" opacity=".35" />
     </g>
   )}
-  <use href="#vial-cap"></use>
-  {live && (
-    <g clip-path="url(#vial-cap-clip)">
-      <g class="vial-cap-glint" transform="translate(40 0)">
-        <rect x="-4" y="4" width="8" height="35" fill="url(#vial-sheen)" />
-        <rect x="-1.1" y="5" width="2.2" height="33" fill="#fff" opacity=".75" />
+  <use href="#vial-neck"></use>
+  {openable && (
+    <>
+      <ellipse class="vial-mouth" cx="50" cy="36" rx="20" ry="3.4" />
+      <g class="vial-motes">
+        {motes.map((mote) => (
+          <use class="vial-mote" href={mote} />
+        ))}
       </g>
-    </g>
+      <path class="vial-frame" d="M6 90v-9h9M94 90v-9h-9M6 122v9h9M94 122v9h-9" />
+    </>
   )}
+  <g class="vial-lid">
+    <use href="#vial-lid"></use>
+    {live && (
+      <g clip-path="url(#vial-cap-clip)">
+        <use class="vial-cap-glint" href="#vial-cap-glint" transform="translate(40 0)" />
+      </g>
+    )}
+  </g>
 </svg>

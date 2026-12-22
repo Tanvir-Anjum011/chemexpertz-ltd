@@ -16,6 +16,7 @@ Keep it short: one line per item, newest last. Dates are YYYY-MM-DD.
 - [x] First owner changes: headline in two lines, partners heading centred, animated world map, orange navigation bar (2026-12-23)
 - [x] Ten usability improvements: hero search, 88 product pages, several products per inquiry, fuller form, phone bar, folded groups, About in the menu, no "Step" labels, no repeated picture or slogan, larger small text (2026-12-23)
 - [x] Alternate hover colours on all buttons and glass cards (2026-12-23)
+- [x] Modern redesign asked for by the owner: full-screen product pages with an opening vial, fact cards, contact on one screen, dark dotted map, free-standing logo and new footer, clearer partner logos, new card borders; every fact checked, attack tests extended (2026-12-23)
 
 ## In progress
 - [ ] Owner reviews version 1 (`npm run dev`) and lists the changes wanted
@@ -32,7 +33,7 @@ Keep it short: one line per item, newest last. Dates are YYYY-MM-DD.
 - Address: the profile and leaflet both give House-91, Flat-1B, Block-B, Road-04, Banani; the old site's House # 79 (Sikder Plaza) is treated as outdated. Confirm.
 - Spelling of "Cabergolin", "Olapatadine HCl" and "Tretinon" in the product list.
 - What the 16 "We are worldwide" countries mean (suppliers, principals or customers?).
-- Partner logos: shown in the prototype at the owner's request. Before launch, confirm each company's permission, get official logo files (the profile's are only about 100 px wide) and name the flower logo.
+- Partner logos: shown in the prototype at the owner's request. Before launch, confirm each company's permission, get official logo files (ours are sharpened copies of the profile's, which are only about 100 px wide) and name the flower logo.
 - Licences for the profile's stock pictures (cover, vials, tablets, cows, glassware) before the public site uses them.
 - "Leading" distributor is now used at the owner's request; have something to support it before launch.
 - Which hosting was bought with the domain, and does it run Node.js?

@@ -51,7 +51,7 @@
 @media (hover: hover) {
   .inquiry-toggle--icon:hover .inquiry-toggle-mark {
     background: var(--color-accent);
-    color: var(--color-ink);
+    color: var(--color-on-light);
     transform: scale(1.08);
   }
 }
@@ -121,8 +121,8 @@
   .inquiry-bar-call {
     display: inline-flex;
   }
-  /* two floating controls would cover the page: the bar takes the place of "back to top" */
-  body:has(.inquiry-bar.is-visible) .to-top {
+  /* two floating controls would cover the page, and the logo already leads to the top */
+  .to-top {
     display: none;
   }
 }
@@ -130,42 +130,30 @@
 /* products inside the form */
 .inquiry-products {
   display: grid;
-  gap: 12px;
-  margin: 4px 0;
-  padding: 16px;
-  border: 0;
-  border-radius: 18px;
-  background: var(--surface-inset);
-  box-shadow: var(--shadow-inset);
-}
-.inquiry-products legend {
-  float: left;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
   padding: 0;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--color-accent-text);
+  border: 0;
 }
 .inquiry-line {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
   gap: 10px;
-  align-items: start;
-}
-.inquiry-products :is(input, select) {
-  background: #fff;
 }
 .inquiry-add {
   gap: 9px;
-  min-height: 48px;
-  margin-top: 29px;
+  min-height: calc(42px + 2 * var(--field-air));
+  border-radius: 14px;
 }
+/* up to three chosen products are visible, more can be scrolled, so the form keeps its size */
 .inquiry-list {
   display: grid;
   gap: 6px;
+  max-height: 162px;
   margin: 0;
   padding: 0;
+  overflow-y: auto;
   list-style: none;
 }
 .inquiry-list:empty {
@@ -173,17 +161,25 @@
 }
 .inquiry-list li {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 44px;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 44px;
   align-items: center;
   gap: 10px;
-  padding: 6px 6px 6px 14px;
+  min-height: 50px;
+  padding: 2px 3px 2px 15px;
   border-radius: 14px;
-  background: #fff;
+  background: var(--tint-light);
 }
 .inquiry-row-name {
   font-size: 15px;
   font-weight: 500;
   line-height: 1.3;
+}
+.inquiry-list li input[name='quantity'] {
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: rgb(255 255 255/0.85);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent-text) 78%, transparent);
 }
 .inquiry-remove {
   display: grid;
@@ -192,7 +188,7 @@
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 10px;
+  border-radius: 12px;
   background: none;
   color: var(--color-muted);
   cursor: pointer;
@@ -208,16 +204,7 @@
   .inquiry-line {
     grid-template-columns: minmax(0, 1fr);
   }
-  .inquiry-add {
-    width: 100%;
-    margin-top: 0;
-  }
   .inquiry-list li {
-    grid-template-columns: minmax(0, 1fr) 44px;
-    padding: 6px 6px 10px 12px;
-  }
-  .inquiry-list li input[name='quantity'] {
-    grid-column: 1;
-    grid-row: 2;
+    grid-template-columns: minmax(0, 1fr) 6.4em 44px;
   }
 }

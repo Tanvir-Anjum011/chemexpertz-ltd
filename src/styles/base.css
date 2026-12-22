@@ -166,9 +166,30 @@ main:focus {
   color: var(--color-muted);
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  ::before,
+  ::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* a warm wash behind the glass of two sections, so there is something to see through it.
+   It fades to nothing before the top and bottom edge, so no line shows between sections */
+#products,
+#contact {
+  background:
+    radial-gradient(75% 45% at 92% 37%, rgb(var(--rgb-soft) / 0.95), rgb(var(--rgb-soft) / 0) 78%),
+    radial-gradient(70% 45% at 4% 63%, rgb(var(--rgb-accent) / 0.2), rgb(var(--rgb-accent) / 0) 78%);
+}
+
+/* going from page to page fades instead of flashing; the navigation bar stays where it is */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  .site-nav {
+    view-transition-name: site-nav;
   }
 }

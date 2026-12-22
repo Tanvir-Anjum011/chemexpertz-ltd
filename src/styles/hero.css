@@ -71,6 +71,7 @@
 }
 .director-photo {
   position: relative;
+  z-index: 1; /* above the card's border */
   width: 120px;
   height: 120px;
   margin: -60px 0 14px;
@@ -135,6 +136,8 @@
 .hotspot {
   position: absolute;
   z-index: 3;
+  left: 0;
+  top: 0;
   width: 0;
   height: 0;
 }
@@ -256,7 +259,8 @@
   align-items: center;
   gap: 14px;
   width: min(370px, 66%);
-  padding: 9px;
+  padding: 11px;
+  border-radius: 22px;
   transition:
     opacity 0.4s,
     transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
@@ -270,6 +274,9 @@
   place-items: center;
   width: 62px;
   height: 74px;
+}
+.spotlight-vial {
+  border-radius: 14px;
 }
 .spotlight-vial svg {
   height: 66px;
@@ -392,7 +399,8 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 16px 18px 18px;
+  padding: 18px 20px 20px;
+  border-radius: clamp(20px, 2vw, 26px);
 }
 .stats .stat-name {
   font-size: 14px;
@@ -455,5 +463,14 @@
   }
   .stats .mono {
     display: none;
+  }
+}
+
+/* real blur only where something shows through: it costs power on every frame */
+@media (min-width: 901px) {
+  .director-card,
+  .spotlight {
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
   }
 }

@@ -29,13 +29,11 @@
 .product-search-field svg {
   flex: none;
 }
-.product-search input,
-.product-search input:focus {
+.product-search input {
   min-height: 46px;
-  padding: 0;
-  border: 0;
-  background: none;
-  box-shadow: none;
+}
+.product-search input:focus {
+  outline: none; /* the box around it shows the focus */
 }
 ::-webkit-search-cancel-button {
   filter: grayscale(1);

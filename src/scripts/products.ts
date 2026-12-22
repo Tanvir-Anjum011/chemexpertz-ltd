@@ -1,5 +1,5 @@
 /** Connects the hero search, the product line with its detail panel, and the full list. */
-import { NOT_STATED } from '../lib/products';
+import { ingredientFacts } from '../lib/products';
 import { startCatalogue } from './catalogue';
 import { find, findAll } from './dom';
 import { updateToggles } from './inquiry-bar';
@@ -19,8 +19,11 @@ function showDetail(index: number) {
   detail('code').textContent = code ?? '';
   detail('name').textContent = name;
   detail<HTMLAnchorElement>('name').href = path;
-  detail('monograph').textContent = monograph ?? NOT_STATED;
-  detail('origin').textContent = origin ?? NOT_STATED;
+  for (const { key, value, note } of ingredientFacts({ monograph, origin })) {
+    const cell = find(`[data-fact="${key}"]`, panel);
+    find('.fact-value', cell).textContent = value;
+    find('.fact-note', cell).textContent = note;
+  }
   for (const button of findAll('[data-request]', panel)) {
     const lead =
       button.dataset.request === 'sample' ? 'Request a sample of' : 'Request details for';

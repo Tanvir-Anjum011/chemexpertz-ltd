@@ -4,14 +4,14 @@
   order: 1
   name: Prompt response
   text: From our first reply to your initial inquiry, we aim to exceed your expectations at every step.
-  tags: [Initial inquiry, Quotations, Follow-up]
+  tags: [Initial inquiry, Prompt service]
   icon: clock
 
 - id: technical-support
   order: 2
   name: Technical support
   text: Technical support, product testing and development, from people with local and international market knowledge.
-  tags: [Technical support, Product testing, Development]
+  tags: [Product testing, Development]
   icon: flask
 
 - id: global-sampling

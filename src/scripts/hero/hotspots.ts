@@ -58,8 +58,7 @@ export function startHotspots(hero: HTMLElement) {
         const place = places[element.dataset.place ?? ''];
         if (!place) continue;
         const x = place[0] - scene.x;
-        element.style.left = `${x}px`;
-        element.style.top = `${place[1] - scene.y}px`;
+        element.style.translate = `${x}px ${place[1] - scene.y}px`;
         placeNote(element, x, scene.width);
       }
     },

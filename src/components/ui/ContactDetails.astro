@@ -1,19 +1,18 @@
 ---
-/** Address, phones, emails and website. Used in the contact section and the footer. */
+/** Address, phones, emails and website, in columns. Used in the footer. */
 import { company } from '../../config/company';
 
 interface Props {
   class: string;
-  addressLabel: string;
 }
-const { class: className, addressLabel } = Astro.props;
+const { class: className } = Astro.props;
 // Hyphens that never break, so "Banani-1213" stays on one line.
 const address = company.address.replaceAll('-', '\u2011');
 ---
 
 <address class={className}>
   <div>
-    <p class="mono">{addressLabel}</p>
+    <p class="mono">Office</p>
     <p>{address}</p>
   </div>
   <div>

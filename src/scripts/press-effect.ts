@@ -104,15 +104,21 @@ export function startPressEffect() {
     press(target, box.left + box.width / 2, box.top + box.height / 2);
   });
 
-  // A soft light follows the cursor across a hovered button.
+  // A soft light follows the cursor across a hovered button and along the edge of a hovered card.
   document.addEventListener(
     'pointermove',
     (event) => {
-      const button = (event.target as Element).closest<HTMLElement>('.btn');
-      if (!button) return;
-      const box = button.getBoundingClientRect();
-      button.style.setProperty('--mx', `${event.clientX - box.left}px`);
-      button.style.setProperty('--my', `${event.clientY - box.top}px`);
+      const target = event.target as Element;
+      for (const [selector, x, y] of [
+        ['.btn', '--mx', '--my'],
+        ['.card', '--light-x', '--light-y'],
+      ] as const) {
+        const element = target.closest<HTMLElement>(selector);
+        if (!element) continue;
+        const box = element.getBoundingClientRect();
+        element.style.setProperty(x, `${event.clientX - box.left}px`);
+        element.style.setProperty(y, `${event.clientY - box.top}px`);
+      }
     },
     { passive: true },
   );

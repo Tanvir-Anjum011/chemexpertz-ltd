@@ -17,9 +17,11 @@ interface Props {
   description?: string;
   /** Keeps a page out of search engines. */
   hidden?: boolean;
+  /** Product pages fill the whole screen and have no footer. */
+  footer?: boolean;
 }
 
-const { title, description = company.description, hidden = false } = Astro.props;
+const { title, description = company.description, hidden = false, footer = true } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL('/og-image.png', Astro.site);
 
@@ -52,7 +54,7 @@ const organization = {
     <meta property="og:image" content={socialImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${company.name} home page`} />
+    <meta property="og:image:alt" content={`${company.name}: ${company.slogan.join(' ')}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -68,13 +70,13 @@ const organization = {
     <a class="skip-link" href="#main">
       Skip to content
     </a>
-    <div class="sheet">
+    <div class:list={['sheet', !footer && 'sheet--full']}>
       <Header />
       <main id="main" tabindex="-1">
         <slot />
       </main>
     </div>
-    <Footer />
+    {footer && <Footer />}
     <BackToTop />
     <InquiryBar />
     <script>

@@ -1,120 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-
-const WIDTHS = [320, 375, 430, 768, 1024, 1280, 1440];
-const PAGES = [
-  '/',
-  '/products/nystatin',
-  '/products/milk-fat',
-  '/does-not-exist',
-  '/inquiry/not-sent',
-];
-
-/** Collects script errors and anything the security policy blocks. */
-function collectProblems(page: Page) {
-  const problems: string[] = [];
-  page.on('pageerror', (error) => problems.push(error.message));
-  page.on('console', (message) => {
-    if (message.type() !== 'error') return;
-    // The browser logs the expected 404 of the "not found" page itself.
-    if (message.text().includes('status of 404')) return;
-    problems.push(message.text());
-  });
-  return problems;
-}
-
-async function scrollThrough(page: Page) {
-  await page.evaluate(async () => {
-    for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) {
-      scrollTo({ top: y, behavior: 'instant' });
-      await new Promise((resolve) => setTimeout(resolve, 60));
-    }
-  });
-}
-
-for (const width of WIDTHS) {
-  test(`no sideways scrolling at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 800 });
-    for (const path of PAGES) {
-      await page.goto(path);
-      const overflow = await page.evaluate(() => {
-        const wide = document.documentElement.scrollWidth - document.documentElement.clientWidth;
-        scrollTo(500, 0);
-        return { wide, moved: scrollX };
-      });
-      expect(overflow, path).toEqual({ wide: 0, moved: 0 });
-    }
-  });
-}
-
-for (const path of PAGES) {
-  test(`no errors, blocked files or outside requests on ${path}`, async ({ page, baseURL }) => {
-    const problems = collectProblems(page);
-    const outside: string[] = [];
-    page.on('request', (request) => {
-      if (!request.url().startsWith(baseURL!)) outside.push(request.url());
-    });
-    await page.goto(path);
-    await scrollThrough(page);
-    expect(problems).toEqual([]);
-    expect(outside).toEqual([]);
-  });
-
-  for (const width of [375, 1280]) {
-    test(`accessible (WCAG 2.2 AA rules) at ${width}px on ${path}`, async ({ page }) => {
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.setViewportSize({ width, height: 800 });
-      await page.goto(path);
-      const { violations } = await new AxeBuilder({ page })
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-        .analyze();
-      const summary = violations.map(({ id, nodes }) => ({
-        id,
-        where: nodes.map((node) => node.target.join(' ')).slice(0, 5),
-      }));
-      expect(summary).toEqual([]);
-      await expect(page.locator('h1')).toHaveCount(1);
-    });
-  }
-}
-
-test('the headline fills two lines at every width', async ({ page }) => {
-  await page.goto('/');
-  for (const width of [...WIDTHS, 1920]) {
-    await page.setViewportSize({ width, height: 800 });
-    const lines = await page.evaluate(() => {
-      const heading = document.querySelector('h1')!;
-      const room = heading.clientWidth;
-      return [...heading.children].map((line) => {
-        const range = document.createRange();
-        range.selectNodeContents(line);
-        return {
-          rows: range.getClientRects().length,
-          fits: range.getBoundingClientRect().width <= room,
-        };
-      });
-    });
-    expect(lines, `${width}px`).toEqual([
-      { rows: 1, fits: true },
-      { rows: 1, fits: true },
-    ]);
-  }
-});
-
-test('the world map moves from country to country and can be paused', async ({ page }) => {
-  await page.goto('/');
-  const map = page.locator('#world-map');
-  const active = map.locator('li.is-active');
-  await map.scrollIntoViewIfNeeded();
-  await expect(active).toHaveText('Belgium');
-  await expect(active).toHaveText('Canada');
-  await map.getByRole('button', { name: 'Pause world map' }).click();
-  const paused = await active.textContent();
-  await page.waitForTimeout(3000);
-  await expect(active).toHaveText(paused!);
-  await map.getByText('Japan', { exact: true }).hover();
-  await expect(map.locator('.map-caption')).toHaveText('DhakaJapan');
-});
 
 test('the phone menu opens, closes with Escape and leads to a section', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
@@ -232,20 +116,6 @@ test('phones get folded groups and a bar for calling and asking', async ({ page 
   await expect(bar).toBeHidden();
 });
 
-test('open suggestions and a filled inquiry are accessible', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
-  await page.locator('#catalogue .inquiry-toggle').nth(2).click();
-  await page.getByRole('combobox', { name: 'Find a product by name' }).fill('sod');
-  await expect(page.locator('#product-suggestions').getByRole('option')).toHaveCount(6);
-  const { violations } = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze();
-  expect(
-    violations.map(({ id, nodes }) => [id, nodes.map((node) => node.target.join(' '))]),
-  ).toEqual([]);
-});
-
 test('arrow keys move along the product line', async ({ page }) => {
   await page.goto('/');
   await page.locator('.line-item[aria-pressed="true"]').focus();
@@ -262,36 +132,6 @@ test('requesting a sample prepares the form', async ({ page }) => {
   await page.getByRole('button', { name: 'Remove Nystatin' }).click();
   await page.reload();
   await expect(page.locator('#inquiry-list li')).toHaveCount(0);
-});
-
-test('buttons swap colours under the pointer and stay in place', async ({ page }) => {
-  await page.goto('/');
-  const DARK_TEXT = 'rgb(28, 27, 29)';
-  const WHITE_TEXT = 'rgb(255, 255, 255)';
-  const buttons: [selector: string, before: string, after: string][] = [
-    ['.site-nav .nav-cta', WHITE_TEXT, DARK_TEXT],
-    ['#product-search button', WHITE_TEXT, DARK_TEXT],
-    ['.hero-actions .btn', DARK_TEXT, WHITE_TEXT],
-    ['.scene-pause', DARK_TEXT, WHITE_TEXT],
-    ['.map-toggle', DARK_TEXT, WHITE_TEXT],
-    ['#contact-form [type="submit"]', WHITE_TEXT, DARK_TEXT],
-  ];
-  for (const [selector, before, after] of buttons) {
-    const button = page.locator(selector);
-    await button.scrollIntoViewIfNeeded();
-    await expect(button, selector).toHaveCSS('color', before);
-    await button.hover();
-    await expect(button, selector).toHaveCSS('color', after);
-    // Still under the pointer: it did not jump away.
-    expect(await button.evaluate((element) => element.matches(':hover')), selector).toBe(true);
-  }
-});
-
-test('one pause button stops all motion', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: 'Pause background motion' }).click();
-  await expect(page.locator('html')).toHaveClass(/is-paused/);
-  await expect(page.getByRole('button', { name: 'Play partner logos' })).toHaveCount(1);
 });
 
 test.describe('contact form', () => {

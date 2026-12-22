@@ -1,7 +1,13 @@
 ---
 /** Details of the vial under the light. src/scripts/products.ts fills in each new choice. */
-import { NOT_STATED, productCode, productPath, type NumberedIngredient } from '../../lib/products';
+import {
+  ingredientFacts,
+  productCode,
+  productPath,
+  type NumberedIngredient,
+} from '../../lib/products';
 import ProductActions from '../ui/ProductActions.astro';
+import ProductFacts from './ProductFacts.astro';
 
 interface Props {
   product: NumberedIngredient;
@@ -9,30 +15,19 @@ interface Props {
 const { product } = Astro.props;
 ---
 
-<div class="product-detail" id="product-detail">
-  <div>
-    <p class="mono" data-detail="code">
-      {productCode(product)}
-    </p>
-    <h3>
-      <a href={productPath(product.id)} data-detail="name">
-        {product.name}
-      </a>
-    </h3>
+<div class="product-detail card" id="product-detail">
+  <div class="product-detail-head">
+    <div>
+      <p class="mono" data-detail="code">
+        {productCode(product)}
+      </p>
+      <h3>
+        <a href={productPath(product.id)} data-detail="name">
+          {product.name}
+        </a>
+      </h3>
+    </div>
+    <ProductActions product={product.name} />
   </div>
-  <ProductActions product={product.name} />
-  <dl>
-    <div>
-      <dt class="mono">Monograph</dt>
-      <dd data-detail="monograph">{product.monograph ?? NOT_STATED}</dd>
-    </div>
-    <div>
-      <dt class="mono">Origin</dt>
-      <dd data-detail="origin">{product.origin ?? NOT_STATED}</dd>
-    </div>
-    <div>
-      <dt class="mono">Samples</dt>
-      <dd>Available before purchase</dd>
-    </div>
-  </dl>
+  <ProductFacts facts={ingredientFacts(product)} />
 </div>
