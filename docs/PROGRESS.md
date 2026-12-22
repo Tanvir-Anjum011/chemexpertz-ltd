@@ -9,9 +9,11 @@ Keep it short: one line per item, newest last. Dates are YYYY-MM-DD.
 - [x] Design and testing skills added in .claude/skills (2026-12-11)
 - [x] Company facts register: docs/COMPANY_FACTS.md, with the 57-product leaflet list (2026-12-14)
 - [x] Progress and decision logs: docs/PROGRESS.md, docs/DECISIONS.md (2026-12-14)
+- [x] Company facts updated from the company profile: contact, emails, vision, mission, services, 64 APIs with monograph and origin, packaging, dairy and textile products (2026-12-22)
+- [x] chemexpertz-assets/ (profile, leaflet, video) kept on the Mac only and ignored by Git (2026-12-22)
 
 ## In progress
-- [ ] Final HTML prototype (Prototype session, local only, never pushed)
+- [ ] Final HTML prototype (local only, never pushed). 2026-12-22: brand orange #F15A24 palette and company profile content applied
 
 ## Next
 - [ ] Meet the chairman and MD with the prototype; collect corrections and missing facts
@@ -22,8 +24,8 @@ Keep it short: one line per item, newest last. Dates are YYYY-MM-DD.
 - [ ] Break the build into steps and list them here
 
 ## Open questions for the owner
-- Which address and phone numbers are current (website vs leaflet)? See COMPANY_FACTS.md.
-- Company email address (not yet known).
-- Spelling of "Cabergolin" and "Olapatadine HCl" in the product list.
-- Is "we identify and qualify manufacturers" (prototype Services section) a true claim?
-- Permission to name any customers (none may be shown until confirmed).
+- Address: the profile and leaflet both give House-91, Flat-1B, Block-B, Road-04, Banani; the old site's House # 79 (Sikder Plaza) is treated as outdated. Confirm.
+- Spelling of "Cabergolin", "Olapatadine HCl" and "Tretinon" in the product list.
+- What the 16 "We are worldwide" countries mean (suppliers, principals or customers?).
+- Permission to name any partner or customer from the profile (none may be shown until confirmed).
+- The profile calls the company "leading"; keep off the site unless it can be supported.
