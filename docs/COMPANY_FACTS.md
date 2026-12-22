@@ -28,7 +28,8 @@ Sources: the old website chemexpertz.com (checked 2026-12-11), the product leafl
 
 ## About, vision, mission (company profile, owner's wording)
 - **Introducing:** Our personnel are technical experts with extensive market knowledge and a passion for innovation. Our approach to business is entrepreneurial, dynamic and flexible. We place partnership with customers and principals at the heart of our activities and aim to provide effective, sustainable and reliable solutions.
-- **About:** We provide a diverse range of products and innovative service to more than 150 customers and principals, at home and abroad, through qualified personnel. We consult with customers and principals to develop new ways to create value for our partners. Our personnel are experts in their field with wide local and international market knowledge.
+- **About:** Chemexpertz Ltd. is a leading specialty chemicals distributor in Bangladesh ("leading" is the profile's claim; the owner asked for it to be included on 2026-12-22). We provide a diverse range of products and innovative service to more than 150 customers and principals, at home and abroad, through qualified personnel. We consult with customers and principals to develop new ways to create value for our partners. Our personnel are experts in their field with wide local and international market knowledge.
+- **Belief:** "Your satisfaction is our achievement."
 - **Vision:** To support our customers and principals in driving a dynamic, innovative and creative business.
 - **Mission:** We will ensure quality, reliability and continuous innovation, enhancing the sustainability and value of all partners.
 - **Services:** Prompt response to every inquiry; technical support, product testing and development; a global sampling service so customers can evaluate product quality before ordering; best quality at a competitive price with prompt service.
@@ -39,7 +40,7 @@ Belgium, Canada, China, France, Greece, Hungary, India, Japan, Korea, Malaysia, 
 
 ## Partners (logos on the profile page "Our Partners")
 Square, Opsonin Pharma, Incepta, ACI, Beximco Pharma, ACME, SK+F, Aristopharma, Nipro JMI Pharma, Healthcare, Kumudini Pharma, Orion Pharma, Popular, Everest, Globe Pharmaceuticals, Alco, Shinil Pharma, Euro, DBL Group, (unnamed flower logo), BioPharma, Apex Pharma, Team, Radiant Pharmaceuticals, Chemist, Beacon Pharmaceuticals, Julphar, Pharmasia, Ethical Drugs, UniMed UniHealth, General Pharmaceuticals, Albion, Ziska Pharma, Advent Pharma, Bridge, Sharif Pharma, Delta.
-[TO CONFIRM: permission to name or show any of these on the site; none may appear until the owner confirms]
+The owner asked for all 37 logos to be shown on 2026-12-22; they are in the local prototype. [TO CONFIRM before the public site: each company's permission to use its logo, an official logo file from each, and the name of the flower logo]
 
 ## Products
 Leaflet and profile merged, A to Z. Monograph and origin are given only where the profile states them.

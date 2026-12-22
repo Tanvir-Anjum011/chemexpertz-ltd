@@ -38,3 +38,6 @@ Add new ones at the bottom: date, decision, reason.
     accents, never for small text or white text on it.
 12. **2026-12-22 — Company assets stay local.** chemexpertz-assets/ (profile,
     leaflet, video) is ignored by Git and never pushed.
+13. **2026-12-22 — The site shows the partners.** A rolling logo section
+    follows the hero. Before the public launch each company's permission and
+    an official logo file are needed (see docs/PROGRESS.md).

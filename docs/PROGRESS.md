@@ -13,7 +13,7 @@ Keep it short: one line per item, newest last. Dates are YYYY-MM-DD.
 - [x] chemexpertz-assets/ (profile, leaflet, video) kept on the Mac only and ignored by Git (2026-12-22)
 
 ## In progress
-- [ ] Final HTML prototype (local only, never pushed). 2026-12-22: brand orange #FB8136, company profile content, FAQ removed, hero told as a short film in code (stand-in for the AI video in decision 7; Higgsfield had 0 credits)
+- [ ] Final HTML prototype (local only, never pushed). 2026-12-22: brand orange #FB8136, company profile content, FAQ removed, hero told as a short film in code (stand-in for the AI video in decision 7; Higgsfield had 0 credits), partners section with 37 rolling logos, About section and profile pictures
 
 ## Next
 - [ ] Meet the chairman and MD with the prototype; collect corrections and missing facts
@@ -33,5 +33,6 @@ Keep it short: one line per item, newest last. Dates are YYYY-MM-DD.
 - Address: the profile and leaflet both give House-91, Flat-1B, Block-B, Road-04, Banani; the old site's House # 79 (Sikder Plaza) is treated as outdated. Confirm.
 - Spelling of "Cabergolin", "Olapatadine HCl" and "Tretinon" in the product list.
 - What the 16 "We are worldwide" countries mean (suppliers, principals or customers?).
-- Permission to name any partner or customer from the profile (none may be shown until confirmed).
-- The profile calls the company "leading"; keep off the site unless it can be supported.
+- Partner logos: shown in the prototype at the owner's request. Before launch, confirm each company's permission, get official logo files (the profile's are only about 100 px wide) and name the flower logo.
+- Licences for the profile's stock pictures (cover, map, vials, tablets, cows, glassware) before the public site uses them.
+- "Leading" distributor is now used at the owner's request; have something to support it before launch.
