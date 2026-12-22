@@ -35,13 +35,14 @@ export function startMotionControls() {
   reducedMotion.addEventListener('change', notify);
 }
 
-/** Calls `callback` with true when the element enters the screen, false when it leaves. */
+/** Calls `callback` with true when the element enters the screen (or comes near it), false when it leaves. */
 export function watchVisibility(
   element: Element,
   callback: (visible: boolean) => void,
-  threshold = 0,
+  options: IntersectionObserverInit = {},
 ) {
-  new IntersectionObserver((entries) => callback(entries.at(-1)?.isIntersecting ?? false), {
-    threshold,
-  }).observe(element);
+  new IntersectionObserver(
+    (entries) => callback(entries.at(-1)?.isIntersecting ?? false),
+    options,
+  ).observe(element);
 }

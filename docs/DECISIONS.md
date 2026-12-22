@@ -83,3 +83,11 @@ Add new ones at the bottom: date, decision, reason.
     official files are still needed before launch.
 30. **2026-12-23 — Astro's picture resizer is closed in the finished site.**
     It let anyone keep the server busy, and all pictures are made in advance.
+31. **2026-12-23 — The navigation bar has a white curve with the official
+    logo.** The owner's choice (sketch number 6). It replaces the white logo of
+    decision 25; the orange stays #F36F21.
+32. **2026-12-23 — Partner logos roll without stopping.** They slow down when
+    pointed at and stop only with the pause button. Resting between moves
+    (decision 29) looked as if they were stuck.
+33. **2026-12-23 — Pages open with a short animation,** and sections glide
+    into place while scrolling. Asked for by the owner.

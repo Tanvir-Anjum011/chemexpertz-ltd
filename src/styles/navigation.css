@@ -1,17 +1,27 @@
-/* nav: brand, a row of grey tabs with a white plate that glides under the hovered or current one, and a tab group on the right */
+/* navigation bar: the logo on a white plate that flows into the orange, a row of tabs with a white marker that
+   glides under the pointed or current one, and the inquiry button */
 .site-nav {
+  --pad: clamp(14px, 2vw, 24px);
+  --logo: clamp(168px, 14.6vw, 226px);
+  --plate: calc(
+    var(--pad) + var(--logo) + clamp(8px, 1.2vw, 20px)
+  ); /* where the white starts to flow away */
+  --wave: clamp(58px, 7vw, 112px); /* how far it flows */
   position: fixed;
   z-index: 20;
   top: var(--frame);
   left: var(--frame);
   right: var(--frame);
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns:
+    minmax(calc(var(--plate) - var(--pad) + var(--wave) * 0.7), 1fr)
+    auto minmax(max-content, 1fr);
   align-items: center;
   gap: 16px;
-  padding: 14px clamp(14px, 2vw, 24px);
+  padding: 14px var(--pad);
   border-radius: clamp(20px, 2.4vw, 32px) clamp(20px, 2.4vw, 32px) 18px 18px;
-  background: var(--color-nav);
+  /* white behind the left corners, so no orange line shows around them */
+  background: linear-gradient(90deg, #fff 36px, var(--color-nav) 36px);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255/0.75),
     inset 0 -1px 0 rgb(var(--rgb-accent) / 0.3),
@@ -24,69 +34,110 @@
   border-radius: 18px;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255/0.8),
-    0 0 0 1px rgb(var(--rgb-accent) / 0.32),
+    0 0 0 1px rgb(var(--rgb-shadow) / 0.16),
     0 18px 38px -22px rgb(var(--rgb-shadow) / 0.55);
 }
-.brand,
-.nav-links a,
-.nav-actions > * {
-  animation: navin 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+
+/* ---------- the white plate and its two paler waves ---------- */
+.nav-plate {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
 }
-.nav-links li:nth-child(1) a {
-  animation-delay: 50ms;
+/* a hairline keeps the white visible on a white page */
+.nav-plate::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(var(--rgb-shadow) / 0.14);
 }
-.nav-links li:nth-child(2) a {
-  animation-delay: 100ms;
+.nav-wave {
+  position: absolute;
+  left: var(--plate);
+  top: 0;
+  width: var(--wave);
+  height: 100%;
+  overflow: visible;
+  fill: #fff;
+  transition: translate 0.7s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
-.nav-links li:nth-child(3) a {
-  animation-delay: 150ms;
+.nav-wave--near {
+  left: calc(var(--plate) + var(--wave) * 0.18);
+  fill: rgb(255 255 255/0.4);
+  transition-duration: 0.9s;
 }
-.nav-links li:nth-child(4) a {
-  animation-delay: 200ms;
+.nav-wave--far {
+  left: calc(var(--plate) + var(--wave) * 0.4);
+  fill: rgb(255 255 255/0.2);
+  transition-duration: 1.1s;
 }
-.nav-links li:nth-child(5) a {
-  animation-delay: 250ms;
+.nav-wave--plate {
+  filter: drop-shadow(3px 0 7px rgb(122 44 6/0.28));
 }
-.nav-actions > * {
-  animation-delay: 300ms;
-}
-@keyframes navin {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
+@media (hover: hover) {
+  .site-nav:has(.brand:hover) .nav-wave--plate {
+    translate: 7px 0;
+  }
+  .site-nav:has(.brand:hover) .nav-wave--near {
+    translate: 15px 0;
+  }
+  .site-nav:has(.brand:hover) .nav-wave--far {
+    translate: 25px 0;
   }
 }
+
+/* ---------- the logo ---------- */
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
   justify-self: start;
   min-height: 44px;
-  font-weight: 600;
-  font-size: 16px;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
 }
 .brand .logo {
   display: block;
-  width: clamp(166px, 14.6vw, 210px);
   height: auto;
   overflow: visible;
 }
-/* on the orange bar the logo is all white, without a box behind it */
-.site-nav .brand {
-  --logo-name: #fff;
-  --logo-name-end: #fff;
-  --logo-tick: #fff;
-}
 .site-nav .logo {
-  width: clamp(176px, 14.6vw, 226px);
+  width: var(--logo);
 }
-/* logo: wipes in from the left once, then the tick lands; the tick repeats on hover */
-.site-nav .logo {
-  animation: lgin 1s cubic-bezier(0.5, 0, 0.1, 1) 0.1s backwards;
+.logo-tick {
+  transform-box: fill-box;
+  transform-origin: 35% 100%;
 }
-@keyframes lgin {
+.brand:hover .logo-tick {
+  animation: tick-hop 0.55s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+@keyframes tick-hop {
+  35% {
+    transform: translateY(-14px) scale(1.12);
+  }
+}
+
+/* ---------- arriving on the site: the white flows in, the logo appears on it, the tick lands, the tabs follow.
+   Between our own pages the bar stays still (src/scripts/arrival.js) ---------- */
+.is-arriving .nav-wave {
+  animation: wave-in 1s cubic-bezier(0.25, 0.9, 0.25, 1) backwards;
+}
+.is-arriving .nav-wave--near {
+  animation-duration: 1.35s;
+}
+.is-arriving .nav-wave--far {
+  animation-duration: 1.7s;
+}
+@keyframes wave-in {
+  from {
+    transform: translateX(calc(36px - var(--plate)));
+  }
+}
+.is-arriving .site-nav .logo {
+  animation: logo-in 0.9s cubic-bezier(0.5, 0, 0.1, 1) 0.15s backwards;
+}
+@keyframes logo-in {
   from {
     clip-path: inset(-10% 100% -10% 0);
   }
@@ -94,33 +145,53 @@
     clip-path: inset(-10% -4% -10% 0);
   }
 }
-.logo-tick {
-  transform-box: fill-box;
-  transform-origin: 35% 100%;
+.is-arriving .site-nav .logo-tick {
+  animation: tick-in 0.55s cubic-bezier(0.3, 1.7, 0.5, 1) 0.9s backwards;
 }
-.site-nav .logo-tick {
-  animation: ltick 0.55s cubic-bezier(0.3, 1.7, 0.5, 1) 1s backwards;
-}
-.brand:hover .logo-tick {
-  animation: ltick2 0.55s cubic-bezier(0.3, 1.7, 0.5, 1);
-}
-@keyframes ltick {
+@keyframes tick-in {
   from {
     transform: translateY(-46px) scale(0.3);
     opacity: 0;
   }
 }
-@keyframes ltick2 {
-  0% {
-    transform: none;
-  }
-  35% {
-    transform: translateY(-14px) scale(1.12);
-  }
-  100% {
-    transform: none;
+.is-arriving :is(.nav-links a, .nav-actions > *) {
+  animation: tab-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+/* the marker waits for the word on it */
+.is-arriving .nav-indicator {
+  animation: marker-in 0.35s 0.3s backwards;
+}
+@keyframes marker-in {
+  from {
+    opacity: 0;
   }
 }
+.is-arriving .nav-links li:nth-child(1) a {
+  animation-delay: 0.2s;
+}
+.is-arriving .nav-links li:nth-child(2) a {
+  animation-delay: 0.26s;
+}
+.is-arriving .nav-links li:nth-child(3) a {
+  animation-delay: 0.32s;
+}
+.is-arriving .nav-links li:nth-child(4) a {
+  animation-delay: 0.38s;
+}
+.is-arriving .nav-links li:nth-child(5) a {
+  animation-delay: 0.44s;
+}
+.is-arriving .nav-actions > * {
+  animation-delay: 0.5s;
+}
+@keyframes tab-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* ---------- tabs ---------- */
 .nav-links {
   position: relative;
   isolation: isolate;
@@ -286,8 +357,24 @@
 .nav-menu[aria-expanded='true'] .menu-line-bottom {
   transform: translateY(-3.5px) rotate(-45deg);
 }
+/* small computers: slimmer tabs, so they keep clear of the white */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .site-nav {
+    gap: 10px;
+  }
+  .nav-links ul {
+    gap: 3px;
+  }
+  .nav-links a {
+    padding: 0 9px;
+  }
+}
 @media (max-width: 900px) {
   .site-nav {
+    --pad: 12px;
+    --logo: clamp(146px, 44vw, 190px);
+    --plate: calc(var(--pad) + var(--logo) + 6px);
+    --wave: clamp(46px, 14vw, 72px);
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 10px;
     padding: 10px 12px;
@@ -340,13 +427,15 @@
   .nav-links ul {
     flex-direction: column;
   }
+  .is-arriving .nav-links a {
+    animation: none; /* the menu opens as a whole */
+  }
   .nav-links.is-open {
     display: block;
     animation: menuin 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .nav-links a {
     display: flex;
-    animation: none;
     height: 46px;
     padding: 0 14px;
   }

@@ -32,7 +32,7 @@ src/
   layouts/              the frame around every page
   lib/                  shared helpers without side effects
   pages/                one file per address; pages/api/ is the only server code path
-  scripts/              browser behaviour, one file per feature
+  scripts/              browser behaviour, one file per feature; arrival.js runs before the page is drawn
     hero/               the hero scene: drawing, timing, spotlight
   server/inquiry/       form rules: limit, validation, email
   server/not-found.ts   closes Astro's picture resizer, which the site does not need

@@ -1,7 +1,53 @@
-/** What moves: the map, the partner logos, the product picture and the buttons, and how to stop it. */
-import { expect, test } from '@playwright/test';
+/** What moves: the openings, the map, the partner logos, the product picture and the buttons, and how to stop it. */
+import { expect, test, type Page } from '@playwright/test';
 
 test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+
+test('the navigation bar opens when a visitor arrives and stays still between our pages', async ({
+  page,
+}) => {
+  const waveAnimation = () =>
+    page.locator('.nav-wave--plate').evaluate((wave) => getComputedStyle(wave).animationName);
+  await page.goto('/');
+  expect(await waveAnimation()).toBe('wave-in');
+  await page.locator('.item-link').first().click();
+  await page.waitForURL('**/products/**');
+  expect(await waveAnimation()).toBe('none');
+});
+
+test('texts can be read from the first moment a page opens', async ({ page }) => {
+  for (const [path, texts] of [
+    ['/', '.hero h1, .hero h1 span, .hero-lead, .product-search'],
+    ['/products/nystatin', '.product-title, h1, .facts, .product-actions, .product-note'],
+  ] as const) {
+    await page.goto(path, { waitUntil: 'commit' });
+    await page.locator(texts).last().waitFor();
+    const opacities = await page
+      .locator(texts)
+      .evaluateAll((elements) => elements.map((element) => getComputedStyle(element).opacity));
+    expect(new Set(opacities), path).toEqual(new Set(['1']));
+  }
+});
+
+test('after the opening everything stands exactly in its place', async ({ page }) => {
+  for (const path of ['/', '/products/nystatin', '/products/milk-fat']) {
+    await page.goto(path);
+    await page.waitForTimeout(2200);
+    const moved = await page
+      .locator(
+        '.nav-wave, .hero h1 span, .hero-text > *, .director-card, .stats > li, .stage-plinth, .stage-object, .stage-dial, .product-info > *',
+      )
+      .evaluateAll((elements) =>
+        elements
+          .filter((element) => {
+            const { translate, scale, rotate, opacity } = getComputedStyle(element);
+            return [translate, scale, rotate].some((value) => value !== 'none') || opacity !== '1';
+          })
+          .map((element) => element.className.toString()),
+      );
+    expect(moved, path).toEqual([]);
+  }
+});
 
 test('the world map visits one country after another and can be paused', async ({ page }) => {
   await page.goto('/');
@@ -39,43 +85,91 @@ test('a chosen country is shown on the map, with mouse, keyboard or touch', asyn
   expect(Math.abs((await page.evaluate(() => scrollY)) - before)).toBeLessThan(3);
 });
 
-test('partner logos rest, move on by one card and stop when asked', async ({ page }) => {
+/** How fast each row of partner logos moves, in pixels per second; to the left is negative. */
+async function rowSpeeds(page: Page, seconds = 1) {
+  const look = () =>
+    page.locator('.partner-track').evaluateAll((tracks) =>
+      tracks.map((track) => ({
+        x: new DOMMatrix(getComputedStyle(track).transform).m41,
+        at: performance.now(),
+        loop: track.scrollWidth / 2, // the list is there twice
+      })),
+    );
+  const before = await look();
+  await page.waitForTimeout(seconds * 1000);
+  const after = await look();
+  return after.map(({ x, at, loop }, row) => {
+    const start = before[row]!;
+    let moved = x - start.x;
+    if (Math.abs(moved) > loop / 2) moved -= Math.sign(moved) * loop; // it went round
+    return (moved / (at - start.at)) * 1000;
+  });
+}
+
+test('partner logos roll by themselves, also under a resting mouse, until paused', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 800 });
   await page.goto('/');
-  const row = page.locator('.partner-row').first();
-  const middle = row.locator('.partner-card.is-lit .partner-name');
-  await page.locator('.partner-rows').scrollIntoViewIfNeeded();
-  await page.mouse.move(5, 5);
-  const first = await middle.textContent();
-  await expect(middle).not.toHaveText(first!); // it moved on by itself
+  const container = page.locator('.partner-rows');
+  const bringIntoView = () =>
+    container.evaluate((element) => element.scrollIntoView({ block: 'center' }));
 
+  // The page scrolls and the logos arrive under a mouse that does not move.
+  await page.mouse.move(720, 400);
+  await bringIntoView();
+  await page.waitForTimeout(1500);
+  expect(await container.evaluate((element) => element.matches(':hover'))).toBe(true);
+  const [first = 0, second = 0] = await rowSpeeds(page);
+  expect(first).toBeLessThan(-25);
+  expect(second).toBeGreaterThan(25);
+
+  // Pointing at them slows them down for reading, but they never stand still.
+  await page.mouse.move(700, 410, { steps: 3 });
+  await page.waitForTimeout(1500);
+  const [slowFirst = 0, slowSecond = 0] = await rowSpeeds(page);
+  expect(slowFirst).toBeLessThan(-5);
+  expect(slowFirst).toBeGreaterThan(-22);
+  expect(slowSecond).toBeGreaterThan(5);
+  expect(slowSecond).toBeLessThan(22);
+
+  // The pause button stops them, and the arrows still work.
   await page.locator('#partners-toggle').click();
-  const second = await middle.textContent();
-  await page.waitForTimeout(2500);
-  await expect(middle).toHaveText(second!);
-
+  await page.waitForTimeout(1500);
+  expect((await rowSpeeds(page, 0.5)).map(Math.abs)).toEqual([0, 0]);
+  const middle = page.locator('.partner-row').first().locator('.is-lit .partner-name');
+  const shown = await middle.textContent();
   await page.locator('#partners-next').click();
-  await expect(middle).not.toHaveText(second!);
+  await expect(middle).not.toHaveText(shown!);
+  await page.waitForTimeout(1500);
   await page.locator('#partners-previous').click();
-  await expect(middle).toHaveText(second!);
+  await expect(middle).toHaveText(shown!);
+});
 
-  // Far more steps than there are logos: the loop never shows an empty place.
-  for (let step = 0; step < 45; step++) {
-    await page.evaluate(() => document.querySelector<HTMLElement>('#partners-next')!.click());
+test('the rows of partner logos never show an empty place', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.partner-rows').scrollIntoViewIfNeeded();
+  for (const button of ['#partners-next', '#partners-previous']) {
+    // Far more steps than there are logos, and a look in between.
+    for (let round = 0; round < 6; round++) {
+      await page.evaluate((id) => {
+        for (let step = 0; step < 9; step++) document.querySelector<HTMLElement>(id)!.click();
+      }, button);
+      await page.waitForTimeout(150);
+      const gaps = await page.locator('.partner-row').evaluateAll(
+        (rows) =>
+          rows.filter((row) => {
+            const boxes = [...row.querySelectorAll('.partner-card')].map((card) =>
+              card.getBoundingClientRect(),
+            );
+            const left = Math.min(...boxes.map((box) => box.left));
+            const right = Math.max(...boxes.map((box) => box.right));
+            return left > 0 || right < innerWidth;
+          }).length,
+      );
+      expect(gaps, `${button}, round ${round + 1}`).toBe(0);
+    }
   }
-  await page.waitForTimeout(1300);
-  const gaps = await page.locator('.partner-row').evaluateAll(
-    (rows) =>
-      rows.filter((element) => {
-        const cards = [...element.querySelectorAll('.partner-card')].map((card) =>
-          card.getBoundingClientRect(),
-        );
-        return (
-          Math.min(...cards.map((box) => box.left)) > 0 ||
-          Math.max(...cards.map((box) => box.right)) < innerWidth
-        );
-      }).length,
-  );
-  expect(gaps).toBe(0);
 });
 
 test('every partner logo loads, with spare pixels for sharp screens', async ({ page }) => {

@@ -1,0 +1,156 @@
+/* How a page opens, and how sections arrive while scrolling.
+   Headlines and texts only glide the last few pixels into place: they are readable from the first moment.
+   Only cards and drawings may fade in. Nothing here waits longer than a moment, and visitors who prefer
+   no motion get everything in place at once. */
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- home: the two lines of the headline slide together, the rest follows ---------- */
+  .hero h1 span {
+    animation: slide-in 0.9s cubic-bezier(0.16, 0.9, 0.25, 1) backwards;
+    --from: -30px;
+  }
+  .hero h1 span + span {
+    --from: 30px;
+  }
+  .hero-text > :not(h1) {
+    --rise: 18px;
+    animation: rise 0.8s cubic-bezier(0.16, 0.9, 0.25, 1) backwards;
+  }
+  .director-card,
+  .stats > li {
+    --rise: 38px;
+    animation:
+      rise 0.9s cubic-bezier(0.16, 0.9, 0.25, 1) backwards,
+      fade-in 0.6s backwards,
+      corners-in 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .director-card {
+    animation-delay: 0.12s;
+  }
+  .stats > li:nth-child(1) {
+    animation-delay: 0.2s;
+  }
+  .stats > li:nth-child(2) {
+    animation-delay: 0.28s;
+  }
+  .stats > li:nth-child(3) {
+    animation-delay: 0.36s;
+  }
+  .stats > li:nth-child(4) {
+    animation-delay: 0.44s;
+  }
+
+  /* ---------- product page: the plinth rises, the product lands on it, the facts slide in ---------- */
+  .stage-plinth {
+    animation: plinth-in 0.8s cubic-bezier(0.16, 0.9, 0.25, 1) backwards;
+  }
+  .product-stage:not(.product-stage--clip) .stage-object {
+    animation: land 0.95s 0.1s backwards;
+  }
+  .product-stage--clip .stage-object {
+    --rise: 44px;
+    animation:
+      rise 0.9s cubic-bezier(0.16, 0.9, 0.25, 1) backwards,
+      fade-in 0.5s backwards;
+  }
+  .stage-shadow {
+    animation: shadow-in 0.95s 0.1s backwards;
+  }
+  .stage-dial {
+    animation: dial-in 1.3s cubic-bezier(0.16, 0.9, 0.25, 1) backwards;
+  }
+  .product-info > * {
+    --from: 26px;
+    animation: slide-in 0.8s cubic-bezier(0.16, 0.9, 0.25, 1) backwards;
+  }
+  .product-info > :nth-child(3) {
+    animation:
+      slide-in 0.8s cubic-bezier(0.16, 0.9, 0.25, 1) backwards,
+      corners-in 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+
+  /* ---------- while scrolling: sections glide up into place, tied to the scroll itself ---------- */
+  @supports (animation-timeline: view()) {
+    .partners-head,
+    .partner-rows,
+    .about-grid > *,
+    .products-head,
+    .product-detail,
+    .catalogue,
+    .services-intro,
+    .service-card,
+    .world-map,
+    .contact-grid,
+    .footer-card {
+      --rise: 64px;
+      animation: rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 var(--rise);
+  }
+}
+@keyframes slide-in {
+  from {
+    translate: var(--from) 0;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+/* the copper light grows out of the corners of a card */
+@keyframes corners-in {
+  from {
+    --corner: 0px;
+  }
+}
+@keyframes plinth-in {
+  from {
+    translate: 0 70%;
+  }
+}
+@keyframes land {
+  0% {
+    translate: 0 -64px;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  52% {
+    translate: 0 0;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  72% {
+    translate: 0 -9px;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.5);
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes shadow-in {
+  0% {
+    scale: 0.4;
+    opacity: 0;
+  }
+  52% {
+    scale: 1.06;
+    opacity: 1;
+  }
+  72% {
+    scale: 0.92;
+  }
+}
+@keyframes dial-in {
+  from {
+    scale: 0.82;
+    rotate: -40deg;
+    opacity: 0;
+  }
+}

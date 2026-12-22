@@ -1,14 +1,36 @@
 ---
-/** Fixed navigation bar. Behaviour: src/scripts/navigation.ts. */
+/**
+ * Fixed navigation bar: the logo on a white plate whose edge flows into the orange, with two paler waves
+ * behind it. Behaviour: src/scripts/navigation.ts.
+ */
 import { company } from '../../config/company';
 import { navigation } from '../../config/navigation';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 import Logo from '../ui/Logo.astro';
 import RollLabel from '../ui/RollLabel.astro';
+
+/** The flowing edges in a square of 100 by 100, from back to front. Everything to the left is filled. */
+const waves = [
+  { layer: 'far', edge: 'C34 0 58 100 116 100' },
+  { layer: 'near', edge: 'C40 0 54 100 108 100' },
+  { layer: 'plate', edge: 'C46 0 50 100 100 100' },
+];
 ---
 
 <header class="site-nav" id="site-nav">
+  <span class="nav-plate" aria-hidden="true">
+    {waves.map(({ layer, edge }) => (
+      <svg
+        class={`nav-wave nav-wave--${layer}`}
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        focusable="false"
+      >
+        <path d={`M-1500 0H0${edge}H-1500Z`} />
+      </svg>
+    ))}
+  </span>
   <a class="brand" href="/#home" aria-label={`${company.name}, home`}>
     <Logo />
   </a>

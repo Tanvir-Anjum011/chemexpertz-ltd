@@ -31,8 +31,9 @@ too faint to read.
 
 ## Logo
 
-White on the orange navigation bar; orange and white on dark cards (`logo-reversed.svg`); the official
-colours on light backgrounds (`logo.svg`, used for the sharing picture). Never in a box.
+Always in its official colours, orange-red and grey, on white: the navigation bar has a white part that flows
+into the orange, with two paler waves behind it. On dark cards the grey becomes white
+(`logo-reversed.svg`). `logo.svg` is the same logo as a file, for pictures and print.
 
 ## Cards (`src/styles/card.css`)
 
@@ -51,6 +52,9 @@ Real blur (`--glass-blur`) is used only where something shows through, because i
 ## Motion
 
 - Slow and calm. It never delays reading or clicking.
+- Pages open with a short movement (`src/styles/entrance.css`). Texts only glide into place and can be read
+  from the first moment; only cards and drawings may fade in. The navigation bar plays its opening when a
+  visitor arrives, and stays still between our own pages.
 - Any pause button stops all motion; reduced motion shows still pictures.
 - Clips are short, silent, and load only when seen.
 - Hover effects are for a mouse. On touch screens a tap does the same, or nothing important is missed.

@@ -17,6 +17,7 @@ Keep it short: one line per item, newest last. Dates are YYYY-MM-DD.
 - [x] Ten usability improvements: hero search, 88 product pages, several products per inquiry, fuller form, phone bar, folded groups, About in the menu, no "Step" labels, no repeated picture or slogan, larger small text (2026-12-23)
 - [x] Alternate hover colours on all buttons and glass cards (2026-12-23)
 - [x] Modern redesign asked for by the owner: full-screen product pages with an opening vial, fact cards, contact on one screen, dark dotted map, free-standing logo and new footer, clearer partner logos, new card borders; every fact checked, attack tests extended (2026-12-23)
+- [x] Navigation bar with a white curve and the official logo (owner's choice), partner logos that roll by themselves, opening animations (2026-12-23)
 
 ## In progress
 - [ ] Owner reviews version 1 (`npm run dev`) and lists the changes wanted

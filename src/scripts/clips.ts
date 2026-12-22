@@ -31,7 +31,7 @@ export function startClips() {
         }
         update(clip);
       },
-      0.15,
+      { threshold: 0.15 },
     );
   }
   onMotionChange(() => clips.forEach(update));

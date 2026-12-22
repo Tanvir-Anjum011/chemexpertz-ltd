@@ -173,6 +173,38 @@ test('on a computer the contact section and a product page each fit on one scree
   }
 });
 
+test('the logo always stands on the white part of the navigation bar, clear of the tabs', async ({
+  page,
+}) => {
+  await page.goto('/');
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 800 });
+    const gaps = await page.evaluate(() => {
+      const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+      const logo = box('.site-nav .logo');
+      const wave = document.querySelector<SVGSVGElement>('.nav-wave--plate')!;
+      const path = wave.querySelector('path')!;
+      const matrix = path.getScreenCTM()!;
+      /** Where the white ends at this height of the screen. */
+      const edgeAt = (y: number) => {
+        let x = box('.nav-wave--plate').right;
+        const point = () => new DOMPoint(x, y).matrixTransform(matrix.inverse());
+        while (x > 0 && !path.isPointInFill(point())) x--;
+        return x;
+      };
+      const next = [...document.querySelectorAll('.nav-links li a, .nav-menu')]
+        .map((control) => control.getBoundingClientRect())
+        .filter((control) => control.width > 0);
+      return {
+        besideLogo: Math.min(edgeAt(logo.top), edgeAt(logo.bottom)) - logo.right,
+        beforeTabs: Math.min(...next.map((control) => control.left - edgeAt(control.bottom))),
+      };
+    });
+    expect(gaps.besideLogo, `white beside the logo at ${width}px`).toBeGreaterThanOrEqual(4);
+    expect(gaps.beforeTabs, `orange before the tabs at ${width}px`).toBeGreaterThanOrEqual(4);
+  }
+});
+
 test('controls are large enough to touch on a phone', async ({ page }) => {
   for (const width of [320, 375]) {
     await page.setViewportSize({ width, height: 800 });
