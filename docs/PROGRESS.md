@@ -20,7 +20,13 @@ Keep it short: one line per item, newest last. Dates are YYYY-MM-DD.
 - [ ] docs/PROJECT_BRIEF.md: pages, scope, out of scope
 - [ ] Choose the tech stack, including how products and content are updated, then write docs/ARCHITECTURE.md
 - [ ] docs/DESIGN_SYSTEM.md from the final prototype
-- [ ] SECURITY.md
+- [ ] SECURITY.md. Must cover, and test before launch, these common attacks (owner's checklist, 2026-12-22):
+  hidden /admin pages; changing IDs in URLs; API keys or secrets in the browser; .env files in Git;
+  open sign-up that grants admin; guessable or brute-forced login codes (rate limits);
+  scripts in form fields or names (XSS); uploads that are not real images or PDFs;
+  database injection; form spam and repeated submissions (rate limits, bot check);
+  tampered values sent from the browser (server re-validates everything).
+  Price, payment, coupon and AI-chat attacks only apply if those features are ever added.
 - [ ] Break the build into steps and list them here
 
 ## Open questions for the owner
