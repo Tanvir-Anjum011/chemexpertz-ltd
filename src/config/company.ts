@@ -1,0 +1,35 @@
+/** Company details used across the site. Facts must match docs/COMPANY_FACTS.md. */
+export const company = {
+  name: 'Chemexpertz Ltd.',
+  founded: 2010,
+  slogan: ['Trust in Every Connection.', 'Excellence in Every Step.'],
+  tagline: 'Your satisfaction is our achievement',
+  description:
+    'Specialty chemicals distributor in Bangladesh since 2010: active pharmaceutical ingredients, pharma packaging, dairy and textile chemicals.',
+  address: 'House-91, Flat-1B, Block-B, Road-04, Banani-1213, Dhaka, Bangladesh',
+  phones: [
+    { label: '+880 1711 267758', href: 'tel:+8801711267758' },
+    { label: '+880 1558 257778', href: 'tel:+8801558257778' },
+  ],
+  emails: ['elite@chemexpertz.com', 'chemexpertz@gmail.com'],
+  website: { label: 'www.chemexpertz.com', href: 'https://www.chemexpertz.com' },
+  managingDirector: 'G.M. Khalilur Rahman',
+  countries: [
+    'Belgium',
+    'Canada',
+    'China',
+    'France',
+    'Greece',
+    'Hungary',
+    'India',
+    'Japan',
+    'Korea',
+    'Malaysia',
+    'Netherlands',
+    'Singapore',
+    'Spain',
+    'Taiwan',
+    'Turkey',
+    'USA',
+  ],
+} as const;

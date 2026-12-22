@@ -1,0 +1,163 @@
+---
+/** Opening section: the animated vials, headline, Managing Director's message and key facts. */
+import { getImage } from 'astro:assets';
+import directorPhoto from '../../assets/images/managing-director.jpg';
+import { company } from '../../config/company';
+import { productCode, type NumberedIngredient } from '../../lib/products';
+import Vial from '../products/Vial.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import MotionToggle from '../ui/MotionToggle.astro';
+
+interface Props {
+  featured: NumberedIngredient[];
+}
+const { featured } = Astro.props;
+const first = featured[0]!;
+const photo = await getImage({ src: directorPhoto, format: 'webp' });
+// Spaces that never break, so the name stays together inside the message.
+const directorName = company.managingDirector.replaceAll(' ', '\u00a0');
+const count = String(featured.length).padStart(2, '0');
+
+/** What src/scripts/hero needs to draw each vial and fill the spotlight card. */
+const sceneData = featured.map((product) => ({
+  name: product.name,
+  code: productCode(product) + (product.monograph ? ` · ${product.monograph}` : ''),
+  monograph: product.monograph ?? '',
+  colour: product.colour,
+  pellets: product.type === 'Pellets',
+}));
+
+/** Notes on the drawing, taken only from the company facts. */
+const hotspots = [
+  { place: 'cap', label: 'Samples', text: 'Available before purchase' },
+  { place: 'label', label: 'Grades', text: 'BP, USP and EP monographs' },
+  { place: 'molecule', label: 'Portfolio', text: 'Active pharmaceutical ingredients' },
+];
+
+const facts = [
+  { name: 'Founded', value: String(company.founded), note: 'Specialty chemicals distributor' },
+  { name: 'Customers and principals', value: '150+', note: 'At home and abroad' },
+  { name: 'Monographs', value: 'BP / USP / EP', note: 'British, US and European pharmacopoeias' },
+  { name: 'Head office', value: 'Dhaka', note: 'Banani, Bangladesh' },
+];
+---
+
+<section class="hero" id="home" data-products={JSON.stringify(sceneData)}>
+  <canvas class="hero-canvas" aria-hidden="true"></canvas>
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <p class="section-label mono">Specialty chemicals distributor, Bangladesh</p>
+      <h1>
+        {company.slogan.map((line) => (
+          <>
+            <span>{line}</span>{' '}
+          </>
+        ))}
+      </h1>
+      <p class="hero-lead">{company.tagline}.</p>
+      <div class="hero-actions">
+        <Button text="Explore our services" tone="dark" href="#services" />
+        <Button text="Our products" href="#products" />
+      </div>
+    </div>
+
+    <div class="hero-scene">
+      {hotspots.map((spot) => (
+        <div class="hotspot" data-place={spot.place}>
+          <button
+            class="hotspot-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls={`note-${spot.place}`}
+          >
+            <span class="visually-hidden">Note: {spot.label}</span>
+            <Icon name="plus" size={12} />
+          </button>
+          <div class="hotspot-note" id={`note-${spot.place}`} role="note">
+            <span class="mono">{spot.label}</span>
+            {spot.text}
+          </div>
+        </div>
+      ))}
+      <div class="spotlight">
+        <div class="spotlight-vial">
+          {featured.map((product, index) => (
+            <span hidden={index > 0}>
+              <Vial product={product} />
+            </span>
+          ))}
+        </div>
+        <div>
+          <p class="mono" data-spotlight="code">
+            {sceneData[0]!.code}
+          </p>
+          <b data-spotlight="name">{first.name}</b>
+        </div>
+        <a
+          class="btn btn--dark"
+          href="#contact"
+          data-request="details"
+          data-product={first.name}
+          aria-label={`Request details for ${first.name}`}
+        >
+          <Icon name="arrow-right" />
+        </a>
+      </div>
+      <MotionToggle class="scene-pause" subject="background motion" />
+      <div class="scene-progress" role="group" aria-label="Products shown in the animation">
+        <span class="mono scene-count" aria-hidden="true">
+          01 / {count}
+        </span>
+        <div class="scene-segments">
+          {featured.map((product, index) => (
+            <button
+              class="scene-segment"
+              type="button"
+              aria-label={`Show ${product.name}`}
+              aria-pressed={index === 0 ? 'true' : 'false'}
+            >
+              <i />
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <article class="director-card glass">
+      <div class="director-photo">
+        <i>
+          <img
+            src={photo.src}
+            alt={`${company.managingDirector}, Managing Director of ${company.name}`}
+            width="112"
+            height="112"
+          />
+        </i>
+      </div>
+      <b>{company.managingDirector}</b>
+      <small>Managing Director</small>
+      <p>
+        Chemexpertz Ltd. is dedicated to delivering quality chemical and pharmaceutical solutions
+        with a strong focus on trust, reliability, and long-term relationships. We work with trusted
+        partners to serve our customers with care, professionalism, and expertise. Under the
+        leadership of Managing Director {directorName}, we continue to grow with a commitment to
+        excellence and lasting partnerships.
+      </p>
+    </article>
+
+    <ul class="stats">
+      {facts.map((fact) => (
+        <li>
+          <span class="stat-name">{fact.name}</span>
+          <b>{fact.value}</b>
+          <span class="mono">{fact.note}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/hero';
+</script>

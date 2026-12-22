@@ -1,0 +1,24 @@
+---
+import { company } from '../../config/company';
+import LoopingClip from '../ui/LoopingClip.astro';
+---
+
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="container about-grid">
+    <LoopingClip name="about" class="about-media" />
+    <div class="about-text">
+      <p class="section-label mono">About us</p>
+      <h2 id="about-title">{company.tagline}</h2>
+      <p class="about-lead">
+        Chemexpertz Ltd. is a leading specialty chemicals distributor in Bangladesh. We provide a
+        diverse range of products and innovative service to more than 150 customers and principals,
+        at home and abroad, through our qualified personnel.
+      </p>
+      <p>
+        Welcome to our new customers, principals and colleagues. Our personnel are technical experts
+        with extensive local and international market knowledge and a passion for innovation. Our
+        approach to doing business is entrepreneurial, dynamic and flexible.
+      </p>
+    </div>
+  </div>
+</section>

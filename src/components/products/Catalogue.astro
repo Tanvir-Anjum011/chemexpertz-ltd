@@ -1,0 +1,126 @@
+---
+/** The full product list with search and filters. Behaviour: src/scripts/catalogue.ts. */
+import type { getProductGroups } from '../../lib/content';
+import { productCode, type NumberedIngredient } from '../../lib/products';
+import Icon from '../ui/Icon.astro';
+import LoopingClip from '../ui/LoopingClip.astro';
+
+interface Props {
+  products: NumberedIngredient[];
+  groups: Awaited<ReturnType<typeof getProductGroups>>;
+}
+const { products, groups } = Astro.props;
+const total = products.length + groups.reduce((sum, group) => sum + group.items.length, 0);
+const filters = [
+  { id: '', label: 'All' },
+  { id: 'api', label: 'APIs' },
+  ...groups.map((group) => ({ id: group.id, label: group.filter })),
+];
+---
+
+<div class="catalogue" id="catalogue" data-total={total}>
+  <div class="catalogue-head">
+    <div>
+      <p class="mono">Full list</p>
+      <h3>
+        All products <span>({total})</span>
+      </h3>
+    </div>
+    <div class="catalogue-tools">
+      <div class="catalogue-filters" role="group" aria-label="Filter by product group">
+        {filters.map((filter) => (
+          <button
+            class="filter-button"
+            type="button"
+            data-filter={filter.id}
+            aria-pressed={filter.id === '' ? 'true' : 'false'}
+          >
+            {filter.label}
+          </button>
+        ))}
+      </div>
+      <label class="catalogue-search">
+        <span class="visually-hidden">Search products</span>
+        <Icon name="search" />
+        <input
+          type="search"
+          id="catalogue-search"
+          placeholder="Search products"
+          autocomplete="off"
+        />
+      </label>
+    </div>
+  </div>
+
+  <section class="catalogue-group" data-group="api" aria-labelledby="group-api">
+    <h4 id="group-api">
+      <span class="group-title">
+        <LoopingClip name="api" class="group-media" />
+        <span>
+          Active pharmaceutical ingredients<span class="mono">Pick one to see it on the line</span>
+        </span>
+      </span>
+    </h4>
+    <ul class="catalogue-list" id="ingredient-list">
+      {products.map((product, index) => (
+        <li>
+          <a
+            class="catalogue-item"
+            href={`/products/${product.id}`}
+            aria-current={index === 0 ? 'true' : undefined}
+            data-code={productCode(product)}
+            data-name={product.name}
+            data-monograph={product.monograph}
+            data-origin={product.origin}
+          >
+            <span class="item-number mono">{product.number}</span>
+            <span class="item-name">{product.name}</span>
+            {(product.monograph || product.type !== 'API') && (
+              <span class="item-tag mono">{product.monograph ?? product.type}</span>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <button
+      class="btn catalogue-more"
+      id="catalogue-more"
+      type="button"
+      aria-expanded="false"
+      aria-controls="ingredient-list"
+      data-more={`Show all ${products.length} APIs`}
+      data-fewer="Show fewer"
+    >
+      Show all {products.length} APIs
+    </button>
+  </section>
+
+  {groups.map((group) => (
+    <section class="catalogue-group" data-group={group.id} aria-labelledby={`group-${group.id}`}>
+      <h4 id={`group-${group.id}`}>
+        <span class="group-title">
+          <LoopingClip name={group.media} class="group-media" />
+          <span>
+            {group.name}
+            <span class="mono">Origin {group.origin}</span>
+          </span>
+        </span>
+      </h4>
+      <ul class="catalogue-list">
+        {group.items.map((item) => (
+          <li>
+            <a class="catalogue-item" href="#contact" data-request="details" data-product={item}>
+              <span class="item-name">{item}</span>
+              <span class="item-ask mono">Ask</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <p class="catalogue-empty" hidden>
+    No product matches your search. <a href="#contact">Ask us about it</a>.
+  </p>
+  <p class="visually-hidden" id="catalogue-count" aria-live="polite"></p>
+</div>

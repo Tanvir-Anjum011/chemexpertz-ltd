@@ -1,0 +1,54 @@
+---
+/** Details of the vial under the light. src/scripts/product-line.ts fills in each new choice. */
+import { NOT_STATED, productCode, type NumberedIngredient } from '../../lib/products';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  product: NumberedIngredient;
+}
+const { product } = Astro.props;
+---
+
+<div class="product-detail" id="product-detail">
+  <div>
+    <p class="mono" data-detail="code">
+      {productCode(product)}
+    </p>
+    <h3>
+      <a href={`/products/${product.id}`} data-detail="name">
+        {product.name}
+      </a>
+    </h3>
+  </div>
+  <div class="product-actions">
+    <Button
+      text="Request a sample"
+      href="#contact"
+      data-request="sample"
+      data-product={product.name}
+      aria-label={`Request a sample of ${product.name}`}
+    />
+    <Button
+      text="Request details"
+      tone="dark"
+      href="#contact"
+      data-request="details"
+      data-product={product.name}
+      aria-label={`Request details for ${product.name}`}
+    />
+  </div>
+  <dl>
+    <div>
+      <dt class="mono">Monograph</dt>
+      <dd data-detail="monograph">{product.monograph ?? NOT_STATED}</dd>
+    </div>
+    <div>
+      <dt class="mono">Origin</dt>
+      <dd data-detail="origin">{product.origin ?? NOT_STATED}</dd>
+    </div>
+    <div>
+      <dt class="mono">Samples</dt>
+      <dd>Available before purchase</dd>
+    </div>
+  </dl>
+</div>

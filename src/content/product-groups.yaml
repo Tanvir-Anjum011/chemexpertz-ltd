@@ -1,0 +1,51 @@
+# Product groups other than the APIs. Add an item by adding a line under "items".
+# "media" is the name of the clip and still picture in src/assets/media/.
+# Facts must match docs/COMPANY_FACTS.md.
+
+- id: packaging
+  order: 1
+  name: Pharma packaging materials
+  filter: Packaging
+  origin: China
+  media: packaging
+  items:
+    - Nasal Bottle with Pump & Actuator
+    - 85 ml Plastic Bottle
+    - Cap with Brush Set
+
+- id: dairy
+  order: 2
+  name: Dairy products for the food industry
+  filter: Dairy
+  origin: France
+  media: dairy
+  items:
+    - Whey Products
+    - Milk Powders
+    - Milk Proteins
+    - Milk Fat
+    - Functional Ingredients
+    - Nutritional Ingredients
+    - Cheeses
+
+- id: textile
+  order: 3
+  name: Basic chemicals for the textile industry
+  filter: Textile
+  origin: China/India
+  media: textile
+  items:
+    - Acetic Acid (Glacial)
+    - Carboxy Methyl Tamarind
+    - Caustic Soda
+    - Ferrous Sulphate
+    - Formic Acid
+    - Hydrogen Peroxide
+    - Oxalic Acid
+    - Sodium Acetate
+    - Sodium Bicarbonate
+    - Sodium Hydrosulfite
+    - Sodium Sulphide
+    - Sodium Sulphite
+    - Sodium Sulphate
+    - Stable Bleaching Powder (Calcium Hypochlorite 34–36%)

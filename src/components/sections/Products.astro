@@ -1,0 +1,45 @@
+---
+import type { getProductGroups } from '../../lib/content';
+import type { NumberedIngredient } from '../../lib/products';
+import Catalogue from '../products/Catalogue.astro';
+import ProductDetail from '../products/ProductDetail.astro';
+import ProductLine from '../products/ProductLine.astro';
+import LoopingClip from '../ui/LoopingClip.astro';
+
+interface Props {
+  products: NumberedIngredient[];
+  groups: Awaited<ReturnType<typeof getProductGroups>>;
+}
+const { products, groups } = Astro.props;
+---
+
+<section class="section" id="products" aria-labelledby="products-title">
+  <div class="container">
+    <div class="section-head products-head">
+      <div>
+        <p class="section-label mono">Products</p>
+        <h2 id="products-title">Active Pharmaceutical Ingredients</h2>
+        <p>
+          {products.length} active pharmaceutical ingredients, plus pharma packaging materials,
+          dairy ingredients for the food industry and basic chemicals for the textile industry.
+          Monograph and origin are shown where confirmed.
+        </p>
+      </div>
+      <LoopingClip name="api" class="products-media" />
+    </div>
+  </div>
+  <ProductLine products={products} />
+  <div class="container">
+    <ProductDetail product={products[0]!} />
+    <Catalogue products={products} groups={groups} />
+    <p class="disclaimer">
+      For B2B professional use. These entries do not confirm availability. Specifications,
+      documentation, supply terms, and regulatory suitability require product-specific and
+      supplier-specific confirmation.
+    </p>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/products';
+</script>

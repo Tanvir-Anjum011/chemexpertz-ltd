@@ -1,0 +1,160 @@
+/* footer: a glass card on the page backdrop (brand and invitation), the contact details in columns, then the legal line */
+.site-footer {
+  padding: clamp(28px, 4vw, 48px) calc(var(--frame) + max(3vw, 12px)) calc(var(--frame) + 84px);
+}
+.footer-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: 24px 48px;
+  padding: clamp(24px, 3.4vw, 40px);
+  border-radius: clamp(20px, 2.4vw, 28px);
+}
+.footer-card .brand {
+  animation: none;
+  font-size: 18px;
+}
+.footer-tagline {
+  margin-top: 16px;
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.footer-about {
+  margin-top: 12px;
+  max-width: 34em;
+  font-size: 15px;
+  color: var(--color-muted);
+}
+.footer-invite {
+  justify-self: end;
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  padding: 22px 24px;
+}
+.footer-invite p {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.footer-invite .mono {
+  font-size: 12px;
+  color: var(--color-accent-text);
+  font-weight: 400;
+}
+.footer-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
+  gap: 24px 40px;
+  margin-top: clamp(28px, 3.4vw, 40px);
+  padding: 0 clamp(4px, 1vw, 12px);
+  font-style: normal;
+}
+.footer-contact .mono {
+  font-size: 12px;
+  color: var(--color-deep);
+  opacity: 0.8;
+}
+.footer-contact p,
+.footer-contact a {
+  display: block;
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+.footer-contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgb(var(--rgb-ink) / 0.35);
+  transition: text-decoration-color 0.2s;
+}
+.footer-contact a:hover {
+  text-decoration-color: currentColor;
+}
+.footer-contact p.mono {
+  margin-top: 0;
+}
+.footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: clamp(24px, 3vw, 36px);
+  padding: 18px clamp(4px, 1vw, 12px) 0;
+  border-top: 1px solid rgb(var(--rgb-ink) / 0.18);
+  font-size: 13px;
+  color: rgb(var(--rgb-ink) / 0.88);
+}
+@media (max-width: 900px) {
+  .footer-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .footer-invite {
+    justify-self: stretch;
+  }
+  .footer-contact {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .footer-contact > div:first-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 480px) {
+  .footer-contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* back to top */
+.to-top {
+  position: fixed;
+  z-index: 30;
+  right: calc(var(--frame) + 8px);
+  bottom: calc(var(--frame) + 8px);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-deep);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  box-shadow: 0 12px 26px -12px rgb(var(--rgb-shadow) / 0.7);
+  transition:
+    opacity 0.3s,
+    transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.to-top.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.to-top:hover {
+  transform: translateY(-2px);
+}
+@media (max-width: 600px) {
+  .to-top {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.footer-contact p.contact-links {
+  display: grid;
+  margin-top: 0;
+}
+.footer-card .logo {
+  display: block;
+  height: auto;
+}

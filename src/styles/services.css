@@ -1,0 +1,205 @@
+.panel {
+  margin: 0 clamp(10px, 1.6vw, 20px);
+  border-radius: clamp(20px, 2.4vw, 30px);
+  padding: clamp(48px, 7vw, 96px) max(3.5vw, 16px);
+}
+.services-panel {
+  background:
+    radial-gradient(
+      50% 60% at 100% 0%,
+      rgb(255 255 255/0.55) 0%,
+      rgb(255 255 255/0.406) 13.3%,
+      rgb(255 255 255/0.298) 23.8%,
+      rgb(255 255 255/0.21) 32.9%,
+      rgb(255 255 255/0.153) 39.5%,
+      rgb(255 255 255/0.107) 45.5%,
+      rgb(255 255 255/0.069) 51.1%,
+      rgb(255 255 255/0.041) 56.1%,
+      rgb(255 255 255/0.023) 60.3%,
+      rgb(255 255 255/0.012) 63.7%,
+      rgb(255 255 255/0.004) 66.6%,
+      rgb(255 255 255/0.001) 68.7%,
+      rgb(255 255 255/0) 70%
+    ),
+    radial-gradient(
+      40% 50% at 0% 100%,
+      rgb(var(--rgb-accent) / 0.24) 0%,
+      rgb(var(--rgb-accent) / 0.177) 13.3%,
+      rgb(var(--rgb-accent) / 0.13) 23.8%,
+      rgb(var(--rgb-accent) / 0.092) 32.9%,
+      rgb(var(--rgb-accent) / 0.067) 39.5%,
+      rgb(var(--rgb-accent) / 0.047) 45.5%,
+      rgb(var(--rgb-accent) / 0.03) 51.1%,
+      rgb(var(--rgb-accent) / 0.018) 56.1%,
+      rgb(var(--rgb-accent) / 0.01) 60.3%,
+      rgb(var(--rgb-accent) / 0.005) 63.7%,
+      rgb(var(--rgb-accent) / 0.002) 66.6%,
+      rgb(var(--rgb-accent) / 0) 68.7%,
+      rgb(var(--rgb-accent) / 0) 70%
+    ),
+    color-mix(in srgb, var(--color-soft) 70%, var(--color-bg));
+}
+.vision-mission {
+  display: grid;
+  gap: 14px;
+  margin: 26px 0 28px;
+  max-width: 30em;
+}
+.vision-mission dt {
+  color: var(--color-accent-text);
+}
+.vision-mission dd {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.quote {
+  margin-top: 22px;
+  max-width: 24em;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--color-ink);
+  text-indent: -0.42em;
+}
+.worldwide {
+  grid-column: 1/-1;
+  margin-top: clamp(24px, 3vw, 36px);
+  padding-top: clamp(18px, 2.4vw, 26px);
+  border-top: 1px solid rgb(var(--rgb-ink) / 0.1);
+}
+.worldwide .mono {
+  color: var(--color-accent-text);
+}
+.worldwide ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.worldwide li {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgb(255 255 255/0.6);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255/0.8);
+  font-size: 14px;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+.services-grid .services-intro p:not(.section-label) {
+  margin-top: 18px;
+  color: var(--color-muted);
+  max-width: 30em;
+}
+.service-list {
+  display: grid;
+  gap: 12px;
+}
+.service-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px;
+  padding: 22px;
+  transition:
+    transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1),
+    box-shadow 0.4s;
+}
+.service-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255/0.95),
+    0 24px 44px -26px rgb(var(--rgb-shadow) / 0.55);
+}
+.service-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: #fff;
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--color-accent-deep) 55%, #fff),
+    var(--color-accent-deep) 65%
+  );
+  box-shadow: 0 0 0 5px rgb(255 255 255/0.6);
+}
+.service-card .mono {
+  color: var(--color-accent-text);
+}
+.service-card h3 {
+  margin-top: 6px;
+  font-size: clamp(22px, 6.4vw, 26px);
+}
+@media (max-width: 480px) {
+  .service-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 20px;
+  }
+}
+.service-card p:not(.mono) {
+  margin-top: 8px;
+  color: var(--color-muted);
+  font-size: 15px;
+}
+.service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.service-tags li {
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: var(--tint-light);
+  font-size: 13.5px;
+}
+.services-cta {
+  margin-top: 26px;
+}
+@media (max-width: 900px) {
+  .services-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* worldwide: the profile's network map, as a soft tone behind the countries */
+.worldwide {
+  position: relative;
+  isolation: isolate;
+}
+.worldwide-map {
+  margin: 14px 0 4px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  aspect-ratio: 856/420;
+  max-height: 440px;
+  width: 100%;
+  isolation: isolate;
+  position: relative;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+.worldwide-map img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) invert(1) contrast(1.25) brightness(1.12);
+  opacity: 0.62;
+}
+.worldwide-map::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  mix-blend-mode: color;
+  opacity: 0.85;
+}

@@ -1,0 +1,304 @@
+/* product line: the vials ride a slow conveyor through a soft centre light; JS places each vial on a loop */
+.product-line {
+  --vh: clamp(196px, 20.5vw, 300px);
+  --iw: clamp(140px, 15vw, 220px);
+  --pt: 14px;
+  position: relative;
+  margin: 0 calc(-1 * max(4vw, 16px));
+}
+.line-view {
+  position: relative;
+  height: calc(var(--pt) + var(--vh) + 100px);
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-mask-image: var(--fade-edges);
+  mask-image: var(--fade-edges);
+}
+.line-view.is-dragging,
+.line-view.is-dragging .line-item {
+  cursor: grabbing;
+}
+.line-light {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(680px, 92%);
+  height: calc(var(--pt) + var(--vh) + 20px);
+  transform: translateX(-50%);
+  background: radial-gradient(
+    closest-side at 50% 58%,
+    rgb(255 255 255/0.95) 0%,
+    rgb(255 255 255/0.701) 19%,
+    rgb(255 255 255/0.514) 34%,
+    rgb(255 255 255/0.363) 47%,
+    rgb(255 255 255/0.264) 56.5%,
+    rgb(255 255 255/0.184) 65%,
+    rgb(255 255 255/0.12) 73%,
+    rgb(255 255 255/0.071) 80.2%,
+    rgb(255 255 255/0.04) 86.1%,
+    rgb(255 255 255/0.02) 91%,
+    rgb(255 255 255/0.008) 95.2%,
+    rgb(255 255 255/0.002) 98.2%,
+    rgb(255 255 255/0) 100%
+  );
+}
+.line-aim {
+  --c: rgb(var(--rgb-accent)/0.85);
+  --l: 16px;
+  --t: 1.5px;
+  position: absolute;
+  left: 50%;
+  top: calc(var(--pt) - 4px);
+  width: calc(var(--vh) * 0.66);
+  height: calc(var(--vh) * 0.9388 - 6px);
+  transform: translateX(-50%);
+  background:
+    linear-gradient(var(--c) 0 0) 0 0 / var(--l) var(--t),
+    linear-gradient(var(--c) 0 0) 0 0 / var(--t) var(--l),
+    linear-gradient(var(--c) 0 0) 100% 0 / var(--l) var(--t),
+    linear-gradient(var(--c) 0 0) 100% 0 / var(--t) var(--l),
+    linear-gradient(var(--c) 0 0) 0 100% / var(--l) var(--t),
+    linear-gradient(var(--c) 0 0) 0 100% / var(--t) var(--l),
+    linear-gradient(var(--c) 0 0) 100% 100% / var(--l) var(--t),
+    linear-gradient(var(--c) 0 0) 100% 100% / var(--t) var(--l);
+  background-repeat: no-repeat;
+}
+.line-belt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--pt) + var(--vh) * 0.9388 - 3px);
+  height: 17px;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #fff 0 1px,
+    color-mix(in srgb, var(--color-bg) 45%, #fff) 1px 11px,
+    color-mix(in srgb, var(--color-accent) 20%, var(--color-bg)) 11px 16px,
+    color-mix(in srgb, var(--color-accent) 34%, var(--color-bg)) 16px
+  );
+  box-shadow: 0 18px 30px -20px rgb(var(--rgb-shadow) / 0.45);
+}
+.line-belt i {
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: calc(100% + 36px);
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgb(var(--rgb-ink) / 0.1) 0 1px,
+    transparent 1px 18px
+  );
+  will-change: transform;
+}
+.line-belt::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(420px, 70%);
+  height: 100%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    closest-side,
+    rgb(255 255 255/0.85) 0%,
+    rgb(255 255 255/0.627) 19%,
+    rgb(255 255 255/0.46) 34%,
+    rgb(255 255 255/0.325) 47%,
+    rgb(255 255 255/0.236) 56.5%,
+    rgb(255 255 255/0.165) 65%,
+    rgb(255 255 255/0.107) 73%,
+    rgb(255 255 255/0.064) 80.2%,
+    rgb(255 255 255/0.036) 86.1%,
+    rgb(255 255 255/0.018) 91%,
+    rgb(255 255 255/0.007) 95.2%,
+    rgb(255 255 255/0.002) 98.2%,
+    rgb(255 255 255/0) 100%
+  );
+}
+.line-track {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.line-track li {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: var(--iw);
+  height: 100%;
+  margin-left: calc(var(--iw) / -2);
+  will-change: transform;
+}
+.line-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: var(--pt) 4px 0;
+  border: 0;
+  border-radius: 18px;
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.line-item:focus-visible {
+  outline-offset: -2px;
+}
+.line-vial {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 100%;
+  height: var(--vh);
+  transform-origin: 50% 93.9%;
+  transition: translate 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.line-vial svg {
+  position: relative;
+  display: block;
+  width: auto;
+  height: 100%;
+  margin: 0 auto;
+  overflow: visible;
+}
+.line-item:hover .line-vial {
+  translate: 0 -6px;
+}
+.line-glow {
+  position: absolute;
+  left: 50%;
+  bottom: 6.1%;
+  width: calc(var(--vh) * 0.64);
+  height: calc(var(--vh) * 0.1);
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--rgb-accent) / 0.8) 0%,
+    rgb(var(--rgb-accent) / 0.59) 19%,
+    rgb(var(--rgb-accent) / 0.433) 34%,
+    rgb(var(--rgb-accent) / 0.306) 47%,
+    rgb(var(--rgb-accent) / 0.222) 56.5%,
+    rgb(var(--rgb-accent) / 0.155) 65%,
+    rgb(var(--rgb-accent) / 0.101) 73%,
+    rgb(var(--rgb-accent) / 0.06) 80.2%,
+    rgb(var(--rgb-accent) / 0.034) 86.1%,
+    rgb(var(--rgb-accent) / 0.017) 91%,
+    rgb(var(--rgb-accent) / 0.006) 95.2%,
+    rgb(var(--rgb-accent) / 0.002) 98.2%,
+    rgb(var(--rgb-accent) / 0) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.line-item[aria-pressed='true'] .line-glow {
+  opacity: 1;
+  animation: flp 2.6s ease-in-out infinite;
+}
+@keyframes flp {
+  50% {
+    transform: translate(-50%, 50%) scale(1.2);
+    opacity: 0.5;
+  }
+}
+.is-paused .line-glow {
+  animation-play-state: paused;
+}
+.line-name {
+  margin-top: 30px;
+  max-width: 100%;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--color-muted);
+  transition: color 0.3s;
+}
+.line-code {
+  margin-top: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--color-muted);
+  transition: color 0.3s;
+}
+.line-item:hover .line-name,
+.line-item[aria-pressed='true'] .line-name {
+  color: var(--color-ink);
+}
+.line-item[aria-pressed='true'] .line-code {
+  color: var(--color-accent-text);
+}
+.line-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #line-toggle {
+    display: none;
+  }
+}
+.product-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px 32px;
+  max-width: none;
+  margin: 28px 0 0;
+  padding: 22px 24px;
+}
+.product-detail.is-switching {
+  animation: pdin 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes menuin {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes pdin {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.product-detail .mono {
+  color: var(--color-accent-text);
+}
+.product-detail h3 {
+  margin-top: 6px;
+  font-size: clamp(26px, 2.6vw, 34px);
+}
+.product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.product-detail dl {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-line);
+}
+.product-detail dt {
+  color: var(--color-accent-text);
+}
+.product-detail dd {
+  margin: 4px 0 0;
+  font-size: 15px;
+}

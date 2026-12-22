@@ -1,0 +1,20 @@
+---
+/** A short full-page message: page not found, inquiry sent, inquiry not sent. */
+import Button from '../ui/Button.astro';
+
+interface Props {
+  title: string;
+  action: { text: string; href: string };
+}
+const { title, action } = Astro.props;
+---
+
+<section class="section message-page">
+  <div class="container">
+    <h1>{title}</h1>
+    <p>
+      <slot />
+    </p>
+    <Button text={action.text} tone="dark" href={action.href} />
+  </div>
+</section>

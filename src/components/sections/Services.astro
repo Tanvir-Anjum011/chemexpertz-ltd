@@ -1,0 +1,79 @@
+---
+import { getImage } from 'astro:assets';
+import map from '../../assets/images/world-map.webp';
+import { company } from '../../config/company';
+import { getServices } from '../../lib/content';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+
+const services = await getServices();
+const mapImage = await getImage({ src: map, format: 'webp', quality: 60 });
+---
+
+<section class="panel services-panel" id="services" aria-labelledby="services-title">
+  <div class="container services-grid">
+    <div class="services-intro">
+      <p class="section-label mono">What we do</p>
+      <h2 id="services-title">Services</h2>
+      <p>
+        We place partnership with customers and principals at the heart of what we do, and aim to
+        provide effective, sustainable and reliable solutions.
+      </p>
+      <dl class="vision-mission">
+        <div>
+          <dt class="mono">Vision</dt>
+          <dd>
+            To support our customers and principals in driving a dynamic, innovative and creative
+            business.
+          </dd>
+        </div>
+        <div>
+          <dt class="mono">Mission</dt>
+          <dd>
+            Quality, reliability and continuous innovation, enhancing the sustainability and value
+            of all partners.
+          </dd>
+        </div>
+      </dl>
+      <Button text="Book a meeting" tone="dark" href="#contact" class="services-cta" />
+      <p class="quote">“You will come as a customer; go as a friend.”</p>
+    </div>
+    <div class="service-list">
+      {services.map((service, index) => (
+        <article class="service-card">
+          <span class="service-icon">
+            <Icon name={service.icon} size={22} />
+          </span>
+          <div>
+            <p class="mono">Step {String(index + 1).padStart(2, '0')}</p>
+            <h3>{service.name}</h3>
+            <p>{service.text}</p>
+            <ul class="service-tags">
+              {service.tags.map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="worldwide">
+      <p class="mono">We are worldwide</p>
+      <div class="worldwide-map">
+        <img
+          src={mapImage.src}
+          alt=""
+          width={map.width}
+          height={map.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <ul>
+        {company.countries.map((country) => (
+          <li>{country}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

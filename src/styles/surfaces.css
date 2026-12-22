@@ -1,0 +1,92 @@
+/* soft framed boxes: one look for every card */
+.director-card.glass,
+.footer-card.glass,
+.product-detail,
+.catalogue,
+.service-card,
+.stats li,
+.contact-form-panel,
+.spotlight {
+  background: var(--surface-card);
+  border: 0;
+  box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.director-card.glass,
+.footer-card.glass,
+.product-detail,
+.catalogue,
+.contact-form-panel,
+.contact-panel {
+  border-radius: var(--radius-card);
+}
+.service-card,
+.stats li {
+  border-radius: clamp(20px, 2vw, 26px);
+}
+.spotlight {
+  border-radius: 22px;
+  padding: 10px;
+}
+.contact-info {
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+.spotlight-vial,
+.footer-invite,
+.disclaimer,
+.catalogue-filters {
+  background: var(--surface-inset);
+  box-shadow: var(--shadow-inset);
+}
+.spotlight-vial {
+  border-radius: 14px;
+}
+.footer-invite,
+.disclaimer {
+  border-radius: 18px;
+}
+.product-detail dl {
+  border-top: 0;
+  margin-top: 4px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--surface-inset);
+  box-shadow: var(--shadow-inset);
+}
+.disclaimer {
+  margin-top: 14px;
+}
+.footer-card {
+  padding: clamp(24px, 3.4vw, 40px) clamp(24px, 3.4vw, 40px) clamp(10px, 1.6vw, 18px);
+}
+.footer-card .footer-contact {
+  grid-column: 1/-1;
+  margin-top: clamp(6px, 1vw, 12px);
+  padding: clamp(18px, 2.4vw, 26px) 0 0;
+  border-top: 1px solid rgb(var(--rgb-ink) / 0.08);
+}
+.footer-card .footer-contact .mono {
+  color: var(--color-accent-text);
+  opacity: 1;
+}
+.footer-bar {
+  margin-top: 20px;
+  border-top: 0;
+  padding-top: 4px;
+}
+.footer-invite .btn {
+  white-space: nowrap;
+}
+.footer-bar small {
+  font-size: 13px;
+}
+@media (max-width: 480px) {
+  .footer-card {
+    padding: 22px 18px 8px;
+  }
+  .footer-invite {
+    padding: 18px 16px;
+  }
+}

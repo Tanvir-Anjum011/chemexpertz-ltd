@@ -41,3 +41,14 @@ Add new ones at the bottom: date, decision, reason.
 13. **2026-12-22 — The site shows the partners.** A rolling logo section
     follows the hero. Before the public launch each company's permission and
     an official logo file are needed (see docs/PROGRESS.md).
+14. **2026-12-22 — The site is built with Astro.** Pages are made in advance
+    and load fast; no login or database to attack. Details in
+    docs/ARCHITECTURE.md.
+15. **2026-12-22 — The host is chosen later.** The site runs on any host with
+    Node.js; the owner already has the domain.
+16. **2026-12-23 — Products are edited in YAML files.** A content editor
+    (CMS) is added only if someone non-technical must make changes.
+17. **2026-12-23 — The form uses one plain endpoint instead of Astro
+    Actions.** It also works when JavaScript is off.
+18. **2026-12-23 — Build first, refine later.** Version 1 follows the
+    prototype; design changes now happen in the real site.

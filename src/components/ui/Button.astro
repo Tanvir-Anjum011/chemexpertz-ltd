@@ -1,0 +1,26 @@
+---
+/** A link or button in the house style. With `href` it is a link, otherwise a button. */
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+import RollLabel from './RollLabel.astro';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'type'> {
+  text: string;
+  tone?: 'light' | 'dark';
+  type?: 'button' | 'submit';
+  [data: `data-${string}`]: string | undefined;
+}
+
+const { text, tone = 'light', href, type = 'button', class: className, ...rest } = Astro.props;
+const classes = ['btn', tone === 'dark' && 'btn--dark', className];
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag class:list={classes} {...(href ? { href } : { type })} {...rest}>
+  <RollLabel text={text} />
+  {tone === 'dark' && (
+    <span class="btn-arrow">
+      <Icon name="arrow-right" />
+    </span>
+  )}
+</Tag>

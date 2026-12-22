@@ -1,0 +1,12 @@
+---
+/** Button text that rolls upward on hover. The second copy is hidden from screen readers. */
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+
+<span class="roll-label">
+  <span>{text}</span>
+  <span aria-hidden="true">{text}</span>
+</span>

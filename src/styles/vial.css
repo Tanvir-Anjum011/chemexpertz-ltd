@@ -1,0 +1,55 @@
+/* the drawn sample vial, and the shared drawings behind it */
+.shared-drawings {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.vial-text {
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+.vial-name {
+  fill: var(--color-ink);
+}
+.vial-code {
+  font-family: var(--font-mono);
+  font-size: 4.2px;
+  fill: var(--color-muted);
+}
+.vial-ink-deep {
+  fill: var(--color-deep);
+}
+.vial-tone-1 {
+  stop-color: color-mix(in srgb, var(--color-soft) 60%, #fff);
+}
+.vial-tone-2 {
+  stop-color: color-mix(in srgb, var(--color-accent) 72%, #000);
+}
+.vial-tone-3 {
+  stop-color: color-mix(in srgb, var(--color-accent) 60%, #fff);
+}
+.vial-tone-4 {
+  stop-color: var(--color-accent);
+}
+.vial-tone-5 {
+  stop-color: color-mix(in srgb, var(--color-accent) 68%, #000);
+}
+.vial-tone-6 {
+  stop-color: color-mix(in srgb, var(--color-accent) 72%, #fff);
+}
+.vial-tone-7 {
+  stop-color: color-mix(in srgb, var(--color-accent) 78%, #000);
+}
+.vial-tone-8 {
+  stop-color: color-mix(in srgb, var(--color-accent) 50%, #fff);
+}
+.vial-tone-9 {
+  stop-color: color-mix(in srgb, var(--color-accent) 85%, #000);
+}
+.vial-tone-10 {
+  stop-color: color-mix(in srgb, var(--color-accent) 55%, #000);
+}
+.spotlight-vial [hidden] {
+  display: none;
+}

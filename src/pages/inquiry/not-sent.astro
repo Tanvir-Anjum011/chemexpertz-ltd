@@ -1,0 +1,14 @@
+---
+import Message from '../../components/sections/Message.astro';
+import { company } from '../../config/company';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const email = company.emails[0];
+---
+
+<BaseLayout title={`Message not sent | ${company.name}`} hidden>
+  <Message title="Message not sent" action={{ text: 'Back to the form', href: '/#contact' }}>
+    Your message was not sent. Please check your name and email address and try again, or write to
+    <a href={`mailto:${email}`}>{email}</a>.
+  </Message>
+</BaseLayout>

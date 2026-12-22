@@ -14,15 +14,15 @@ step. Work as a senior engineer and teacher.
 ## Sources of truth (read before working)
 - docs/PROGRESS.md — what is done, in progress and next; read it first
 - docs/COMPANY_FACTS.md — the ONLY allowed company facts
-- docs/PROJECT_BRIEF.md — scope, pages, what is out of scope (planned)
-- docs/CONTENT_RULES.md — pharmaceutical copy rules (planned)
-- docs/ARCHITECTURE.md — stack, versions, folder structure (planned)
-- docs/DESIGN_SYSTEM.md — colours, type, spacing, components, motion (planned)
-- SECURITY.md — security requirements (planned)
-- docs/DEFINITION_OF_DONE.md — checks required before any step is "done" (planned)
+- docs/PROJECT_BRIEF.md — scope, pages, what is out of scope
+- docs/CONTENT_RULES.md — pharmaceutical copy rules
+- docs/ARCHITECTURE.md — stack, versions, folder structure
+- docs/DEPLOYMENT.md — hosting, secrets, launch steps
+- docs/DESIGN_SYSTEM.md — colours, type, spacing, components, motion
+- SECURITY.md — security requirements
+- docs/DEFINITION_OF_DONE.md — checks required before any step is "done"
 - docs/DECISIONS.md — settled decisions; do not reopen without being asked
-"(planned)" means the file is not written yet. If the current task depends on
-a missing or unclear file, stop and ask. Never fill gaps with guesses.
+If something is missing or unclear, stop and ask. Never fill gaps with guesses.
 
 ## Working method
 1. One step at a time. Do only what was asked; never start the next step.

@@ -1,0 +1,125 @@
+---
+/** Contact details and the inquiry form. Browser: src/scripts/contact-form.ts. Server: src/pages/api/inquiry.ts. */
+import type { getProductGroups } from '../../lib/content';
+import { FIELD_LIMITS, GENERAL_ENQUIRY, OTHER_PRODUCT } from '../../lib/inquiry-options';
+import type { NumberedIngredient } from '../../lib/products';
+import { TRAP_FIELD } from '../../server/inquiry/handle';
+import Button from '../ui/Button.astro';
+import ContactDetails from '../ui/ContactDetails.astro';
+import Molecule from '../ui/Molecule.astro';
+
+interface Props {
+  products: NumberedIngredient[];
+  groups: Awaited<ReturnType<typeof getProductGroups>>;
+}
+const { products, groups } = Astro.props;
+---
+
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="container contact-grid">
+    <div class="contact-panel contact-info">
+      <p class="section-label mono">Get in touch</p>
+      <h2 id="contact-title">Contact Us</h2>
+      <p>
+        Tell us which ingredient you're looking for, your quantity and destination, and we'll come
+        back with the next steps.
+      </p>
+      <ContactDetails class="contact-address" addressLabel="Office" />
+      <Molecule />
+    </div>
+    <div class="contact-panel contact-form-panel">
+      <form class="contact-form" id="contact-form" action="/api/inquiry" method="post">
+        <label>
+          <span>
+            Name{' '}
+            <span class="required" aria-hidden="true">
+              *
+            </span>
+          </span>
+          <input
+            name="name"
+            autocomplete="name"
+            required
+            maxlength={FIELD_LIMITS.name}
+            aria-describedby="error-name"
+          />
+          <span class="field-error" id="error-name"></span>
+        </label>
+        <label>
+          Company
+          <input
+            name="company"
+            autocomplete="organization"
+            maxlength={FIELD_LIMITS.company}
+            aria-describedby="error-company"
+          />
+          <span class="field-error" id="error-company"></span>
+        </label>
+        <label class="field--full">
+          <span>
+            Email{' '}
+            <span class="required" aria-hidden="true">
+              *
+            </span>
+          </span>
+          <input
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            maxlength={FIELD_LIMITS.email}
+            aria-describedby="error-email"
+          />
+          <span class="field-error" id="error-email"></span>
+        </label>
+        <label class="field--full">
+          Product of interest
+          <select name="product" aria-describedby="error-product">
+            <option>{GENERAL_ENQUIRY}</option>
+            <optgroup label="Active pharmaceutical ingredients">
+              {products.map((product) => (
+                <option>{product.name}</option>
+              ))}
+            </optgroup>
+            {groups.map((group) => (
+              <optgroup label={group.name}>
+                {group.items.map((item) => (
+                  <option>{item}</option>
+                ))}
+              </optgroup>
+            ))}
+            <option>{OTHER_PRODUCT}</option>
+          </select>
+          <span class="field-error" id="error-product"></span>
+        </label>
+        <label class="field--full">
+          Message
+          <textarea
+            name="message"
+            maxlength={FIELD_LIMITS.message}
+            placeholder="Quantity, destination, documents you need"
+            aria-describedby="error-message"
+          ></textarea>
+          <span class="field-error" id="error-message"></span>
+        </label>
+        <div class="field-trap" aria-hidden="true">
+          <label>
+            Leave this empty
+            <input name={TRAP_FIELD} tabindex="-1" autocomplete="off" />
+          </label>
+        </div>
+        <div class="field--full">
+          <Button text="Send message" tone="dark" type="submit" />
+          <p class="form-note">
+            Fields marked <span class="required">*</span> are required.
+          </p>
+        </div>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/contact-form';
+</script>

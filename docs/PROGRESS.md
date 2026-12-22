@@ -11,23 +11,19 @@ Keep it short: one line per item, newest last. Dates are YYYY-MM-DD.
 - [x] Progress and decision logs: docs/PROGRESS.md, docs/DECISIONS.md (2026-12-14)
 - [x] Company facts updated from the company profile: contact, emails, vision, mission, services, 64 APIs with monograph and origin, packaging, dairy and textile products (2026-12-22)
 - [x] chemexpertz-assets/ (profile, leaflet, video) kept on the Mac only and ignored by Git (2026-12-22)
+- [x] Tech stack chosen: Astro, TypeScript, plain CSS, Node server, Resend (2026-12-22)
+- [x] Version 1 of the real site built from the prototype: home page, 64 product pages, inquiry form, tests, security headers, documents (2026-12-23)
 
 ## In progress
-- [ ] Final HTML prototype (local only, never pushed). 2026-12-22: brand orange #FB8136, company profile content, FAQ removed, hero told as a short film in code (stand-in for the AI video in decision 7; Higgsfield had 0 credits), partners section with 37 rolling logos, About section. Stock photos in About us and Products replaced by five looping clips made for the site; official logo redrawn as vector from the profile PDF, in the navbar and footer; dots before section labels removed. A plain flat restyle was tried on 2026-12-22 and rejected by the owner; keep the current design.
+- [ ] Owner reviews version 1 (`npm run dev`) and lists the changes wanted
+- The HTML prototype stays local as the design reference; new work happens in the real site.
 
 ## Next
-- [ ] Meet the chairman and MD with the prototype; collect corrections and missing facts
-- [ ] docs/PROJECT_BRIEF.md: pages, scope, out of scope
-- [ ] Choose the tech stack, including how products and content are updated, then write docs/ARCHITECTURE.md
-- [ ] docs/DESIGN_SYSTEM.md from the final prototype
-- [ ] SECURITY.md. Must cover, and test before launch, these common attacks (owner's checklist, 2026-12-22):
-  hidden /admin pages; changing IDs in URLs; API keys or secrets in the browser; .env files in Git;
-  open sign-up that grants admin; guessable or brute-forced login codes (rate limits);
-  scripts in form fields or names (XSS); uploads that are not real images or PDFs;
-  database injection; form spam and repeated submissions (rate limits, bot check);
-  tampered values sent from the browser (server re-validates everything).
-  Price, payment, coupon and AI-chat attacks only apply if those features are ever added.
-- [ ] Break the build into steps and list them here
+- [ ] Meet the chairman and MD with the site; collect corrections and missing facts
+- [ ] Refine: hero video (decision 7), animations, colours, buttons
+- [ ] Choose the host: it must run Node.js (docs/DEPLOYMENT.md)
+- [ ] Set up Resend and test a real inquiry; until then the form says nothing was sent
+- [ ] Finish the launch list in SECURITY.md, including a privacy notice
 
 ## Open questions for the owner
 - Address: the profile and leaflet both give House-91, Flat-1B, Block-B, Road-04, Banani; the old site's House # 79 (Sikder Plaza) is treated as outdated. Confirm.
@@ -36,3 +32,5 @@ Keep it short: one line per item, newest last. Dates are YYYY-MM-DD.
 - Partner logos: shown in the prototype at the owner's request. Before launch, confirm each company's permission, get official logo files (the profile's are only about 100 px wide) and name the flower logo.
 - Licences for the profile's stock pictures (cover, map, vials, tablets, cows, glassware) before the public site uses them.
 - "Leading" distributor is now used at the owner's request; have something to support it before launch.
+- Which hosting was bought with the domain, and does it run Node.js?
+- Which address should receive inquiries: elite@chemexpertz.com?

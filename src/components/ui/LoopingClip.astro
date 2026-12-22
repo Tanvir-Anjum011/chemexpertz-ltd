@@ -1,0 +1,27 @@
+---
+/** A silent looping clip. It shows a still picture first and loads the video only when seen. */
+import { media, type MediaName } from '../../lib/media';
+
+interface Props {
+  name: MediaName;
+  class?: string;
+}
+const { name, class: className } = Astro.props;
+const { clip, still } = media[name];
+---
+
+<span class:list={['media-frame', className]}>
+  <video
+    data-src={clip}
+    poster={still.src}
+    width={still.width}
+    height={still.height}
+    muted
+    loop
+    playsinline
+    disablepictureinpicture
+    preload="none"
+    tabindex="-1"
+    aria-hidden="true"
+  ></video>
+</span>

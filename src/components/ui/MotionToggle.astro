@@ -1,0 +1,28 @@
+---
+/** Pause/play button. Every one of them pauses all motion on the page (src/scripts/motion.ts). */
+interface Props {
+  /** What the button says it controls, for example "partner logos". */
+  subject: string;
+  id?: string;
+  class?: string;
+}
+const { subject, id, class: className } = Astro.props;
+const label = `Pause ${subject}`;
+---
+
+<button
+  class:list={['btn', 'btn--icon', 'btn--white', 'motion-toggle', className]}
+  id={id}
+  type="button"
+  aria-label={label}
+  title={label}
+  data-motion-toggle={subject}
+>
+  <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+    <path
+      class="motion-toggle-pause"
+      d="M4 2h1.5a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM10.5 2H12a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"
+    ></path>
+    <path class="motion-toggle-play" d="M4 2.5v11l9.5-5.5z"></path>
+  </svg>
+</button>

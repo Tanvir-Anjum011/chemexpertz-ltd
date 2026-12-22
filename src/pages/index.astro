@@ -1,0 +1,24 @@
+---
+import About from '../components/sections/About.astro';
+import Contact from '../components/sections/Contact.astro';
+import Hero from '../components/sections/Hero.astro';
+import Partners from '../components/sections/Partners.astro';
+import Products from '../components/sections/Products.astro';
+import Services from '../components/sections/Services.astro';
+import { company } from '../config/company';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getIngredients, getProductGroups } from '../lib/content';
+import { featuredIngredients } from '../lib/products';
+
+const products = await getIngredients();
+const groups = await getProductGroups();
+---
+
+<BaseLayout title={`${company.name} | Specialty chemicals distributor in Bangladesh`}>
+  <Hero featured={featuredIngredients(products)} />
+  <Partners />
+  <About />
+  <Products products={products} groups={groups} />
+  <Services />
+  <Contact products={products} groups={groups} />
+</BaseLayout>

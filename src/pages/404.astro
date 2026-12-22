@@ -1,0 +1,11 @@
+---
+import Message from '../components/sections/Message.astro';
+import { company } from '../config/company';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={`Page not found | ${company.name}`} hidden>
+  <Message title="Page not found" action={{ text: 'Go to the home page', href: '/' }}>
+    This address does not exist, or the page has moved.
+  </Message>
+</BaseLayout>

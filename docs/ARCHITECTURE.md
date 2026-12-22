@@ -1,0 +1,67 @@
+# Architecture
+
+## Stack
+
+| Part      | Choice                                        | Reason                                                            |
+| --------- | --------------------------------------------- | ----------------------------------------------------------------- |
+| Framework | Astro 7, TypeScript 6 (strictest settings)    | Pages are built in advance; JavaScript only where something moves |
+| Styles    | Plain CSS with design tokens                  | The design is custom; no styling framework to download            |
+| Motion    | Own small modules (canvas and Web Animations) | No animation library to download                                  |
+| Content   | YAML files checked by a schema                | Easy to edit; mistakes stop the build                             |
+| Form      | One server endpoint, email through Resend     | No database to protect                                            |
+| Server    | Astro's Node adapter                          | Runs on any host with Node.js                                     |
+| Tests     | Vitest, Playwright, axe                       | Logic, real browser, accessibility                                |
+
+Exact versions are fixed in `package-lock.json`. TypeScript stays on version 6 until Astro's checker
+and typescript-eslint support version 7.
+
+## Folders
+
+```
+server/                 starts the built site and sets the security headers
+public/                 files served as they are: icon, robots.txt, social image
+src/
+  assets/               pictures and clips, optimised at build time
+  components/
+    layout/             header, footer, back to top
+    sections/           one file per section of the home page
+    products/           vial, product line, details, full list
+    ui/                 small shared parts: button, icon, logo
+  config/               company details, menu
+  content/              products, services, partners (YAML)
+  layouts/              the frame around every page
+  lib/                  shared helpers without side effects
+  pages/                one file per address; pages/api/ is the only server code path
+  scripts/              browser behaviour, one file per feature
+    hero/               the hero scene: drawing, timing, spotlight
+  server/inquiry/       form rules: limit, validation, email
+  styles/               tokens first, then one file per section
+tests/unit/             logic
+tests/e2e/              the built site in Chrome
+```
+
+## How a page is made
+
+`src/content/*.yaml` → checked by `src/content.config.ts` → read through `src/lib/content.ts` →
+components → finished HTML in `dist/`.
+
+## How an inquiry travels
+
+1. `src/scripts/contact-form.ts` does quick checks and sends the form.
+2. Astro refuses forms from other websites and bodies over 64 KB.
+3. `src/server/inquiry/handle.ts` checks the bot trap, validates every field and applies the limits.
+4. `email.ts` sends plain text through Resend.
+5. The visitor sees success only when Resend confirmed it. Nothing is stored on the server.
+
+## Rules for new code
+
+- A file does one job. Browser code never imports from `src/server/`.
+- Content and company facts never sit inside scripts.
+- No inline styles or scripts: the security policy blocks them.
+- Everything that moves asks `src/scripts/motion.ts` first.
+
+## Later options
+
+- **Editing without code:** connect a CMS such as Sanity in `src/lib/content.ts`; pages stay the same.
+- **Cloudflare:** replace the adapter in `astro.config.mjs`, move the headers from `server/` to a
+  `_headers` file and use Cloudflare's rate limiting.

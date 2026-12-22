@@ -1,0 +1,41 @@
+# Design system
+
+The values live in `src/styles/tokens.css`; this page explains how to use them.
+
+## Colour
+
+| Token                           | Value             | Use                                                    |
+| ------------------------------- | ----------------- | ------------------------------------------------------ |
+| `--color-accent`                | #FB8136           | Brand orange: shapes, icons, accents. Never small text |
+| `--color-accent-text`           | #99542B           | Small labels                                           |
+| `--color-accent-deep`           | #CE6D31           | Icon tiles, progress                                   |
+| `--color-soft`                  | #FEE2CF           | Peach surfaces                                         |
+| `--color-bg`                    | #F7F5F2           | Page                                                   |
+| `--color-ink` / `--color-muted` | #1C1B1D / #5F5A57 | Text / secondary text                                  |
+| `--color-deep`                  | #2B2A2C           | Dark buttons                                           |
+| `--color-error`                 | #A3341F           | Form errors                                            |
+
+The `--rgb-…` tokens repeat four colours as numbers for transparent shades. Change both together.
+
+## Type
+
+Inter Tight for headlines and text; DM Mono in capitals for labels, codes and buttons. Both are served
+from our own site.
+
+## Shape
+
+Large cards use `--radius-card`, `--surface-card` and `--shadow-card`. Inset areas use `--surface-inset`.
+
+## Components
+
+`Button` (light or dark), `Icon`, `MotionToggle`, `LoopingClip`, `Vial`. Use these before making new ones.
+
+## Motion
+
+- Slow and calm. It never delays reading or clicking.
+- Any pause button stops all motion; reduced motion shows still pictures.
+- Clips are short, silent, and load only when seen.
+
+## Widths to check
+
+320, 375, 430, 768, 1024, 1280, 1440 px. Touch targets at least 44 × 44 px.

@@ -1,0 +1,60 @@
+---
+/** Fixed navigation bar. Behaviour: src/scripts/navigation.ts. */
+import { company } from '../../config/company';
+import { navigation } from '../../config/navigation';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import Logo from '../ui/Logo.astro';
+import RollLabel from '../ui/RollLabel.astro';
+---
+
+<header class="site-nav" id="site-nav">
+  <a class="brand" href="/#home" aria-label={`${company.name}, home`}>
+    <Logo />
+  </a>
+  <nav class="nav-links" id="nav-links" aria-label="Main">
+    <span class="nav-indicator" aria-hidden="true"></span>
+    <ul>
+      {navigation.map((item) => (
+        <li>
+          <a href={item.href}>
+            <RollLabel text={item.label} />
+          </a>
+        </li>
+      ))}
+      <li class="nav-links-cta">
+        <a href="/#contact">
+          Book a meeting
+          <span class="btn-arrow">
+            <Icon name="arrow-right" />
+          </span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <div class="nav-actions">
+    <Button text="Book a meeting" tone="dark" href="/#contact" class="nav-cta" />
+    <button
+      class="btn btn--icon nav-menu"
+      id="nav-menu"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="nav-links"
+    >
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path class="menu-line-top" d="M2 4.5h12"></path>
+        <path class="menu-line-bottom" d="M2 11.5h12"></path>
+      </svg>
+    </button>
+  </div>
+</header>

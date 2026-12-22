@@ -1,0 +1,40 @@
+---
+import logo from '../../assets/images/logo.svg?url';
+import { company } from '../../config/company';
+import Button from '../ui/Button.astro';
+import ContactDetails from '../ui/ContactDetails.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-card glass">
+      <div>
+        <a class="brand" href="/#home" aria-label={`${company.name}, home`}>
+          <img class="logo" src={logo} alt="" width="976" height="184" loading="lazy" />
+        </a>
+        <p class="footer-tagline">{company.slogan.join(' ')}</p>
+        <p class="footer-about">
+          A specialty chemicals distributor in Bangladesh since {company.founded}, serving more than
+          150 customers and principals at home and abroad.
+        </p>
+      </div>
+      <div class="footer-invite">
+        <p>
+          <span class="mono">Samples available before purchase</span>
+          <br />
+          Looking for an ingredient?
+        </p>
+        <Button text="Book a meeting" tone="dark" href="/#contact" />
+      </div>
+      <ContactDetails class="footer-contact" addressLabel="Head office" />
+    </div>
+    <div class="footer-bar">
+      <small>
+        © {year} {company.name} All rights reserved.
+      </small>
+      <small>For B2B professional use.</small>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,331 @@
+# Active pharmaceutical ingredients (APIs).
+#
+# To add a product, copy one block and change it. Order does not matter: the
+# site sorts by name. The build stops with a clear message if something is wrong.
+#
+#   id         web address of the product page, small letters and dashes only
+#   name       exactly as printed by the company
+#   type       API, Sterile or Pellets
+#   monograph  only if the company profile states it, for example BP/USP
+#   origin     only if the company profile states it
+#   featured   optional position (1, 2, 3 ...) in the home page animation
+#   colour     optional powder colour in the drawing (illustration only)
+#
+# Facts must match docs/COMPANY_FACTS.md.
+
+- id: alverine-citrate
+  name: Alverine Citrate
+  type: API
+  monograph: BP
+  origin: Italy
+
+- id: amoxicillin-sodium-sterile
+  name: Amoxicillin Sodium Sterile
+  type: Sterile
+  monograph: BP/USP
+  origin: India
+  featured: 5
+
+- id: anidulafungin-with-fructose
+  name: Anidulafungin with Fructose
+  type: API
+
+- id: azithromycin-dihydrate-usp-ing
+  name: Azithromycin Dihydrate USP (Ing)
+  type: API
+
+- id: betadex-sulfobutyl-ether-sodium
+  name: Betadex Sulfobutyl Ether Sodium
+  type: API
+  monograph: USP
+  origin: China
+
+- id: cabergolin
+  name: Cabergolin
+  type: API
+
+- id: carboxy-methyl-cellulose
+  name: Carboxy Methyl Cellulose
+  type: API
+
+- id: caspofungin-acetate
+  name: Caspofungin Acetate
+  type: API
+
+- id: chloramphenicol
+  name: Chloramphenicol
+  type: API
+  monograph: BP
+  origin: India
+
+- id: clindamycin-hcl-phosphate
+  name: Clindamycin HCl/Phosphate
+  type: API
+  monograph: USP
+  origin: China
+
+- id: cloxacillin-sodium-sterile
+  name: Cloxacillin Sodium Sterile
+  type: Sterile
+  monograph: BP/USP
+  origin: India
+
+- id: cod-liver-oil
+  name: Cod Liver Oil
+  type: API
+  colour: '#D9A441'
+
+- id: coral-calcium-carbonate
+  name: Coral Calcium Carbonate
+  type: API
+  monograph: USP
+  origin: India
+
+- id: crisaborole
+  name: Crisaborole
+  type: API
+  monograph: INN
+  origin: India
+
+- id: dalbavancin-hydrochloride
+  name: Dalbavancin Hydrochloride
+  type: API
+
+- id: dantrolene-sodium
+  name: Dantrolene Sodium
+  type: API
+  monograph: USP
+  origin: India
+
+- id: dexlansoprazole-ddr-pellets
+  name: Dexlansoprazole DDR Pellets
+  type: Pellets
+
+- id: dexlansoprazole-dr-pellets
+  name: Dexlansoprazole DR Pellets
+  type: Pellets
+
+- id: dextrose-anhydrous
+  name: Dextrose Anhydrous
+  type: API
+
+- id: doramectin
+  name: Doramectin
+  type: API
+
+- id: econazole-nitrate
+  name: Econazole Nitrate
+  type: API
+
+- id: entecavir
+  name: Entecavir
+  type: API
+
+- id: eribulin-mesylate
+  name: Eribulin Mesylate
+  type: API
+
+- id: escitalopram-oxalate
+  name: Escitalopram Oxalate
+  type: API
+  monograph: USP
+  origin: India
+
+- id: esomeprazole-sodium-sterile
+  name: Esomeprazole Sodium Sterile
+  type: Sterile
+  monograph: BP/USP
+  origin: India
+  featured: 2
+
+- id: everolimus
+  name: Everolimus
+  type: API
+  monograph: INN
+  origin: China
+
+- id: flucloxacillin-sodium-sterile
+  name: Flucloxacillin Sodium Sterile
+  type: Sterile
+  monograph: BP/USP
+  origin: India
+
+- id: fluconazole
+  name: Fluconazole
+  type: API
+  featured: 3
+
+- id: flunarizine-hcl
+  name: Flunarizine HCl
+  type: API
+  monograph: EP/BP
+  origin: China
+
+- id: fondaparinux-sodium
+  name: Fondaparinux Sodium
+  type: API
+  monograph: USP
+  origin: India/China
+
+- id: fosfomycin
+  name: Fosfomycin
+  type: API
+
+- id: gonadorelin-acetate
+  name: Gonadorelin Acetate
+  type: API
+  monograph: USP
+  origin: China
+
+- id: iron-iii-isomaltoside
+  name: Iron (III) Isomaltoside
+  type: API
+
+- id: isavuconazonium-sulfate
+  name: Isavuconazonium Sulfate
+  type: API
+
+- id: itraconazole-22-pellets
+  name: Itraconazole 22% Pellets
+  type: Pellets
+  monograph: USP
+  origin: India
+  featured: 1
+
+- id: itraconazole-powder
+  name: Itraconazole Powder
+  type: API
+
+- id: josamycin
+  name: Josamycin
+  type: API
+
+- id: levetiracetam
+  name: Levetiracetam
+  type: API
+
+- id: loxoprofen-sodium-hydrate
+  name: Loxoprofen Sodium Hydrate
+  type: API
+
+- id: lurbinectedin
+  name: Lurbinectedin
+  type: API
+
+- id: maleic-acid
+  name: Maleic Acid
+  type: API
+
+- id: methocarbamol
+  name: Methocarbamol
+  type: API
+
+- id: micafungin-sodium
+  name: Micafungin Sodium
+  type: API
+  monograph: USP
+  origin: China
+
+- id: miconazole-base-nitrate
+  name: Miconazole Base/Nitrate
+  type: API
+  monograph: USP
+  origin: India
+
+- id: mupirocin
+  name: Mupirocin
+  type: API
+  monograph: USP
+  origin: China
+
+- id: nicotinamide
+  name: Nicotinamide
+  type: API
+
+- id: nystatin
+  name: Nystatin
+  type: API
+  monograph: EP/USP
+  origin: Romania
+
+- id: obeticholic-acid
+  name: Obeticholic Acid
+  type: API
+
+- id: olapatadine-hcl
+  name: Olapatadine HCl
+  type: API
+
+- id: omadacycline
+  name: Omadacycline
+  type: API
+
+- id: omeprazole-sodium-sterile
+  name: Omeprazole Sodium Sterile
+  type: Sterile
+  monograph: BP/USP
+  origin: India
+  featured: 6
+
+- id: pimecrolimus
+  name: Pimecrolimus
+  type: API
+
+- id: polymyxin-b-sulphate-sterile
+  name: Polymyxin B Sulphate Sterile
+  type: Sterile
+
+- id: posaconazole
+  name: Posaconazole
+  type: API
+  monograph: USP/EP
+  origin: China
+
+- id: rabeprazole-sodium-pellets
+  name: Rabeprazole Sodium Pellets
+  type: Pellets
+  featured: 4
+
+- id: remdesivir
+  name: Remdesivir
+  type: API
+  monograph: INN
+  origin: China
+
+- id: rezafungin-acetate
+  name: Rezafungin Acetate
+  type: API
+
+- id: selamectin
+  name: Selamectin
+  type: API
+
+- id: sodium-stearyl-fumarate
+  name: Sodium Stearyl Fumarate
+  type: API
+
+- id: spinosad
+  name: Spinosad
+  type: API
+
+- id: sugammadex-sodium
+  name: Sugammadex Sodium
+  type: API
+
+- id: tenoxicam
+  name: Tenoxicam
+  type: API
+  monograph: BP
+  origin: China
+
+- id: tolfenamic-acid
+  name: Tolfenamic Acid
+  type: API
+  monograph: BP/EP
+  origin: India
+
+- id: tretinon
+  name: Tretinon
+  type: API
+  monograph: USP
+  origin: China

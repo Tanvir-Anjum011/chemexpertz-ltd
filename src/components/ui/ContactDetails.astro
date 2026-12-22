@@ -1,0 +1,41 @@
+---
+/** Address, phones, emails and website. Used in the contact section and the footer. */
+import { company } from '../../config/company';
+
+interface Props {
+  class: string;
+  addressLabel: string;
+}
+const { class: className, addressLabel } = Astro.props;
+// Hyphens that never break, so "Banani-1213" stays on one line.
+const address = company.address.replaceAll('-', '\u2011');
+---
+
+<address class={className}>
+  <div>
+    <p class="mono">{addressLabel}</p>
+    <p>{address}</p>
+  </div>
+  <div>
+    <p class="mono">Mobile</p>
+    <p class="contact-links">
+      {company.phones.map((phone) => (
+        <a href={phone.href}>{phone.label}</a>
+      ))}
+    </p>
+  </div>
+  <div>
+    <p class="mono">Email</p>
+    <p class="contact-links">
+      {company.emails.map((email) => (
+        <a href={`mailto:${email}`}>{email}</a>
+      ))}
+    </p>
+  </div>
+  <div>
+    <p class="mono">Website</p>
+    <p class="contact-links">
+      <a href={company.website.href}>{company.website.label}</a>
+    </p>
+  </div>
+</address>

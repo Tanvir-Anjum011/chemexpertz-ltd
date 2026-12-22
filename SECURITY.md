@@ -1,0 +1,51 @@
+# Security
+
+## Reporting a problem
+
+Email elite@chemexpertz.com. Please do not open a public issue.
+
+## How the site is protected
+
+The safest part is what does not exist: no database, no logins, no admin page, no uploads, no payments.
+
+| Attack                                            | Protection                                                                                 | Tested in                  |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------ | -------------------------- |
+| Hidden pages such as `/admin`                     | None exist                                                                                 | `security.spec.ts`         |
+| Changing the address                              | Only public pages exist                                                                    | `security.spec.ts`         |
+| Keys in the browser                               | Keys are read by the server only, when it runs; never built into any file                  | fake-key build, 2026-12-23 |
+| `.env` in Git                                     | Ignored; only the empty `.env.example` is shared                                           |                            |
+| Scripts typed into the form (XSS)                 | Strict Content Security Policy; `innerHTML` is banned by lint; emails are plain text       | both                       |
+| Changed values from the browser                   | The server checks every field again                                                        | both                       |
+| Extra email headers                               | Line breaks are removed from single-line fields                                            | `inquiry.test.ts`          |
+| Forms from other websites (CSRF)                  | Origin check                                                                               | `security.spec.ts`         |
+| Spam and floods                                   | Hidden trap field; 5 messages per visitor in 10 minutes; 60 in total per hour; 64 KB limit | both                       |
+| Site shown inside another site                    | `frame-ancestors 'none'`                                                                   | `security.spec.ts`         |
+| Database injection, fake payments, login guessing | Not possible: these features do not exist                                                  |                            |
+
+Headers are set in `server/security-headers.mjs` for every response. Visitors' details are never logged
+or stored on the server.
+
+Rules follow the OWASP Cheat Sheet Series. Any new login, upload, database or outside script needs a
+security review first.
+
+## Known and accepted
+
+- `npm audit` reports 5 moderate warnings (checked 2026-12-23). All come from `css-what`, inside the SVG
+  optimiser that Astro installs. It is not part of the running site and never handles visitors' data.
+  The automatic fix would go back two major versions of Astro, so we wait for an update.
+- The per-visitor limit counts in the server's memory: a restart resets it.
+
+## Before launch
+
+- [ ] Add Cloudflare Turnstile or similar if test inquiries attract bots (needs an account and keys)
+- [ ] Set the secrets on the host, never in Git; use a Resend key that can only send
+- [ ] Set up SPF, DKIM and DMARC for the domain
+- [ ] Check that the proxy replaces `X-Forwarded-For` (docs/DEPLOYMENT.md)
+- [ ] Turn on two-step login for GitHub, the host, the domain and Resend
+- [ ] Publish a privacy notice: the form collects names and email addresses
+- [ ] Run `npm run audit` and `npm run verify` again
+- [ ] Test the live headers at https://securityheaders.com
+
+## Regularly
+
+Once a month: `npm outdated`, `npm run audit`, update, `npm run verify`.

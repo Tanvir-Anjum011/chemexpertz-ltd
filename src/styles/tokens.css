@@ -1,0 +1,128 @@
+/* Design tokens: every colour, font, radius and shadow the site shares.
+   Change a value here and the whole site follows. */
+@property --rs {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --ro {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+@property --sx {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: -40%;
+}
+@property --ho {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+:root {
+  color-scheme: light;
+  /* brand colours (docs/DESIGN_SYSTEM.md) */
+  --color-bg: #f7f5f2;
+  --color-bg-shade: #efebe6;
+  --color-ink: #1c1b1d;
+  --color-muted: #5f5a57;
+  --color-accent: #fb8136;
+  --color-accent-text: #99542b;
+  --color-accent-deep: #ce6d31;
+  --color-soft: #fee2cf;
+  --color-cream: #f4efea;
+  --color-deep: #2b2a2c;
+  --color-nav: #fdd1b3;
+  --color-error: #a3341f;
+  --color-line: color-mix(in srgb, var(--color-ink) 12%, transparent);
+  --color-tab-hover: color-mix(in srgb, var(--color-accent) 62%, #fff);
+  /* the same colours as numbers, for transparent shades: rgb(var(--rgb-accent)/.3) */
+  --rgb-accent: 251 129 54;
+  --rgb-shadow: 126 77 48;
+  --rgb-soft: 254 226 207;
+  --rgb-ink: 28 27 29;
+  /* tints */
+  --tint-light: color-mix(in srgb, var(--color-accent) 15%, var(--color-bg));
+  --tint-strong: color-mix(in srgb, var(--color-accent) 25%, var(--color-bg));
+  --chip: rgb(255 255 255/0.42);
+  --chip-strong: rgb(255 255 255/0.74);
+  /* type */
+  --font-sans: 'Inter Tight Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  /* layout */
+  --frame: clamp(8px, 1.2vw, 16px);
+  --radius-card: clamp(22px, 2.2vw, 30px);
+  /* surfaces */
+  --surface-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.52));
+  --surface-card: linear-gradient(
+    180deg,
+    color-mix(in srgb, #fff 70%, var(--color-bg)),
+    color-mix(in srgb, #fff 34%, var(--color-bg))
+  );
+  --shadow-card:
+    inset 0 1px 0 rgb(255 255 255/0.95), 0 0 0 1px rgb(var(--rgb-ink)/0.045),
+    0 2px 6px -3px rgb(var(--rgb-shadow)/0.1), 0 32px 64px -34px rgb(var(--rgb-shadow)/0.36);
+  --surface-inset: color-mix(in srgb, var(--color-accent) 9%, var(--color-bg));
+  --shadow-inset:
+    inset 0 1px 2px rgb(var(--rgb-shadow)/0.06), inset 0 0 0 1px rgb(var(--rgb-ink)/0.03);
+  /* soft fade at the left and right edge of moving rows */
+  --fade-edges: linear-gradient(
+    90deg,
+    rgb(0 0 0/0) 0%,
+    rgb(0 0 0/0.262) 2.5%,
+    rgb(0 0 0/0.459) 4.4%,
+    rgb(0 0 0/0.618) 6.1%,
+    rgb(0 0 0/0.722) 7.3%,
+    rgb(0 0 0/0.806) 8.5%,
+    rgb(0 0 0/0.874) 9.5%,
+    rgb(0 0 0/0.925) 10.4%,
+    rgb(0 0 0/0.958) 11.2%,
+    rgb(0 0 0/0.979) 11.8%,
+    rgb(0 0 0/0.992) 12.4%,
+    rgb(0 0 0/0.998) 12.8%,
+    rgb(0 0 0/1) 13%,
+    rgb(0 0 0/1) 87%,
+    rgb(0 0 0/0.998) 87.2%,
+    rgb(0 0 0/0.992) 87.6%,
+    rgb(0 0 0/0.979) 88.2%,
+    rgb(0 0 0/0.958) 88.8%,
+    rgb(0 0 0/0.925) 89.6%,
+    rgb(0 0 0/0.874) 90.5%,
+    rgb(0 0 0/0.806) 91.5%,
+    rgb(0 0 0/0.722) 92.7%,
+    rgb(0 0 0/0.618) 93.9%,
+    rgb(0 0 0/0.459) 95.6%,
+    rgb(0 0 0/0.262) 97.5%,
+    rgb(0 0 0/0) 100%
+  );
+  --fade-edges-narrow: linear-gradient(
+    90deg,
+    rgb(0 0 0/0) 0%,
+    rgb(0 0 0/0.262) 1.7%,
+    rgb(0 0 0/0.459) 3.1%,
+    rgb(0 0 0/0.618) 4.2%,
+    rgb(0 0 0/0.722) 5.1%,
+    rgb(0 0 0/0.806) 5.9%,
+    rgb(0 0 0/0.874) 6.6%,
+    rgb(0 0 0/0.925) 7.2%,
+    rgb(0 0 0/0.958) 7.7%,
+    rgb(0 0 0/0.979) 8.2%,
+    rgb(0 0 0/0.992) 8.6%,
+    rgb(0 0 0/0.998) 8.8%,
+    rgb(0 0 0/1) 9%,
+    rgb(0 0 0/1) 91%,
+    rgb(0 0 0/0.998) 91.2%,
+    rgb(0 0 0/0.992) 91.4%,
+    rgb(0 0 0/0.979) 91.8%,
+    rgb(0 0 0/0.958) 92.3%,
+    rgb(0 0 0/0.925) 92.8%,
+    rgb(0 0 0/0.874) 93.4%,
+    rgb(0 0 0/0.806) 94.2%,
+    rgb(0 0 0/0.722) 94.9%,
+    rgb(0 0 0/0.618) 95.8%,
+    rgb(0 0 0/0.459) 96.9%,
+    rgb(0 0 0/0.262) 98.3%,
+    rgb(0 0 0/0) 100%
+  );
+}

@@ -1,0 +1,12 @@
+dist/
+.astro/
+node_modules/
+package-lock.json
+.claude/
+CLAUDE.md
+docs/COMPANY_FACTS.md
+docs/PROGRESS.md
+docs/DECISIONS.md
+chemexpertz-assets/
+playwright-report/
+test-results/

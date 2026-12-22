@@ -1,0 +1,68 @@
+---
+/** The vials that ride a slow conveyor. Movement: src/scripts/product-line.ts. */
+import { productCode, type NumberedIngredient } from '../../lib/products';
+import Icon from '../ui/Icon.astro';
+import MotionToggle from '../ui/MotionToggle.astro';
+import Vial from './Vial.astro';
+
+interface Props {
+  products: NumberedIngredient[];
+}
+const { products } = Astro.props;
+---
+
+<div
+  class="product-line"
+  id="product-line"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="Product vials"
+>
+  <div class="line-view">
+    <span class="line-light" aria-hidden="true"></span>
+    <span class="line-aim" aria-hidden="true"></span>
+    <span class="line-belt" aria-hidden="true">
+      <i></i>
+    </span>
+    <ul class="line-track" aria-label="Products">
+      {products.map((product, index) => (
+        <li>
+          <button
+            class="line-item"
+            type="button"
+            aria-pressed={index === 0 ? 'true' : 'false'}
+            tabindex={index === 0 ? 0 : -1}
+          >
+            <span class="line-vial">
+              <span class="line-glow" aria-hidden="true" />
+              <Vial product={product} live />
+            </span>
+            <span class="line-name">{product.name}</span>
+            <span class="mono line-code">{productCode(product)}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="line-controls">
+    <button
+      class="btn btn--icon btn--white"
+      id="line-previous"
+      type="button"
+      aria-label="Previous product"
+      title="Previous product"
+    >
+      <Icon name="arrow-left" />
+    </button>
+    <MotionToggle id="line-toggle" subject="rolling vials and pictures" />
+    <button
+      class="btn btn--icon btn--white"
+      id="line-next"
+      type="button"
+      aria-label="Next product"
+      title="Next product"
+    >
+      <Icon name="arrow-right" />
+    </button>
+  </div>
+</div>

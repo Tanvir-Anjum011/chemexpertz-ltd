@@ -7,3 +7,17 @@
 
 # Local company assets (profile, leaflet, video): kept on this Mac only
 chemexpertz-assets/
+
+# Installed packages and build output
+node_modules/
+dist/
+.astro/
+
+# Secrets: only the empty example is shared
+.env
+.env.*
+!.env.example
+
+# Test output
+playwright-report/
+test-results/

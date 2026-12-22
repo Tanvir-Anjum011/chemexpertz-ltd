@@ -1,0 +1,53 @@
+---
+/** Every small line icon on the site. Decorative: the control around it carries the label. */
+interface Props {
+  name: keyof typeof icons;
+  size?: number;
+}
+
+const icons = {
+  'arrow-right': { box: 16, stroke: 1.8, paths: ['M3 8h10M9 4l4 4-4 4'] },
+  'arrow-left': { box: 16, stroke: 1.8, paths: ['M13 8H3M7 4L3 8l4 4'] },
+  'arrow-up': { box: 16, stroke: 1.8, paths: ['M8 13V3M4 7l4-4 4 4'] },
+  plus: { box: 12, stroke: 1.8, paths: ['M6 1.5v9M1.5 6h9'] },
+  search: {
+    box: 24,
+    stroke: 1.8,
+    paths: ['M17.5 11a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0', 'M16 16l5 5'],
+  },
+  clock: {
+    box: 24,
+    stroke: 1.7,
+    paths: ['M12 7v5l3 2', 'M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0'],
+  },
+  flask: {
+    box: 24,
+    stroke: 1.7,
+    paths: ['M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3', 'M7.5 14h9'],
+  },
+  box: {
+    box: 24,
+    stroke: 1.7,
+    paths: ['M3 7l9-4 9 4v10l-9 4-9-4z', 'M3 7l9 4 9-4M12 11v10'],
+  },
+} as const;
+
+const { name, size = 16 } = Astro.props;
+const icon = icons[name];
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox={`0 0 ${icon.box} ${icon.box}`}
+  fill="none"
+  stroke="currentColor"
+  stroke-width={icon.stroke}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {icon.paths.map((d) => (
+    <path d={d} />
+  ))}
+</svg>

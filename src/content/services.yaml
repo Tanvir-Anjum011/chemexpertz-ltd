@@ -1,0 +1,22 @@
+# The service cards. "icon" is one of: clock, flask, box (src/components/ui/Icon.astro).
+
+- id: prompt-response
+  order: 1
+  name: Prompt response
+  text: From our first reply to your initial inquiry, we aim to exceed your expectations at every step.
+  tags: [Initial inquiry, Quotations, Follow-up]
+  icon: clock
+
+- id: technical-support
+  order: 2
+  name: Technical support
+  text: Technical support, product testing and development, from people with local and international market knowledge.
+  tags: [Technical support, Product testing, Development]
+  icon: flask
+
+- id: global-sampling
+  order: 3
+  name: Global sampling
+  text: Our global sampling service lets you evaluate product quality before you place an order, at a competitive price.
+  tags: [Samples before purchase, Quality evaluation, Competitive price]
+  icon: box

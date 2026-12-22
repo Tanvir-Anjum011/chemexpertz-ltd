@@ -1,0 +1,11 @@
+---
+import Message from '../../components/sections/Message.astro';
+import { company } from '../../config/company';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={`Message sent | ${company.name}`} hidden>
+  <Message title="Message sent" action={{ text: 'Back to the home page', href: '/' }}>
+    Thank you. Your message has been sent to {company.name}
+  </Message>
+</BaseLayout>
