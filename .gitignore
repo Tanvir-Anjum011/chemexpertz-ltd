@@ -4,3 +4,6 @@
 
 # macOS folder metadata
 .DS_Store
+
+# Local company assets (profile, leaflet, video): kept on this Mac only
+chemexpertz-assets/
