@@ -68,7 +68,8 @@ class PartnerRow {
     if (prefersReducedMotion()) return;
     const [one, two] = this.#track.children as unknown as [HTMLElement, HTMLElement];
     const step = two.offsetLeft - one.offsetLeft;
-    if (step === this.#step && this.#roll) return;
+    // Safari may run this before the styles have arrived. The cards have no size then; it is called again later.
+    if (step <= 0 || (step === this.#step && this.#roll)) return;
     // The second row starts half a card later, like bricks.
     const rounds = this.#roll
       ? this.#time / this.#roundMs

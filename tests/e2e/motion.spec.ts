@@ -298,6 +298,39 @@ test('the contact panel answers the pointer', async ({ page }) => {
   await expect(panel.locator('.contact-molecule')).not.toHaveCSS('transform', 'none');
 });
 
+test('everything still works when the styles arrive late, as on a slow connection', async ({
+  page,
+}) => {
+  const problems: string[] = [];
+  page.on('pageerror', (error) => problems.push(error.message));
+  await page.route('**/*.css', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    await route.continue();
+  });
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/');
+  await expect(page.locator('.hero')).toHaveClass(/is-ready/);
+  const hero = await page.evaluate(() => ({
+    canvas: document.querySelector<HTMLCanvasElement>('.hero-canvas')!.width,
+    page: document.querySelector('.hero')!.clientWidth,
+  }));
+  expect(hero.canvas).toBeGreaterThanOrEqual(hero.page * 0.5);
+  await page.locator('.partner-rows').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1500);
+  const [first = 0, second = 0] = await rowSpeeds(page);
+  expect(first).toBeLessThan(-5);
+  expect(second).toBeGreaterThan(5);
+  const tab = await page.evaluate(() => {
+    const mark = document.querySelector('.nav-indicator')!.getBoundingClientRect();
+    const current = document.querySelector('.nav-links .is-current')!.getBoundingClientRect();
+    return Math.abs(mark.left - current.left) + Math.abs(mark.width - current.width);
+  });
+  expect(tab, 'the mark stands behind the current tab').toBeLessThan(3);
+  await page.goto('/products/nystatin');
+  await expect(page.locator('.product-stage')).toHaveClass(/is-drawn|is-framed/);
+  expect(problems).toEqual([]);
+});
+
 test('one pause button stops all motion', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Pause bottles' }).click();
