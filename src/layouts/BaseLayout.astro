@@ -22,7 +22,8 @@ interface Props {
 }
 
 const { title, description = company.description, hidden = false, footer = true } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+/** The one address of this page: "/products/nystatin", not the name of the file it is built as. */
+const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site);
 const socialImage = new URL('/og-image.png', Astro.site);
 
 const organization = {

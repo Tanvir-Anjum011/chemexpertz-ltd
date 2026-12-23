@@ -37,6 +37,19 @@ const raw = (site: string, options: http.RequestOptions, body = '') =>
     },
   );
 
+/** Opens an address like a browser does, step by step, and fails if a step leads to another website. */
+async function follow(site: string, path: string) {
+  let answer = await raw(site, { path });
+  for (let step = 0; answer.headers.location !== undefined; step++) {
+    const next = answer.headers.location;
+    expect(new URL(next, site).origin, `${path} forwards to ${next}`).toBe(site);
+    expect(next, path).toMatch(/^\/(?![/\\])/);
+    expect(step, `steps from ${path}`).toBeLessThan(3);
+    answer = await raw(site, { path: next });
+  }
+  return answer;
+}
+
 for (const path of ['/', '/favicon.svg', '/does-not-exist', '/api/inquiry', '/products/nystatin']) {
   test(`security headers on ${path}`, async ({ request }) => {
     const headers = (await request.get(path)).headers();
@@ -51,6 +64,15 @@ for (const path of ['/', '/favicon.svg', '/does-not-exist', '/api/inquiry', '/pr
     expect(headers['set-cookie']).toBeUndefined();
   });
 }
+
+test('search engines may list the company address, but not the free one', async ({ baseURL }) => {
+  const robots = async (host: string) =>
+    (await raw(baseURL!, { path: '/products/nystatin', headers: { host } })).headers[
+      'x-robots-tag'
+    ];
+  expect(await robots('chemexpertz.someone.workers.dev')).toBe('noindex');
+  expect(await robots('www.chemexpertz.com')).toBeUndefined();
+});
 
 test('hidden files, admin pages and tricks with the address lead nowhere', async ({ baseURL }) => {
   const paths = [
@@ -80,9 +102,34 @@ test('hidden files, admin pages and tricks with the address lead nowhere', async
     '/%c0%ae%c0%ae/package.json',
   ];
   for (const path of paths) {
-    const answer = await raw(baseURL!, { path });
+    const answer = await follow(baseURL!, path);
     expect(answer.status, path).toBeGreaterThanOrEqual(400);
     expect(answer.body, path).not.toMatch(/root:|"dependencies"|RESEND|\[core\]/);
+  }
+});
+
+test('no address of ours forwards a visitor to another website', async ({ baseURL }) => {
+  for (const path of [
+    '//evil.example',
+    '//evil.example/',
+    '///evil.example/',
+    '/\\evil.example/',
+    '/\\/evil.example/',
+    '/%2fevil.example/',
+    '/%5cevil.example/',
+    '/%09/evil.example/',
+    '/.//evil.example/',
+    '/@evil.example/',
+    '/https://evil.example/',
+    '//evil.example/%2e%2e/',
+    '//evil.example/products/nystatin/',
+    '//products/nystatin/',
+    '/products//nystatin/',
+    '/products/nystatin/?next=//evil.example',
+    '/inquiry/sent/?url=https://evil.example',
+    '/api/inquiry/?return=https://evil.example',
+  ]) {
+    await follow(baseURL!, path);
   }
 });
 

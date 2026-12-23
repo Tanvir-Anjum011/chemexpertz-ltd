@@ -7,6 +7,7 @@ export default defineConfig(
     ignores: [
       'dist/',
       '.astro/',
+      '.cloudflare/',
       '.claude/',
       'chemexpertz-assets/',
       'playwright-report/',

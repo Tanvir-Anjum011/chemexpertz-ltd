@@ -217,3 +217,70 @@ test.describe('contact form', () => {
     await expect(page.locator('#form-status')).toContainText('could not confirm');
   });
 });
+
+test('every link and file on every page exists, without a detour', async ({ request, baseURL }) => {
+  const sitemap = await (await request.get('/sitemap-0.xml')).text();
+  const pages = [...sitemap.matchAll(/<loc>https:\/\/[^/]+([^<]*)/g)].map(
+    ([, path]) => path || '/',
+  );
+  expect(pages.length).toBeGreaterThan(80);
+  const found = new Set<string>(['/sitemap-index.xml', '/robots.txt', '/products.json']);
+  for (const page of [...pages, '/inquiry/sent', '/inquiry/not-sent']) {
+    const answer = await request.get(page, { maxRedirects: 0 });
+    expect(answer.status(), page).toBe(200);
+    const html = await answer.text();
+    for (const [, address = ''] of html.matchAll(/\s(?:href|src|poster)="([^"#]+)/g)) {
+      if (address.startsWith('/')) found.add(address.split(/[?#]/)[0]!);
+    }
+    for (const [, set = ''] of html.matchAll(/\ssrcset="([^"]+)"/g)) {
+      for (const picture of set.split(',')) found.add(picture.trim().split(' ')[0]!);
+    }
+    const official = /rel="canonical" href="https:\/\/[^/]+([^"]*)"/.exec(html)?.[1];
+    if (official !== undefined) expect(official || '/', `official address of ${page}`).toBe(page);
+  }
+  expect(found.size).toBeGreaterThan(150);
+  const broken = await Promise.all(
+    [...found].map(async (address) => {
+      const answer = await request.get(new URL(address, baseURL).href, { maxRedirects: 0 });
+      return answer.status() === 200 ? [] : [`${answer.status()} ${address}`];
+    }),
+  );
+  expect(broken.flat()).toEqual([]);
+});
+
+for (const [device, width, height] of [
+  ['phone', 390, 844],
+  ['computer', 1440, 800],
+] as const) {
+  test(`every button on a ${device} can be pressed without an error`, async ({ page }) => {
+    const problems: string[] = [];
+    page.on('pageerror', (error) => problems.push(error.message));
+    page.on('console', (message) => {
+      // Firefox reports that it leaves out the change between pages while its window is hidden.
+      if (message.type() === 'error' && !/Skipped ViewTransition/.test(message.text())) {
+        problems.push(message.text());
+      }
+    });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.setViewportSize({ width, height });
+    let pressed = 0;
+    for (const path of ['/', '/products/nystatin', '/products/milk-fat', '/inquiry/not-sent']) {
+      await page.goto(path);
+      pressed += await page.evaluate(async () => {
+        const wait = (time: number) => new Promise((resolve) => setTimeout(resolve, time));
+        let count = 0;
+        for (const button of document.querySelectorAll('button')) {
+          if (!button.checkVisibility() || button.disabled) continue;
+          button.click();
+          count += 1;
+          await wait(15);
+        }
+        await wait(300);
+        return count;
+      });
+      await expect(page.locator('main')).toBeVisible();
+    }
+    expect(pressed).toBeGreaterThan(40);
+    expect(problems).toEqual([]);
+  });
+}

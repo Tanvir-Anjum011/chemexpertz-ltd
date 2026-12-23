@@ -20,12 +20,13 @@ Then open http://localhost:4321. The page updates by itself when you save a file
 | ----------------------- | -------------------------------------------------------------- |
 | `npm run dev`           | Starts the site for working on it                              |
 | `npm run build`         | Makes the finished site in `dist/`                             |
-| `npm run start`         | Runs the finished site, with its security headers              |
+| `npm run start`         | Runs the finished site as it runs online                       |
 | `npm run preview`       | Builds and then runs it                                        |
 | `npm run verify`        | Every check: formatting, lint, types, tests, build and browser |
 | `npm run test:browsers` | The browser tests in Chrome, Firefox and Safari's engine       |
 | `npm run format`        | Tidies the formatting of all files                             |
 | `npm run audit`         | Looks for known security problems in the packages              |
+| `npm run deploy`        | Puts the site online (docs/DEPLOYMENT.md)                      |
 
 The browser tests use the Google Chrome installed on the computer.
 

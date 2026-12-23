@@ -1,7 +1,9 @@
 // @ts-check
-import node from '@astrojs/node';
+import { appendFile } from 'node:fs/promises';
+import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, envField } from 'astro/config';
+import { securityHeaders } from './src/server/security-headers.ts';
 
 /**
  * Closes Astro's picture resizer in the finished site. `npm run dev` still needs it.
@@ -17,20 +19,43 @@ const closePictureResizer = {
   },
 };
 
+/**
+ * Writes the file that tells Cloudflare which headers to send with every page and picture. The free test address
+ * also gets "noindex", so search engines never list it beside the real one.
+ * @type {import('astro').AstroIntegration}
+ */
+const writeHeadersFile = {
+  name: 'write-headers-file',
+  hooks: {
+    'astro:build:done': async ({ dir }) => {
+      const headers = Object.entries(securityHeaders).map(([name, value]) => `  ${name}: ${value}`);
+      const rules = [
+        '/*',
+        ...headers,
+        'https://:site.:account.workers.dev/*',
+        '  X-Robots-Tag: noindex',
+      ];
+      await appendFile(new URL('_headers', dir), `${rules.join('\n')}\n`);
+    },
+  },
+};
+
 export default defineConfig({
   site: 'https://www.chemexpertz.com',
   // Pages are built in advance. Only the contact form endpoint runs on the server.
   output: 'static',
-  adapter: node({ mode: 'standalone', bodySizeLimit: 64 * 1024 }),
-  integrations: [sitemap({ filter: (page) => !page.includes('/inquiry/') }), closePictureResizer],
-  trailingSlash: 'ignore',
-  security: {
-    // Reject forms sent from other websites, and trust proxy headers only for our own domain.
-    checkOrigin: true,
-    allowedDomains: [{ hostname: 'www.chemexpertz.com' }, { hostname: 'chemexpertz.com' }],
-  },
+  adapter: cloudflare({ imageService: 'compile', prerenderEnvironment: 'node' }),
+  session: false,
+  integrations: [
+    sitemap({ filter: (page) => !page.includes('/inquiry/') }),
+    closePictureResizer,
+    writeHeadersFile,
+  ],
+  // Reject forms sent from other websites.
+  security: { checkOrigin: true },
   // Everything stays in files, because the security policy blocks inline scripts and styles.
-  build: { inlineStylesheets: 'never' },
+  // Every page has one address, without a slash at the end: /products/nystatin.
+  build: { inlineStylesheets: 'never', format: 'file' },
   vite: { build: { assetsInlineLimit: 0 } },
   env: {
     schema: {

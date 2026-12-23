@@ -9,7 +9,7 @@
 | Motion    | Own small modules (canvas and Web Animations) | No animation library to download                                  |
 | Content   | YAML files checked by a schema                | Easy to edit; mistakes stop the build                             |
 | Form      | One server endpoint, email through Resend     | No database to protect                                            |
-| Server    | Astro's Node adapter                          | Runs on any host with Node.js                                     |
+| Server    | Cloudflare Workers, through Astro's adapter   | Free, fast in Bangladesh, no server to look after                 |
 | Tests     | Vitest, Playwright, axe                       | Logic, real browser, accessibility                                |
 
 Exact versions are fixed in `package-lock.json`. TypeScript stays on version 6 until Astro's checker
@@ -18,7 +18,7 @@ and typescript-eslint support version 7.
 ## Folders
 
 ```
-server/                 starts the built site and sets the security headers
+cloudflare.config.ts    how the site runs on Cloudflare
 public/                 files served as they are: icon, robots.txt, social image
 src/
   assets/               pictures and clips, optimised at build time; bottles/ holds the layers of each bottle
@@ -36,7 +36,9 @@ src/
   scripts/              browser behaviour, one file per feature; arrival.js runs before the page is drawn
     bottles/            one moving bottle, its label, the film of clusters, sharpness
     hero/               the hero: the row of bottles, the camera, the words that go with it
-  server/inquiry/       form rules: limit, validation, email
+  worker.ts             the part that runs on Cloudflare: the form and unknown addresses
+  server/inquiry/       form rules: size, validation, limits and their counter, email
+  server/security-headers.ts  the headers of every page and answer
   server/not-found.ts   closes Astro's picture resizer, which the site does not need
   styles/               tokens first, then one file per section
 tests/unit/             logic, and a check of all content against docs/COMPANY_FACTS.md
@@ -46,7 +48,7 @@ tests/e2e/              the built site in a browser: hero, screens, motion, beha
 ## How a page is made
 
 `src/content/*.yaml` → checked by `src/content.config.ts` → read through `src/lib/content.ts` →
-components → finished HTML in `dist/`.
+components → finished HTML in `.cloudflare/output/`. The build also writes the `_headers` file there.
 
 ## How the hero works
 
@@ -63,10 +65,11 @@ in `chemexpertz-assets/render-studio/`, which stays out of Git.
 1. Chosen products wait in `src/scripts/inquiry-list.ts`. They stay in the visitor's browser tab and
    disappear when it closes.
 2. `src/scripts/contact-form.ts` lists them, does quick checks and sends the form.
-3. Astro refuses forms from other websites and bodies over 64 KB.
-4. `src/server/inquiry/handle.ts` checks the bot trap, validates every field and applies the limits.
+3. Astro refuses forms from other websites; `src/server/inquiry/read-form.ts` stops reading after 64 KB.
+4. `src/server/inquiry/handle.ts` checks the bot trap, validates every field and applies the limits. `counter.ts`
+   counts for the whole site: Cloudflare runs our code in many places, but this counter exists only once.
 5. `email.ts` sends plain text through Resend.
-6. The visitor sees success only when Resend confirmed it. Nothing is stored on the server.
+6. The visitor sees success only when Resend confirmed it. The inquiry itself is never stored.
 
 ## Rules for new code
 
@@ -77,8 +80,8 @@ in `chemexpertz-assets/render-studio/`, which stays out of Git.
 
 ## Browser tests
 
-`npm run test:e2e` starts the built site twice: once without email, and once with a pretend email service, so
-sending is tested without sending anything. To run parts at the same time, give each its own port:
+`npm run test:e2e` starts the built site twice in Cloudflare's own runtime: once without email, and once with a
+pretend email service (`tests/e2e/server.mjs`), so sending is tested without sending anything. To run parts at the same time, give each its own port:
 `E2E_PORT=4700 npx playwright test tests/e2e/motion.spec.ts`.
 
 `npm run test:browsers` runs everything in Chrome, Firefox and WebKit, the engine of Safari. Install the last two
@@ -87,5 +90,3 @@ once with `npx playwright install firefox webkit`.
 ## Later options
 
 - **Editing without code:** connect a CMS such as Sanity in `src/lib/content.ts`; pages stay the same.
-- **Cloudflare:** replace the adapter in `astro.config.mjs`, move the headers from `server/` to a
-  `_headers` file and use Cloudflare's rate limiting.

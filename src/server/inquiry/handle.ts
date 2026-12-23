@@ -1,5 +1,5 @@
 /** The full path of an inquiry: limit, bot check, validation, sending, honest answer. */
-import type { RateLimiter } from './rate-limit';
+import { visitorKey } from './limits';
 import { validateInquiry, type FieldErrors, type Inquiry } from './validate';
 
 export interface InquiryResult {
@@ -15,8 +15,8 @@ export interface InquiryDependencies {
   contactEmail: string;
   /** Undefined while the email service has not been set up. */
   send: ((inquiry: Inquiry) => Promise<void>) | undefined;
-  perVisitor: RateLimiter;
-  overall: RateLimiter;
+  /** Counts one more inquiry of a visitor. False when there were too many. */
+  allow: (visitor: string) => Promise<boolean>;
   logError: (message: string) => void;
 }
 
@@ -52,15 +52,14 @@ export async function handleInquiry(
     };
   }
 
-  if (!deps.perVisitor.allow(deps.clientAddress) || !deps.overall.allow('all')) {
-    return {
-      status: 429,
-      sent: false,
-      message: `Too many messages in a short time, so this one was not sent. Please try again later. ${emailInstead}`,
-    };
-  }
-
   try {
+    if (!(await deps.allow(visitorKey(deps.clientAddress)))) {
+      return {
+        status: 429,
+        sent: false,
+        message: `Too many messages in a short time, so this one was not sent. Please try again later. ${emailInstead}`,
+      };
+    }
     await deps.send(checked.inquiry);
   } catch (error) {
     // The reason only: visitors' details never go into the log.

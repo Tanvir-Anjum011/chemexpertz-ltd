@@ -5,7 +5,8 @@ import {
   TRAP_FIELD,
   type InquiryDependencies,
 } from '../../src/server/inquiry/handle';
-import { RateLimiter } from '../../src/server/inquiry/rate-limit';
+import { isWithinLimits, visitorKey } from '../../src/server/inquiry/limits';
+import { readForm } from '../../src/server/inquiry/read-form';
 import { validateInquiry } from '../../src/server/inquiry/validate';
 
 const PRODUCTS = ['Nystatin', 'Milk Fat'];
@@ -44,8 +45,7 @@ function dependencies(changes: Partial<InquiryDependencies> = {}): InquiryDepend
     productNames: PRODUCTS,
     contactEmail: 'office@example.test',
     send: vi.fn(async () => undefined),
-    perVisitor: new RateLimiter(2, 1000),
-    overall: new RateLimiter(100, 1000),
+    allow: async () => true,
     logError: vi.fn(),
     ...changes,
   };
@@ -187,29 +187,87 @@ describe('handling', () => {
   });
 
   it('stops a visitor who sends too many messages', async () => {
-    const deps = dependencies();
-    await handleInquiry(formWith(), deps);
-    await handleInquiry(formWith(), deps);
+    const allow = vi.fn(async () => false);
+    const deps = dependencies({ allow, clientAddress: '2001:db8:1:2:3:4:5:6' });
     expect(await handleInquiry(formWith(), deps)).toMatchObject({ status: 429, sent: false });
-    expect(deps.send).toHaveBeenCalledTimes(2);
+    expect(allow).toHaveBeenCalledWith('2001:db8:1:2');
+    expect(deps.send).not.toHaveBeenCalled();
+  });
+
+  it('sends nothing and says so when the counter does not answer', async () => {
+    const deps = dependencies({ allow: () => Promise.reject(new Error('Counter is away')) });
+    expect(await handleInquiry(formWith(), deps)).toMatchObject({ status: 502, sent: false });
+    expect(deps.send).not.toHaveBeenCalled();
   });
 });
 
-describe('rate limiter', () => {
-  it('counts each key alone and forgets old attempts', () => {
-    const limiter = new RateLimiter(1, 1000);
-    expect(limiter.allow('a', 0)).toBe(true);
-    expect(limiter.allow('a', 500)).toBe(false);
-    expect(limiter.allow('b', 500)).toBe(true);
-    expect(limiter.allow('a', 1000)).toBe(true);
+describe('limits', () => {
+  const minutes = 60_000;
+  const past = (count: number, visitor: string, at: number) =>
+    Array.from({ length: count }, () => ({ visitor, at }));
+
+  it('accepts five inquiries of one visitor in ten minutes, and others all the while', () => {
+    expect(isWithinLimits(past(4, 'a', 0), 'a', 1)).toBe(true);
+    expect(isWithinLimits(past(5, 'a', 0), 'a', 1)).toBe(false);
+    expect(isWithinLimits(past(5, 'a', 0), 'b', 1)).toBe(true);
+    expect(isWithinLimits(past(5, 'a', 0), 'a', 10 * minutes)).toBe(true);
   });
 
-  it('refuses new keys when its memory is full, then recovers', () => {
-    const limiter = new RateLimiter(1, 1000, 1);
-    expect(limiter.allow('a', 0)).toBe(true);
-    expect(limiter.allow('b', 10)).toBe(false);
-    expect(limiter.allow('b', 1000)).toBe(true);
+  it('accepts sixty inquiries in an hour from everyone together', () => {
+    const many = Array.from({ length: 60 }, (_, index) => ({ visitor: `v${index}`, at: 0 }));
+    expect(isWithinLimits(many.slice(1), 'new', 1)).toBe(true);
+    expect(isWithinLimits(many, 'new', 59 * minutes)).toBe(false);
+    expect(isWithinLimits(many, 'new', 60 * minutes)).toBe(true);
   });
+
+  it.each([
+    ['203.0.113.7', '203.0.113.7'],
+    ['::ffff:203.0.113.7', '203.0.113.7'],
+    ['2001:db8:0:12::1', '2001:db8:0:12'],
+    ['2001:0DB8:0000:0012:aaaa:bbbb:cccc:dddd', '2001:db8:0:12'],
+    ['2001:db8::1', '2001:db8:0:0'],
+    ['::1', '0:0:0:0'],
+  ])('counts %s as %s', (address, key) => expect(visitorKey(address)).toBe(key));
+});
+
+describe('reading the form', () => {
+  const post = (body: BodyInit, type?: string) =>
+    new Request('https://example.test', {
+      method: 'POST',
+      body,
+      ...(type ? { headers: { 'Content-Type': type } } : {}),
+    });
+
+  it('reads a normal form', async () => {
+    const form = await readForm(post(new URLSearchParams({ name: 'Test Person' })));
+    expect(form?.get('name')).toBe('Test Person');
+  });
+
+  it('refuses a form that is too large, also when the sender hides its size', async () => {
+    const part = new TextEncoder().encode('name=' + 'x'.repeat(20_000));
+    let parts = 0;
+    const endless = new ReadableStream({
+      pull: (stream) => {
+        parts += 1;
+        stream.enqueue(part);
+      },
+    });
+    const request = new Request('https://example.test', {
+      method: 'POST',
+      body: endless,
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      duplex: 'half',
+    } as RequestInit);
+    expect(await readForm(request)).toBeUndefined();
+    expect(parts).toBeLessThan(10);
+    expect(await readForm(post(new URLSearchParams({ a: 'x'.repeat(70_000) })))).toBeUndefined();
+  });
+
+  it.each([
+    ['{"name":"x"}', 'application/json'],
+    ['--x\r\nbroken', 'multipart/form-data; boundary=x'],
+    ['no boundary', 'multipart/form-data'],
+  ])('refuses %s', async (body, type) => expect(await readForm(post(body, type))).toBeUndefined());
 });
 
 describe('email', () => {

@@ -105,3 +105,11 @@ Add new ones at the bottom: date, decision, reason.
     illustrations.
 39. **2026-12-23 — Smooth before sharp.** A computer that cannot keep up draws the hero
     with fewer pixels; where that does not help, it stays sharp.
+40. **2026-12-23 — The site is hosted on Cloudflare's free plan,** first at a free
+    address, later at the company domain. Chosen by the owner. The domain already uses
+    Cloudflare, and its data centre in Dhaka answers visitors in Bangladesh. Replaces
+    the Node server; the last version with it is commit 106be2d.
+41. **2026-12-23 — The form's limits are counted in one place for the whole site**
+    (a Durable Object), because Cloudflare runs our code in many places at once.
+42. **2026-12-23 — Every page has one address without a slash at the end.** The others
+    forward to it.
