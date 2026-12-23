@@ -11,8 +11,10 @@ npm run deploy
 ```
 
 The first command runs every check; publish only when it passes. The second needs a Cloudflare login on this
-computer, once: `npx cf auth login`. The free address is `https://chemexpertz.<account>.workers.dev`. Change the
-`<account>` part in the Cloudflare dashboard under Workers & Pages, "Your subdomain".
+computer, once: `npx cf auth login`.
+
+The site is online at **https://chemexpertz.chemexpertz.workers.dev** since 2026-12-23. The second `chemexpertz` is the
+name of the Cloudflare account; it can be changed in the dashboard under Workers & Pages, "Subdomain".
 
 Search engines are told not to list the free address (`X-Robots-Tag: noindex`). The company domain has no such rule.
 
@@ -29,12 +31,13 @@ Until this is done, the form says that nothing was sent and shows the email addr
 ## Connect the company domain
 
 `chemexpertz.com` already uses Cloudflare's name servers. The site must be in the **same Cloudflare account** as the
-domain; if it is not, log in with that account and publish again.
+domain. It was published from the owner's own account, which does not hold the domain: find out who can log in to
+the other one, then log in there and publish again.
 
 1. Finish the launch list in `SECURITY.md`.
 2. Write down the current DNS records of `chemexpertz.com` and `www`, to be able to go back to the old website.
 3. Turn off "Email Address Obfuscation" and "Rocket Loader" for the domain in Cloudflare: both change our pages and
-   add scripts. Turn on "Always Use HTTPS".
+   add scripts. Turn on "Always Use HTTPS" and set the minimum TLS version to 1.2.
 4. Add `domains: ['www.chemexpertz.com', 'chemexpertz.com']` in `cloudflare.config.ts` and publish.
 5. Check both addresses, the form, and that company email still arrives.
 
