@@ -21,6 +21,7 @@ Keep it short: one line per item, newest last. Dates are YYYY-MM-DD.
 - [x] Realistic hero and glass redesign asked for by the owner: rendered bottles, search in the navigation bar, liquid-filling buttons, clean contact edge, new films, smooth on slow computers, tests for three browsers (2026-12-23)
 - [x] Site moved to Cloudflare Workers: headers file, form limits in one place, all browser tests in Cloudflare's own runtime (2026-12-23)
 - [x] Online at the free address https://chemexpertz.chemexpertz.workers.dev, tested there in three browsers and with the attack list (2026-12-23)
+- [x] Hero buttons centred in their card on phones (2026-12-23)
 
 ## In progress
 - [ ] Owner reviews version 1 (`npm run dev`) and lists the changes wanted

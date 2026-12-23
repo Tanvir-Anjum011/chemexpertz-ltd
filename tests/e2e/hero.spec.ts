@@ -145,6 +145,7 @@ test('on every screen the title, the bottles and the buttons fit on the first sc
 }) => {
   for (const [width, height] of [
     [360, 740],
+    [393, 852],
     [390, 844],
     [430, 932],
     [768, 1024],
@@ -166,6 +167,11 @@ test('on every screen the title, the bottles and the buttons fit on the first sc
         lead: box('.hero-lead').bottom,
         stage: box('.hero-stage'),
         dock: box('.hero-dock').bottom,
+        /** The empty space left and right of the buttons in their card. */
+        sides: [
+          box('.hero-actions').left - box('.hero-dock').left,
+          box('.hero-dock').right - box('.hero-actions').right,
+        ],
         cut: [...document.querySelectorAll<HTMLElement>('.hero-actions .btn .roll-label')]
           .filter((label) => label.offsetParent)
           .filter((label) => label.firstElementChild!.scrollWidth > label.clientWidth + 1)
@@ -180,5 +186,9 @@ test('on every screen the title, the bottles and the buttons fit on the first sc
     expect(parts.stage.height, `room for the bottles at ${size}`).toBeGreaterThan(220);
     expect(parts.dock, `dock on the first screen at ${size}`).toBeLessThanOrEqual(height);
     expect(parts.cut, `button texts at ${size}`).toEqual([]);
+    if (width <= 700) {
+      const [left = 0, right = 0] = parts.sides;
+      expect(Math.abs(left - right), `buttons in the middle at ${size}`).toBeLessThan(2);
+    }
   }
 });
