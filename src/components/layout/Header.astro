@@ -9,6 +9,7 @@ import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 import Logo from '../ui/Logo.astro';
 import RollLabel from '../ui/RollLabel.astro';
+import NavSearch from './NavSearch.astro';
 
 /** The flowing edges in a square of 100 by 100, from back to front. Everything to the left is filled. */
 const waves = [
@@ -48,14 +49,15 @@ const waves = [
         <a href="/#contact">
           Send an inquiry
           <span class="btn-arrow">
-            <Icon name="arrow-right" />
+            <Icon name="send" />
           </span>
         </a>
       </li>
     </ul>
   </nav>
   <div class="nav-actions">
-    <Button text="Send an inquiry" tone="dark" href="/#contact" class="nav-cta" />
+    <NavSearch />
+    <Button text="Send an inquiry" tone="dark" icon="send" href="/#contact" class="nav-cta" />
     <button
       class="btn btn--icon nav-menu"
       id="nav-menu"

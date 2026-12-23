@@ -1,19 +1,18 @@
-/** Connects the hero search, the product line with its detail panel, and the full list. */
+/** Connects the product line with its detail panel, and the full list with the search in the navigation bar. */
 import { ingredientFacts } from '../lib/products';
 import { startCatalogue } from './catalogue';
 import { find, findAll } from './dom';
 import { updateToggles } from './inquiry-bar';
 import { startProductLine } from './product-line';
-import { startProductSearch } from './product-search';
 
-const vials = findAll('.line-item');
+const bottles = findAll('.line-item');
 const panel = find('#product-detail');
 const detail = <T extends HTMLElement = HTMLElement>(name: string) =>
   find<T>(`[data-detail="${name}"]`, panel);
 const toggle = find('[data-inquiry-toggle]', panel);
 
 function showDetail(index: number) {
-  const { name, code, path, monograph, origin } = vials[index]?.dataset ?? {};
+  const { name, code, path, monograph, origin } = bottles[index]?.dataset ?? {};
   if (!name || !path) return;
 
   detail('code').textContent = code ?? '';
@@ -42,7 +41,9 @@ function showDetail(index: number) {
 
 startProductLine(showDetail);
 const catalogue = startCatalogue();
-startProductSearch(catalogue.products, catalogue.show);
-
+document.addEventListener('product-search', (event) => {
+  event.preventDefault();
+  catalogue.show((event as CustomEvent<string>).detail);
+});
 const query = new URLSearchParams(location.search).get('q');
 if (query) catalogue.show(query);

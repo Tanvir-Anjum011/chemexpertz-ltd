@@ -18,14 +18,15 @@ Keep it short: one line per item, newest last. Dates are YYYY-MM-DD.
 - [x] Alternate hover colours on all buttons and glass cards (2026-12-23)
 - [x] Modern redesign asked for by the owner: full-screen product pages with an opening vial, fact cards, contact on one screen, dark dotted map, free-standing logo and new footer, clearer partner logos, new card borders; every fact checked, attack tests extended (2026-12-23)
 - [x] Navigation bar with a white curve and the official logo (owner's choice), partner logos that roll by themselves, opening animations (2026-12-23)
+- [x] Realistic hero and glass redesign asked for by the owner: rendered bottles, search in the navigation bar, liquid-filling buttons, clean contact edge, new films, smooth on slow computers, tests for three browsers (2026-12-23)
 
 ## In progress
+- [ ] Going online: Cloudflare's free plan with a free address first, the company domain later (chosen by the owner 2026-12-23)
 - [ ] Owner reviews version 1 (`npm run dev`) and lists the changes wanted
 - The HTML prototype stays local as the design reference; new work happens in the real site.
 
 ## Next
 - [ ] Meet the chairman and MD with the site; collect corrections and missing facts
-- [ ] Refine: hero video (decision 7), animations, colours, buttons
 - [ ] Choose the host: it must run Node.js (docs/DEPLOYMENT.md)
 - [ ] Set up Resend and test a real inquiry; until then the form says nothing was sent
 - [ ] Finish the launch list in SECURITY.md, including a privacy notice

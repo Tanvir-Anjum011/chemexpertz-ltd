@@ -2,6 +2,7 @@
    glides under the pointed or current one, and the inquiry button */
 .site-nav {
   --pad: clamp(14px, 2vw, 24px);
+  --air: 14px;
   --logo: clamp(168px, 14.6vw, 226px);
   --plate: calc(
     var(--pad) + var(--logo) + clamp(8px, 1.2vw, 20px)
@@ -18,7 +19,7 @@
     auto minmax(max-content, 1fr);
   align-items: center;
   gap: 16px;
-  padding: 14px var(--pad);
+  padding: var(--air) var(--pad);
   border-radius: clamp(20px, 2.4vw, 32px) clamp(20px, 2.4vw, 32px) 18px 18px;
   /* white behind the left corners, so no orange line shows around them */
   background: linear-gradient(90deg, #fff 36px, var(--color-nav) 36px);
@@ -27,10 +28,13 @@
     inset 0 -1px 0 rgb(var(--rgb-accent) / 0.3),
     0 8px 22px -20px rgb(var(--rgb-shadow) / 0.4);
   transition:
-    box-shadow 0.35s,
-    border-radius 0.35s;
+    box-shadow 0.45s,
+    border-radius 0.45s,
+    padding 0.45s cubic-bezier(0.3, 1, 0.4, 1);
 }
+/* on the way down the page the bar becomes slimmer */
 .site-nav.is-scrolled {
+  --air: 8px;
   border-radius: 18px;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255/0.8),
@@ -247,8 +251,7 @@
   background: var(--color-deep);
 }
 /* 32px tabs keep their slim look; the clickable area is 44px tall */
-.nav-links a::after,
-.site-nav .nav-cta .hit-area {
+.nav-links a::after {
   content: '';
   position: absolute;
   inset: -6px 0;
@@ -306,8 +309,13 @@
   min-height: 32px;
   height: 32px;
   padding: 0 12px;
-  border-radius: 7px;
+  border-radius: 9px;
   gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 .site-nav .btn.btn--icon {
   width: 32px;
@@ -319,23 +327,18 @@
 .site-nav .nav-cta .btn-arrow {
   width: 24px;
   height: 24px;
-  border-radius: 5px;
-}
-.site-nav .btn.nav-menu {
-  box-shadow: inset 0 0 0 1px rgb(255 255 255/0.5);
+  border-radius: 7px;
 }
 /* on the orange bar an orange button would vanish, so this one turns white */
 @media (hover: hover) {
   .site-nav .btn.nav-cta:not([aria-disabled='true']):hover {
-    --btn-top: #fff;
-    --btn-bottom: #fff;
+    --liquid: #fff;
   }
-  .site-nav .btn.nav-cta:not([aria-disabled='true']):hover .btn-arrow {
-    background: var(--color-accent-deep);
+  .site-nav .btn.nav-cta:not([aria-disabled='true']):hover .btn-arrow::after {
+    opacity: 0;
   }
   .site-nav .btn.nav-menu:not([aria-disabled='true']):hover {
-    --btn-top: var(--color-deep);
-    --btn-bottom: var(--color-deep);
+    --liquid: var(--color-deep);
   }
 }
 .nav-menu,
@@ -377,7 +380,10 @@
     --wave: clamp(46px, 14vw, 72px);
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 10px;
-    padding: 10px 12px;
+    --air: 10px;
+  }
+  .site-nav.is-scrolled {
+    --air: 6px;
   }
   .site-nav .btn.btn--icon {
     width: 44px;

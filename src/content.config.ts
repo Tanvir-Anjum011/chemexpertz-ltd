@@ -5,6 +5,7 @@
 import { defineCollection } from 'astro:content';
 import { file } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { BOTTLE_LOOKS } from './lib/products';
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Use small letters, numbers and dashes');
 
@@ -17,10 +18,7 @@ const ingredients = defineCollection({
     monograph: z.string().optional(),
     origin: z.string().optional(),
     featured: z.number().int().positive().optional(),
-    colour: z
-      .string()
-      .regex(/^#[0-9A-Fa-f]{6}$/)
-      .optional(),
+    bottle: z.enum(BOTTLE_LOOKS).optional(),
   }),
 });
 

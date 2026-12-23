@@ -1,6 +1,18 @@
 /** Small, pure helpers for product data. Tested in tests/unit/products.test.ts. */
 export type IngredientType = 'API' | 'Sterile' | 'Pellets';
 
+/** The rendered bottles in src/assets/bottles/. Pictures only: they say nothing about the real product. */
+export const BOTTLE_LOOKS = [
+  'amber',
+  'gold',
+  'green',
+  'blue',
+  'coral',
+  'pellets',
+  'powder',
+] as const;
+export type BottleLook = (typeof BOTTLE_LOOKS)[number];
+
 export interface Ingredient {
   id: string;
   name: string;
@@ -8,13 +20,13 @@ export interface Ingredient {
   monograph?: string | undefined;
   origin?: string | undefined;
   featured?: number | undefined;
-  colour?: string | undefined;
+  bottle?: BottleLook | undefined;
 }
 
-/** An ingredient with its place in the A to Z list and its drawing colour. */
+/** An ingredient with its place in the A to Z list and the look of its bottle. */
 export interface NumberedIngredient extends Ingredient {
   number: string;
-  colour: string;
+  bottle: BottleLook;
 }
 
 export interface Fact {
@@ -65,16 +77,13 @@ export function ingredientFacts(item: Pick<Ingredient, 'monograph' | 'origin'>):
   return [{ key: 'monograph', label: 'Monograph', ...text }, originFact(item.origin), SAMPLES_FACT];
 }
 
-/** Off-white powder shades, for the drawings only. They say nothing about the real product. */
-const POWDER_COLOURS = ['#F4F3EE', '#EFEDE4', '#F2F0E8', '#ECEAE0', '#F5F4EF', '#EEE9DA'];
-
 export function numberIngredients(ingredients: Ingredient[]): NumberedIngredient[] {
   return [...ingredients]
     .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase(), 'en'))
     .map((item, index) => ({
       ...item,
       number: String(index + 1).padStart(2, '0'),
-      colour: item.colour ?? POWDER_COLOURS[index % POWDER_COLOURS.length]!,
+      bottle: item.bottle ?? (item.type === 'Pellets' ? 'pellets' : 'powder'),
     }));
 }
 
@@ -90,10 +99,27 @@ export const productPath = (id: string) => `/products/${id}`;
 /** The short code under each vial, for example "31 / Pellets". */
 export const productCode = (item: NumberedIngredient) => `${item.number} / ${item.type}`;
 
-/** Splits a name over two lines, after the first word. */
-export function nameLines(name: string): [string, string] {
-  const space = name.indexOf(' ');
-  return space < 0 ? [name, ''] : [name.slice(0, space), name.slice(space + 1)];
+/**
+ * Sets a name in up to three lines so that its letters can be as large as possible on a label. The size is
+ * a share of the bottle's width, in percent.
+ */
+export function labelLines(name: string): { lines: string[]; size: number } {
+  const words = name.split(' ');
+  let best = { lines: [name], size: 0 };
+  const tryLines = (done: string[], rest: string[]) => {
+    if (rest.length === 0) {
+      const longest = Math.max(...done.map((line) => line.length));
+      const size = Math.min(12, 104 / longest, 34 / done.length);
+      if (size > best.size + 0.2) best = { lines: done, size };
+      return;
+    }
+    if (done.length === 3) return;
+    for (let count = 1; count <= rest.length; count++) {
+      tryLines([...done, rest.slice(0, count).join(' ')], rest.slice(count));
+    }
+  };
+  tryLines([], words);
+  return { lines: best.lines, size: Math.max(5, Math.round(best.size)) };
 }
 
 /** The products shown in the hero animation, in their chosen order. */

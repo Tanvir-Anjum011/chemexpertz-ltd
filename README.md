@@ -16,31 +16,32 @@ Then open http://localhost:4321. The page updates by itself when you save a file
 
 ## Commands
 
-| Command           | What it does                                                   |
-| ----------------- | -------------------------------------------------------------- |
-| `npm run dev`     | Starts the site for working on it                              |
-| `npm run build`   | Makes the finished site in `dist/`                             |
-| `npm run start`   | Runs the finished site, with its security headers              |
-| `npm run preview` | Builds and then runs it                                        |
-| `npm run verify`  | Every check: formatting, lint, types, tests, build and browser |
-| `npm run format`  | Tidies the formatting of all files                             |
-| `npm run audit`   | Looks for known security problems in the packages              |
+| Command                 | What it does                                                   |
+| ----------------------- | -------------------------------------------------------------- |
+| `npm run dev`           | Starts the site for working on it                              |
+| `npm run build`         | Makes the finished site in `dist/`                             |
+| `npm run start`         | Runs the finished site, with its security headers              |
+| `npm run preview`       | Builds and then runs it                                        |
+| `npm run verify`        | Every check: formatting, lint, types, tests, build and browser |
+| `npm run test:browsers` | The browser tests in Chrome, Firefox and Safari's engine       |
+| `npm run format`        | Tidies the formatting of all files                             |
+| `npm run audit`         | Looks for known security problems in the packages              |
 
 The browser tests use the Google Chrome installed on the computer.
 
 ## Change something
 
-| To change                   | Edit                                                   |
-| --------------------------- | ------------------------------------------------------ |
-| An API product              | `src/content/ingredients.yaml`                         |
-| Packaging, dairy or textile | `src/content/product-groups.yaml`                      |
-| Services                    | `src/content/services.yaml`                            |
-| Partners                    | `src/content/partners.yaml` and `src/assets/partners/` |
-| Address, phones, emails     | `src/config/company.ts`                                |
-| Menu                        | `src/config/navigation.ts`                             |
-| Colours, fonts, corners     | `src/styles/tokens.css`                                |
-| Text of a section           | that section's file in `src/components/sections/`      |
-| Clips and pictures          | `src/assets/` (keep the file name)                     |
+| To change                   | Edit                                                     |
+| --------------------------- | -------------------------------------------------------- |
+| An API product              | `src/content/ingredients.yaml` (`bottle` is its picture) |
+| Packaging, dairy or textile | `src/content/product-groups.yaml`                        |
+| Services                    | `src/content/services.yaml`                              |
+| Partners                    | `src/content/partners.yaml` and `src/assets/partners/`   |
+| Address, phones, emails     | `src/config/company.ts`                                  |
+| Menu                        | `src/config/navigation.ts`                               |
+| Colours, fonts, corners     | `src/styles/tokens.css`                                  |
+| Text of a section           | that section's file in `src/components/sections/`        |
+| Clips and pictures          | `src/assets/` (keep the file name)                       |
 
 Each content file explains its own fields at the top. Facts come only from `docs/COMPANY_FACTS.md`.
 

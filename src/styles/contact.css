@@ -61,7 +61,7 @@
   padding: var(--field-air) 15px calc(var(--field-air) - 1px);
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--color-accent-text) 78%, transparent);
-  border-radius: 14px;
+  border-radius: 18px;
   background: rgb(255 255 255/0.7);
   cursor: text;
   transition:
@@ -124,6 +124,25 @@ textarea {
 textarea {
   min-height: 48px;
   resize: vertical;
+}
+.field-icon {
+  position: absolute;
+  right: 14px;
+  top: calc(var(--field-air) + 1px);
+  color: var(--color-accent-text);
+  pointer-events: none;
+  opacity: 0.75;
+  transition:
+    opacity 0.25s,
+    color 0.25s,
+    scale 0.45s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.field:is(:hover, :focus-within) .field-icon {
+  opacity: 1;
+}
+.field:focus-within .field-icon {
+  color: var(--color-accent-deep);
+  scale: 1.16;
 }
 .field--select select {
   padding-right: 24px;
@@ -211,20 +230,22 @@ textarea {
 .contact-info {
   --edge: rgb(255 255 255/0.75);
   --edge-glow: 255 255 255;
-  display: grid;
-  align-content: start;
-  gap: 14px;
-  padding: clamp(22px, 2.3vw, 32px) clamp(16px, 1.8vw, 26px);
-  overflow: hidden;
-  background:
+  --surface:
     radial-gradient(60% 45% at 20% 100%, rgb(255 255 255/0.65), rgb(255 255 255/0) 70%),
-    radial-gradient(45% 40% at 90% 10%, rgb(255 255 255/0.45), rgb(255 255 255/0) 70%),
+    radial-gradient(45% 40% at 90% 10%, rgb(255 255 255/0.5), rgb(255 255 255/0) 70%),
     linear-gradient(
       170deg,
       color-mix(in srgb, var(--color-soft) 60%, #fff),
       color-mix(in srgb, var(--color-accent) 68%, var(--color-soft))
     );
-  transition: translate 0.7s cubic-bezier(0.3, 1.2, 0.4, 1);
+  isolation: isolate;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: clamp(22px, 2.3vw, 32px) clamp(16px, 1.8vw, 26px);
+  overflow: hidden;
+  background: var(--surface);
+  transition: translate 0.8s cubic-bezier(0.3, 1.2, 0.4, 1);
 }
 .contact-info h3 {
   padding-left: 10px;
@@ -275,18 +296,14 @@ textarea {
 }
 .contact-molecule {
   position: absolute;
-  right: -4px;
-  bottom: -10px;
-  width: min(210px, 52%);
+  right: -20px;
+  bottom: -26px;
+  width: min(178px, 42%);
   height: auto;
-  overflow: visible;
   pointer-events: none;
-}
-.molecule-body,
-.molecule-atom {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 1.1s cubic-bezier(0.3, 1.4, 0.4, 1);
+  -webkit-user-select: none;
+  user-select: none;
+  transition: transform 1.2s cubic-bezier(0.3, 1.4, 0.4, 1);
 }
 @media (hover: hover) {
   .contact-row:hover {
@@ -298,27 +315,64 @@ textarea {
     color: #fff;
     transform: rotate(-8deg) scale(1.06);
   }
-  .contact-info:hover .molecule-body {
-    transform: rotate(-24deg) scale(1.08);
+  .contact-info:hover .contact-molecule {
+    transform: rotate(-22deg) scale(1.08) translate(-8px, -8px);
   }
-  .contact-info:hover .molecule-atom {
-    animation: atom-breathe 1.8s ease-in-out infinite alternate;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .contact-row:hover .icon--pin {
+    animation: icon-hop 0.7s cubic-bezier(0.3, 1.2, 0.4, 1);
   }
-  .contact-info:hover .molecule-atom:nth-child(even) {
-    animation-delay: -0.9s;
+  .contact-row:hover .icon--phone {
+    animation: icon-ring 0.8s ease-in-out;
+  }
+  .contact-row:hover .icon--mail path:last-child {
+    transform-origin: 50% 27%;
+    animation: icon-open 0.8s ease-in-out;
+  }
+  .contact-row:hover .icon--globe {
+    animation: icon-turn 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+@keyframes icon-open {
+  45% {
+    transform: scaleY(-0.75);
+  }
+}
+@keyframes icon-turn {
+  50% {
+    transform: scaleX(0.1);
+  }
+}
+
+/* sending: the paper plane circles until the server has answered; then a tick is drawn */
+.contact-form.is-sending .icon--send {
+  animation: icon-fly 1s cubic-bezier(0.5, 0, 0.2, 1) infinite;
+}
+.form-tick {
+  display: none;
+  flex: none;
+  color: var(--color-accent-deep);
+}
+.contact-form.is-sent .form-tick {
+  display: block;
+}
+.contact-form.is-sent .form-tick circle {
+  stroke-dasharray: 64;
+  animation: tick-draw 0.7s ease-out backwards;
+}
+.contact-form.is-sent .form-tick path {
+  stroke-dasharray: 16;
+  animation: tick-draw 0.4s 0.55s ease-out backwards;
+}
+@keyframes tick-draw {
+  from {
+    stroke-dashoffset: 64;
   }
 }
 @media (hover: hover) and (min-width: 901px) {
   .contact-info:hover {
     translate: 14px 0;
-  }
-}
-@keyframes atom-breathe {
-  from {
-    transform: scale(0.92);
-  }
-  to {
-    transform: scale(1.12);
   }
 }
 @media (min-width: 901px) {
@@ -353,9 +407,38 @@ textarea {
   .contact-head > p {
     justify-self: end;
   }
+  /* Its left part lies under the glass of the form. There it has no rim, and its colour fades out, so only
+     a soft glow shows through the glass and never a line. */
   .contact-info {
-    margin: 26px 0 26px -44px;
-    padding-left: calc(44px + clamp(18px, 2vw, 30px));
+    --under: 44px;
+    margin: 26px 0 26px calc(-1 * var(--under));
+    padding-left: calc(var(--under) + clamp(18px, 2vw, 30px));
+    overflow: visible;
+    background: none;
+    box-shadow: none;
+    filter: drop-shadow(0 26px 30px rgb(var(--rgb-shadow) / 0.36));
+  }
+  .contact-info::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--surface);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 calc(var(--under) * 0.72));
+    mask-image: linear-gradient(90deg, transparent, #000 calc(var(--under) * 0.72));
+  }
+  .contact-info::before {
+    -webkit-mask:
+      linear-gradient(90deg, transparent var(--under), #000 calc(var(--under) + 34px)),
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: source-in, xor;
+    mask:
+      linear-gradient(90deg, transparent var(--under), #000 calc(var(--under) + 34px)),
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: intersect, exclude;
   }
 }
 @media (max-width: 900px) {

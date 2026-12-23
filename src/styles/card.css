@@ -80,19 +80,17 @@
 }
 /* a dark button would vanish here, so it starts orange and turns white */
 .card--dark .btn.btn--dark {
-  --btn-top: color-mix(in srgb, var(--color-accent) 84%, #fff);
-  --btn-bottom: var(--color-accent);
-  --g1: 0.3;
-  --g2: 0.08;
+  --glass: linear-gradient(180deg, #ffab74, var(--color-accent) 50%, #e8701f);
+  --liquid: #fff;
+  --gloss: 0.4;
   color: var(--color-on-light);
 }
-.card--dark .btn.btn--dark .btn-arrow {
-  background: var(--color-deep);
+.card--dark .btn.btn--dark .btn-arrow::after {
+  opacity: 1;
 }
 @media (hover: hover) {
   .card--dark .btn.btn--dark:not(:disabled, [aria-disabled='true']):hover {
-    --btn-top: #fff;
-    --btn-bottom: #fff;
+    --gloss: 0.8;
   }
 }
 

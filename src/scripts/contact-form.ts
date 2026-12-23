@@ -156,12 +156,15 @@ form.addEventListener('submit', async (event) => {
   }
 
   submit.setAttribute('aria-disabled', 'true');
+  form.classList.remove('is-sent');
+  form.classList.add('is-sending');
   showStatus('Sending your inquiry…', false);
   try {
     const answer = await send();
     showErrors(answer.errors ?? {});
     showStatus(answer.message, !answer.sent);
     if (answer.sent) {
+      form.classList.add('is-sent');
       form.reset();
       clearInquiry();
     }
@@ -172,6 +175,7 @@ form.addEventListener('submit', async (event) => {
     );
   } finally {
     submit.removeAttribute('aria-disabled');
+    form.classList.remove('is-sending');
   }
 });
 

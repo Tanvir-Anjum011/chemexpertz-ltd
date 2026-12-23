@@ -99,6 +99,7 @@ for (const path of PAGES) {
 test('open suggestions and a filled inquiry are accessible', async ({ page }) => {
   await page.goto('/');
   await page.locator('#catalogue .inquiry-toggle').nth(2).click();
+  await page.locator('.nav-search-toggle').click();
   await page.getByRole('combobox', { name: 'Find a product by name' }).fill('sod');
   await expect(page.locator('#product-suggestions').getByRole('option')).toHaveCount(6);
   expect(await findViolations(page)).toEqual([]);
@@ -216,7 +217,7 @@ test('controls are large enough to touch on a phone', async ({ page }) => {
         const beyond = (element: Element, side: 'left' | 'right') =>
           Math.max(0, -parseFloat(getComputedStyle(element, '::after')[side]) || 0);
         return [...document.querySelectorAll<HTMLElement>(controls)]
-          .filter((element) => element.offsetParent && !element.closest('.hotspot'))
+          .filter((element) => element.offsetParent)
           .map((element) => {
             const { width, height } = element.getBoundingClientRect();
             const reach = width + beyond(element, 'left') + beyond(element, 'right');

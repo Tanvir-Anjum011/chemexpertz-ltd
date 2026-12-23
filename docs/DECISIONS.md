@@ -91,3 +91,17 @@ Add new ones at the bottom: date, decision, reason.
     (decision 29) looked as if they were stuck.
 33. **2026-12-23 — Pages open with a short animation,** and sections glide
     into place while scrolling. Asked for by the owner.
+34. **2026-12-23 — The hero shows realistic bottles that open,** in the style of the
+    owner's video. The pictures were rendered for this site; the brand, person and
+    health claims of the video were not copied. Replaces the drawn vials.
+35. **2026-12-23 — The search lives in the navigation bar** on every page and
+    opens from its icon. Replaces the search field in the hero (decision 21).
+36. **2026-12-23 — The Managing Director's message stands directly below the hero,**
+    beside four facts. The owner asked to keep it and place it better.
+37. **2026-12-23 — Buttons are glass capsules that fill with liquid.** Asked for by
+    the owner. Replaces the plain colour swap of decision 24.
+38. **2026-12-23 — Cod Liver Oil joined the hero bottles** in place of Rabeprazole
+    Sodium Pellets, so one bottle shows a natural colour. The others are marked as
+    illustrations.
+39. **2026-12-23 — Smooth before sharp.** A computer that cannot keep up draws the hero
+    with fewer pixels; where that does not help, it stays sharp.

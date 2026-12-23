@@ -26,28 +26,69 @@ test('search and filters narrow the product list', async ({ page }) => {
   await expect(page.locator('#catalogue-count')).toHaveText('7 of 88 products shown');
 });
 
-test('the hero search suggests products and opens their page', async ({ page }) => {
+test('the search in the bar opens, suggests products and leads to their page', async ({ page }) => {
   await page.goto('/');
+  const toggle = page.locator('.nav-search-toggle');
   const search = page.getByRole('combobox', { name: 'Find a product by name' });
+  await expect(search).toBeHidden();
+  await toggle.click();
+  await expect(search).toBeFocused();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   await search.fill('ome');
   const options = page.locator('#product-suggestions').getByRole('option');
-  await expect(options).toHaveText(['Omeprazole Sodium Sterile', 'Esomeprazole Sodium Sterile']);
+  await expect(options).toHaveText([/^Omeprazole Sodium Sterile/, /^Esomeprazole Sodium Sterile/]);
   await page.keyboard.press('ArrowDown');
   await expect(options.first()).toHaveAttribute('aria-selected', 'true');
+
+  // Escape closes the suggestions first, then the field, and gives the focus back.
   await page.keyboard.press('Escape');
   await expect(options).toHaveCount(0);
   await expect(search).toHaveValue('ome');
+  await page.keyboard.press('Escape');
+  await expect(search).toBeHidden();
+  await expect(toggle).toBeFocused();
+
+  await page.keyboard.press('Enter');
+  await expect(search).toBeFocused();
+  await page.keyboard.press('ArrowDown');
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/products\/omeprazole-sodium-sterile$/);
+  await expect(page).toHaveURL(/\/products\/(es)?omeprazole-sodium-sterile$/);
 });
 
-test('the hero search button shows the matches in the full list', async ({ page }) => {
+test('the search shows all matches in the full list, from the home page and from any other', async ({
+  page,
+}) => {
   await page.goto('/');
+  await page.locator('.nav-search-toggle').click();
   await page.getByRole('combobox', { name: 'Find a product by name' }).fill('milk');
-  await page.getByRole('button', { name: 'Find a product' }).click();
+  await page.locator('.nav-search-toggle').click();
   await expect(page.locator('#catalogue-count')).toHaveText('3 of 88 products shown');
   await expect(page.locator('#catalogue')).toBeInViewport();
+
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto('/products/nystatin');
+  await page.locator('.nav-search-toggle').click();
+  await page.getByRole('combobox', { name: 'Find a product by name' }).fill('sodium s');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/\?q=sodium\+s#catalogue$/);
+  await expect(page.locator('#catalogue-count')).toContainText('of 88 products shown');
+});
+
+test('pressing outside closes the search, and it works without its list of names', async ({
+  page,
+}) => {
+  await page.route('**/products.json', (route) => route.abort());
+  await page.goto('/');
+  await page.locator('.nav-search-toggle').click();
+  const search = page.getByRole('combobox', { name: 'Find a product by name' });
+  await search.fill('cheese');
+  await expect(page.locator('#product-suggestions')).toBeHidden();
+  await page.mouse.click(300, 500);
+  await expect(search).toBeHidden();
+  await page.locator('.nav-search-toggle').click();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#catalogue-count')).toHaveText('1 of 88 products shown');
 });
 
 test('every product name opens its own page', async ({ page, request }) => {

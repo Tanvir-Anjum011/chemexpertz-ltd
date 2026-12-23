@@ -3,7 +3,7 @@ import {
   explainMonograph,
   featuredIngredients,
   ingredientFacts,
-  nameLines,
+  labelLines,
   numberIngredients,
   productCode,
   slugify,
@@ -12,7 +12,7 @@ import { matchProducts } from '../../src/scripts/product-search';
 
 const list = numberIngredients([
   { id: 'nystatin', name: 'Nystatin', type: 'API', featured: 2 },
-  { id: 'cod-liver-oil', name: 'Cod Liver Oil', type: 'API', colour: '#D9A441' },
+  { id: 'cod-liver-oil', name: 'Cod Liver Oil', type: 'API', bottle: 'gold' },
   { id: 'itraconazole-pellets', name: 'Itraconazole Pellets', type: 'Pellets', featured: 1 },
 ]);
 
@@ -25,9 +25,8 @@ describe('products', () => {
     ]);
   });
 
-  it('keeps a chosen colour and gives the others a default', () => {
-    expect(list[0]?.colour).toBe('#D9A441');
-    expect(list[1]?.colour).toMatch(/^#[0-9A-F]{6}$/);
+  it('gives every product a bottle: the chosen one, pellets, or powder', () => {
+    expect(list.map((item) => item.bottle)).toEqual(['gold', 'pellets', 'powder']);
   });
 
   it('orders featured products by their position', () => {
@@ -37,10 +36,8 @@ describe('products', () => {
     ]);
   });
 
-  it('builds the product code and splits names after the first word', () => {
+  it('builds the product code', () => {
     expect(productCode(list[1]!)).toBe('02 / Pellets');
-    expect(nameLines('Cod Liver Oil')).toEqual(['Cod', 'Liver Oil']);
-    expect(nameLines('Nystatin')).toEqual(['Nystatin', '']);
   });
 
   it('writes out what a monograph stands for, and nothing for one it does not know', () => {
@@ -58,6 +55,19 @@ describe('products', () => {
       value: 'India / China',
       note: 'Countries of origin',
     });
+  });
+
+  it('sets names on labels in up to three lines, as large as they fit', () => {
+    expect(labelLines('Nystatin')).toEqual({ lines: ['Nystatin'], size: 12 });
+    expect(labelLines('Cod Liver Oil').lines).toEqual(['Cod', 'Liver Oil']);
+    const long = labelLines('Betadex Sulfobutyl Ether Sodium');
+    expect(long.lines.length).toBeLessThanOrEqual(3);
+    expect(long.lines.join(' ')).toBe('Betadex Sulfobutyl Ether Sodium');
+    for (const { size } of ['A', 'Azithromycin Dihydrate USP (Ing)', long.lines[0]!].map(
+      labelLines,
+    )) {
+      expect(Number.isInteger(size) && size >= 5 && size <= 12).toBe(true); // sizes in bottle.css
+    }
   });
 
   it('makes web addresses from names', () => {

@@ -9,7 +9,8 @@
 #   monograph  only if the company profile states it, for example BP/USP
 #   origin     only if the company profile states it
 #   featured   optional position (1, 2, 3 ...) in the home page animation
-#   colour     optional powder colour in the drawing (illustration only)
+#   bottle     optional look of its bottle: amber, gold, green, blue, coral, pellets or powder.
+#              Only a picture: it says nothing about the real product
 #
 # Facts must match docs/COMPANY_FACTS.md.
 
@@ -25,6 +26,7 @@
   monograph: BP/USP
   origin: India
   featured: 5
+  bottle: coral
 
 - id: anidulafungin-with-fructose
   name: Anidulafungin with Fructose
@@ -73,7 +75,8 @@
 - id: cod-liver-oil
   name: Cod Liver Oil
   type: API
-  colour: '#D9A441'
+  featured: 2
+  bottle: gold
 
 - id: coral-calcium-carbonate
   name: Coral Calcium Carbonate
@@ -136,7 +139,8 @@
   type: Sterile
   monograph: BP/USP
   origin: India
-  featured: 2
+  featured: 3
+  bottle: green
 
 - id: everolimus
   name: Everolimus
@@ -153,7 +157,8 @@
 - id: fluconazole
   name: Fluconazole
   type: API
-  featured: 3
+  featured: 4
+  bottle: blue
 
 - id: flunarizine-hcl
   name: Flunarizine HCl
@@ -266,6 +271,7 @@
   monograph: BP/USP
   origin: India
   featured: 6
+  bottle: amber
 
 - id: pimecrolimus
   name: Pimecrolimus
@@ -284,7 +290,6 @@
 - id: rabeprazole-sodium-pellets
   name: Rabeprazole Sodium Pellets
   type: Pellets
-  featured: 4
 
 - id: remdesivir
   name: Remdesivir

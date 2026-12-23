@@ -1,21 +1,27 @@
 ---
 /**
- * The picture side of a product page: a small photo studio with the drawn vial or the group's clip. Under
- * the pointer the vial lifts, opens and lets its contents rise; the clip leans towards the pointer.
- * Movement: src/scripts/product-stage.ts and src/styles/product-page.css.
+ * The picture side of a product page: a small photo studio with the product's bottle or the group's clip.
+ * Under the pointer, or after a tap, the bottle opens, clusters rise and the liquid moves; the clip leans
+ * towards the pointer. Movement: src/scripts/product-stage.ts, src/scripts/bottles/ and product-page.css.
  */
+import { bottleData, clustersFilm } from '../../lib/bottles';
 import type { MediaName } from '../../lib/media';
 import type { NumberedIngredient } from '../../lib/products';
 import LoopingClip from '../ui/LoopingClip.astro';
 import MotionToggle from '../ui/MotionToggle.astro';
-import Vial from './Vial.astro';
+import Bottle from './Bottle.astro';
 
 type Props =
   { ingredient: NumberedIngredient; clip?: never } | { clip: MediaName; ingredient?: never };
 const { ingredient, clip } = Astro.props;
+const scene = ingredient && { bottle: await bottleData(ingredient), clusters: clustersFilm };
 ---
 
-<div class:list={['product-stage', clip && 'product-stage--clip']} id="product-stage">
+<div
+  class:list={['product-stage', clip && 'product-stage--clip']}
+  id="product-stage"
+  data-scene={scene && JSON.stringify(scene)}
+>
   <span class="stage-sun" aria-hidden="true"></span>
   <svg class="stage-dial" viewBox="-300 -300 600 600" aria-hidden="true" focusable="false">
     <circle class="dial-line" r="291"></circle>
@@ -29,20 +35,25 @@ const { ingredient, clip } = Astro.props;
   {ingredient && (
     <>
       <span class="stage-plinth" aria-hidden="true" />
-      <span class="stage-shadow" aria-hidden="true" />
+      <canvas class="stage-clusters" aria-hidden="true" />
+      {/* The picture is there at once; the drawn bottle takes its place when it can open. */}
+      <div class="stage-object">
+        <Bottle product={ingredient} eager />
+        <span class="stage-frame" aria-hidden="true" />
+      </div>
+      <canvas class="stage-canvas" aria-hidden="true" />
     </>
   )}
-  <div class="stage-object">
-    <div class="stage-tilt">
-      {ingredient && <Vial product={ingredient} live openable />}
-      {clip && (
+  {clip && (
+    <div class="stage-object">
+      <div class="stage-tilt">
         <span class="stage-clip card">
           <LoopingClip name={clip} />
           <span class="stage-glare" />
         </span>
-      )}
+      </div>
     </div>
-  </div>
+  )}
   <p class="stage-note">Illustration</p>
   <MotionToggle subject="product picture" />
 </div>

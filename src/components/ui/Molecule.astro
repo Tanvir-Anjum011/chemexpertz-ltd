@@ -1,33 +1,18 @@
 ---
-/** Decorative molecule in the corner of the contact panel. Its atoms move while the panel is pointed at. */
-const bonds =
-  'M60 92 95 70M95 70 130 86M95 70 100 38M130 86 160 70M130 86 138 116M60 92 40 116M100 38 128 22';
-const atoms: [x: number, y: number, radius: number, tone: 'cream' | 'accent' | 'deep'][] = [
-  [128, 22, 7, 'cream'],
-  [100, 38, 10, 'deep'],
-  [160, 70, 9, 'accent'],
-  [40, 116, 10, 'cream'],
-  [95, 70, 16, 'accent'],
-  [60, 92, 13, 'cream'],
-  [138, 116, 11, 'accent'],
-  [130, 86, 15, 'cream'],
-];
+/** Decorative model of a molecule in the corner of the contact panel. It turns when the panel is pointed at. */
+import { getImage } from 'astro:assets';
+import molecule from '../../assets/images/molecule.webp';
+
+const picture = await getImage({ src: molecule, format: 'webp', width: 440, quality: 82 });
 ---
 
-<svg class="contact-molecule" viewBox="0 0 200 150" aria-hidden="true" focusable="false">
-  <g class="molecule-body">
-    <path
-      d={bonds}
-      fill="none"
-      stroke="#fff"
-      stroke-opacity=".75"
-      stroke-width="6"
-      stroke-linecap="round"
-    ></path>
-    {atoms.map(([x, y, radius, tone]) => (
-      <circle class="molecule-atom" cx={x} cy={y} r={radius} fill={`url(#sphere-${tone})`} />
-    ))}
-  </g>
-  <circle class="molecule-atom" cx="178" cy="122" r="6" fill="url(#sphere-cream)"></circle>
-  <circle class="molecule-atom" cx="20" cy="74" r="5" fill="url(#sphere-accent)"></circle>
-</svg>
+<img
+  class="contact-molecule"
+  src={picture.src}
+  width={molecule.width}
+  height={molecule.height}
+  alt=""
+  loading="lazy"
+  decoding="async"
+  draggable="false"
+/>

@@ -18,6 +18,7 @@ const link = (request: 'sample' | 'details') =>
   {!fromProductPage && (
     <Button
       text="Request a sample"
+      icon="vial"
       href={link('sample')}
       data-request="sample"
       data-product={product}
@@ -27,6 +28,7 @@ const link = (request: 'sample' | 'details') =>
   <Button
     text="Request details"
     tone="dark"
+    icon="document"
     href={link('details')}
     data-request="details"
     data-product={product}
@@ -35,6 +37,7 @@ const link = (request: 'sample' | 'details') =>
   {fromProductPage && (
     <Button
       text="Request a sample"
+      icon="vial"
       href={link('sample')}
       data-request="sample"
       data-product={product}

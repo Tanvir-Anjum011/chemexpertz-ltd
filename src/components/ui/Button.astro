@@ -1,26 +1,39 @@
 ---
-/** A link or button in the house style. With `href` it is a link, otherwise a button. */
+/**
+ * A link or button in the house style. With `href` it is a link, otherwise a button. A dark button carries its
+ * icon in a drop of orange glass, a light one before its text.
+ */
 import type { HTMLAttributes } from 'astro/types';
-import Icon from './Icon.astro';
+import Icon, { type IconName } from './Icon.astro';
 import RollLabel from './RollLabel.astro';
 
 interface Props extends Omit<HTMLAttributes<'a'>, 'type'> {
   text: string;
   tone?: 'light' | 'dark';
+  icon?: IconName;
   type?: 'button' | 'submit';
   [data: `data-${string}`]: string | undefined;
 }
 
-const { text, tone = 'light', href, type = 'button', class: className, ...rest } = Astro.props;
+const {
+  text,
+  tone = 'light',
+  icon = tone === 'dark' ? 'arrow-right' : undefined,
+  href,
+  type = 'button',
+  class: className,
+  ...rest
+} = Astro.props;
 const classes = ['btn', tone === 'dark' && 'btn--dark', className];
 const Tag = href ? 'a' : 'button';
 ---
 
 <Tag class:list={classes} {...(href ? { href } : { type })} {...rest}>
+  {tone === 'light' && icon && <Icon name={icon} size={18} />}
   <RollLabel text={text} />
-  {tone === 'dark' && (
+  {tone === 'dark' && icon && (
     <span class="btn-arrow">
-      <Icon name="arrow-right" />
+      <Icon name={icon} />
     </span>
   )}
 </Tag>

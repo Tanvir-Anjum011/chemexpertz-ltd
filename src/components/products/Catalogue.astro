@@ -10,7 +10,7 @@ import {
 import Icon from '../ui/Icon.astro';
 import InquiryToggle from '../ui/InquiryToggle.astro';
 import LoopingClip from '../ui/LoopingClip.astro';
-import Vial from './Vial.astro';
+import Bottle from './Bottle.astro';
 
 interface Props {
   products: NumberedIngredient[];
@@ -99,9 +99,9 @@ const filters = [
           {section.media ? (
             <LoopingClip name={section.media} class="group-media" />
           ) : (
-            <span class="group-media group-vials" aria-hidden="true">
+            <span class="group-media group-bottles" aria-hidden="true">
               {samples.map((product) => (
-                <Vial product={product} />
+                <Bottle product={product} />
               ))}
             </span>
           )}

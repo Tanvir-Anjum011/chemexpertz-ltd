@@ -3,6 +3,7 @@
  * one passes it. The line waits on hover, keyboard focus and touch, stops off screen, and never
  * rolls by itself with reduced motion. It can be dragged, swiped or moved with the arrow keys.
  */
+import { clamp } from './bottles/maths';
 import { find, findAll } from './dom';
 import { canMove, onMotionChange, prefersReducedMotion, watchVisibility } from './motion';
 
@@ -32,10 +33,8 @@ export function startProductLine(onSelect: (index: number) => void) {
   const slots = findAll('li', track).map((slot) => ({
     slot,
     button: find('.line-item', slot),
-    vial: find('.line-vial', slot),
-    glint: find('.vial-glint', slot),
-    capGlint: find('.vial-cap-glint', slot),
-    shadow: find('.vial-shadow', slot),
+    bottle: find('.line-bottle', slot),
+    shadow: find('.line-shadow', slot),
   }));
   const count = slots.length;
 
@@ -75,20 +74,9 @@ export function startProductLine(onSelect: (index: number) => void) {
       item.slot.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
       if (Math.abs(x) > hiddenBeyond) return;
 
-      // The light's reflection slides around the glass as the vial passes it.
-      const angle = -Math.atan((away + 0.4) * 1.2) * 0.62;
-      const side = Math.sin(angle);
-      const squeeze = Math.cos(angle).toFixed(3);
-      item.vial.style.scale = (0.8 + 0.2 * Math.exp(-2 * away * away)).toFixed(4);
-      item.glint.setAttribute(
-        'transform',
-        `translate(${(50 + 38 * side).toFixed(2)} 0) scale(${squeeze} 1)`,
-      );
-      item.capGlint.setAttribute(
-        'transform',
-        `translate(${(50 + 25 * side).toFixed(2)} 0) scale(${squeeze} 1)`,
-      );
-      item.shadow.setAttribute('cx', (50 + Math.max(-12, Math.min(12, away * 7))).toFixed(1));
+      item.bottle.style.scale = (0.8 + 0.2 * Math.exp(-2 * away * away)).toFixed(4);
+      // The lamp hangs over the middle, so shadows fall away from it.
+      item.shadow.style.translate = `${(clamp(away, -1.7, 1.7) * 9).toFixed(1)}px 0`;
     });
     const stripe = (((offset * spacing) % BELT_STRIPE) + BELT_STRIPE) % BELT_STRIPE;
     belt.style.transform = `translate3d(${(-stripe).toFixed(1)}px,0,0)`;

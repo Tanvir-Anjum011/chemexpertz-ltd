@@ -16,8 +16,7 @@
   gap: 9px;
 }
 .btn.inquiry-toggle[aria-pressed='true']:not(:hover) {
-  --btn-top: var(--tint-strong);
-  --btn-bottom: var(--tint-strong);
+  --glass: linear-gradient(180deg, #fff1e6, var(--tint-strong));
   box-shadow: inset 0 0 0 1.5px var(--color-accent-deep);
 }
 .inquiry-toggle--icon {
@@ -34,10 +33,14 @@
   cursor: pointer;
 }
 .inquiry-toggle--icon .inquiry-toggle-mark {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: var(--tint-light);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fff, #ffe9d9);
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--rgb-shadow) / 0.24),
+    inset 0 1px 1px #fff,
+    0 4px 8px -5px rgb(var(--rgb-shadow) / 0.6);
   transition:
     background-color 0.2s,
     color 0.2s,
@@ -71,8 +74,10 @@
   align-items: center;
   gap: 8px;
   padding: 8px;
-  border-radius: 20px;
-  background: #fff;
+  border-radius: 999px;
+  background: rgb(255 255 255/0.72);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   box-shadow:
     0 0 0 1px var(--color-line),
     0 24px 50px -18px rgb(var(--rgb-shadow) / 0.6);
@@ -144,7 +149,7 @@
 .inquiry-add {
   gap: 9px;
   min-height: calc(42px + 2 * var(--field-air));
-  border-radius: 14px;
+  border-radius: 18px;
 }
 /* up to three chosen products are visible, more can be scrolled, so the form keeps its size */
 .inquiry-list {

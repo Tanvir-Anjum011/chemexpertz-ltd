@@ -1,9 +1,9 @@
 ---
-/** The vials that ride a slow conveyor. Movement: src/scripts/product-line.ts. */
+/** The bottles that ride a slow conveyor. Movement: src/scripts/product-line.ts. */
 import { productCode, productPath, type NumberedIngredient } from '../../lib/products';
 import Icon from '../ui/Icon.astro';
 import MotionToggle from '../ui/MotionToggle.astro';
-import Vial from './Vial.astro';
+import Bottle from './Bottle.astro';
 
 interface Props {
   products: NumberedIngredient[];
@@ -16,7 +16,7 @@ const { products } = Astro.props;
   id="product-line"
   role="region"
   aria-roledescription="carousel"
-  aria-label="Product vials"
+  aria-label="Product bottles"
 >
   <div class="line-view">
     <span class="line-light" aria-hidden="true"></span>
@@ -38,9 +38,10 @@ const { products } = Astro.props;
             data-monograph={product.monograph}
             data-origin={product.origin}
           >
-            <span class="line-vial">
+            <span class="line-bottle">
+              <span class="line-shadow" aria-hidden="true" />
               <span class="line-glow" aria-hidden="true" />
-              <Vial product={product} live />
+              <Bottle product={product} />
             </span>
             <span class="line-name">{product.name}</span>
             <span class="mono line-code">{productCode(product)}</span>
@@ -59,7 +60,7 @@ const { products } = Astro.props;
     >
       <Icon name="arrow-left" />
     </button>
-    <MotionToggle id="line-toggle" subject="rolling vials and pictures" />
+    <MotionToggle id="line-toggle" subject="rolling bottles and pictures" />
     <button
       class="btn btn--icon btn--white"
       id="line-next"

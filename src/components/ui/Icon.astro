@@ -1,8 +1,9 @@
 ---
 /** Every small line icon on the site. Decorative: the control around it carries the label. */
 interface Props {
-  name: keyof typeof icons;
+  name: IconName;
   size?: number;
+  class?: string;
 }
 
 const icons = {
@@ -80,13 +81,34 @@ const icons = {
     stroke: 1.7,
     paths: ['M3 7l9-4 9 4v10l-9 4-9-4z', 'M3 7l9 4 9-4M12 11v10'],
   },
+  user: {
+    box: 24,
+    stroke: 1.7,
+    paths: [
+      'M15.8 8a3.8 3.8 0 1 1-7.6 0 3.8 3.8 0 0 1 7.6 0',
+      'M4.8 20c.7-3.7 3.500-5.600 7.200-5.600s6.500 1.900 7.200 5.600',
+    ],
+  },
+  building: {
+    box: 24,
+    stroke: 1.7,
+    paths: ['M5 20.500V4.500h9v16M14 9.500h5v11M3.500 20.500h17', 'M8 8.500h3M8 12h3M8 15.500h3'],
+  },
+  message: {
+    box: 24,
+    stroke: 1.7,
+    paths: ['M4 5h16v11.500h-9L6.500 20.500v-4H4z', 'M8 9.200h8M8 12.500h5'],
+  },
+  send: { box: 24, stroke: 1.8, paths: ['M20.5 3.5L10 14', 'M20.5 3.5L14 20.5 10 14 3.5 10z'] },
 } as const;
+export type IconName = keyof typeof icons;
 
-const { name, size = 16 } = Astro.props;
+const { name, size = 16, class: className } = Astro.props;
 const icon = icons[name];
 ---
 
 <svg
+  class:list={['icon', `icon--${name}`, className]}
   width={size}
   height={size}
   viewBox={`0 0 ${icon.box} ${icon.box}`}

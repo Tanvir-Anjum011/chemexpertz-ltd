@@ -1,0 +1,151 @@
+/* below the first screen: the Managing Director's message beside four facts */
+.welcome {
+  padding: clamp(28px, 4vw, 56px) max(4vw, 16px) 0;
+}
+.welcome-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: end;
+}
+/* Managing Director card: photo centred on top, overlapping the card edge, then name, role, message */
+.director-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 60px;
+  padding: 0 clamp(18px, 3vw, 30px) 24px;
+}
+.director-photo {
+  position: relative;
+  z-index: 1; /* above the card's border */
+  width: 120px;
+  height: 120px;
+  margin: -60px 0 14px;
+  padding: 4px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 210deg,
+    #fff,
+    color-mix(in srgb, var(--color-soft) 75%, #fff) 25%,
+    var(--color-accent) 45%,
+    #fff 62%,
+    color-mix(in srgb, var(--color-soft) 60%, #fff) 80%,
+    #fff
+  );
+  box-shadow:
+    0 0 0 1px var(--color-line),
+    0 12px 26px -8px rgb(var(--rgb-shadow) / 0.45);
+}
+.director-photo i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #fff;
+  background: var(--color-bg-shade);
+}
+.director-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.8);
+  transform-origin: 39% 4%;
+}
+.director-photo::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, rgb(255 255 255/0.42), rgb(255 255 255/0) 40%);
+  pointer-events: none;
+}
+.director-card b {
+  display: block;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+.director-card small {
+  display: block;
+  color: var(--color-accent-text);
+  font-size: 14px;
+  font-weight: 700;
+  margin: 3px 0 10px;
+}
+.director-card p {
+  color: var(--color-muted);
+  font-size: 14.5px;
+  line-height: 1.6;
+  max-width: 34em;
+}
+/* hotspots on the scene */
+/* metric cards */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-self: stretch;
+  margin: 60px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px 20px;
+  border-radius: clamp(20px, 2vw, 26px);
+}
+.stats .stat-name {
+  font-size: 14px;
+}
+.stats b {
+  font-size: clamp(34px, 3.4vw, 48px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.stats .mono {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-accent-text);
+}
+@media (max-width: 900px) {
+  .welcome-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stats {
+    margin-top: 0;
+  }
+}
+@media (max-width: 600px) {
+  .director-card {
+    margin-top: 52px;
+  }
+  .director-photo {
+    width: 104px;
+    height: 104px;
+    margin-top: -52px;
+  }
+}
+/* phones: four small cards, two by two, with only the name and the value */
+@media (max-width: 480px) {
+  .stats {
+    gap: 8px;
+  }
+  .stats li {
+    gap: 6px;
+    padding: 14px;
+  }
+  .stats b {
+    font-size: clamp(20px, 6.6vw, 26px);
+  }
+  .stats .mono {
+    display: none;
+  }
+}

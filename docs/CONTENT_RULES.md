@@ -8,6 +8,7 @@
 6. No invented testimonials, awards, numbers or customer names.
 7. Partner names and logos need written permission before the public launch.
 8. Plain, calm sentences. No "elevate", "unlock" or "revolutionize".
-9. Drawings of products never carry "CE": it looks like the European conformity mark. The vials say "CX".
+9. Pictures of products never carry marks such as "CE", which looks like the European conformity mark. Bottles and
+   their colours are illustrations; the note that says so stays on the page.
 
 `npm test` compares products, partners, countries and contact details with `docs/COMPANY_FACTS.md`.

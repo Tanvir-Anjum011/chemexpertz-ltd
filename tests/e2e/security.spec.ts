@@ -239,18 +239,24 @@ test('even a script that gets into a page is stopped by the browser', async ({ p
 });
 
 test('the site cannot be shown inside another website', async ({ page, baseURL }) => {
-  // The other website: the second test server, a different address for the browser.
-  await page.goto(MAIL_SITE);
-  await page.route('**/trap', (route) =>
+  // The other website is the second test server: a different address for the browser. Its page shows
+  // two frames, one with a page of its own, which must appear, and one with ours.
+  await page.route('**/trap*', (route) =>
     route.fulfill({
       contentType: 'text/html',
-      body: `<iframe src="${baseURL}/" width="800" height="600"></iframe>`,
+      body: route.request().url().endsWith('/trap-own')
+        ? '<p id="home">A page of the other website</p>'
+        : `<iframe src="/trap-own"></iframe><iframe src="${baseURL}/"></iframe>`,
     }),
   );
   await page.goto(`${MAIL_SITE}/trap`);
-  await page.waitForTimeout(500);
-  const frame = page.frames().find((candidate) => candidate !== page.mainFrame());
-  expect(await frame?.locator('#home').count()).toBe(0);
+  const home = (frame: number) => page.locator('iframe').nth(frame).contentFrame().locator('#home');
+  await expect(home(0)).toBeVisible();
+  // Firefox does not answer questions about a frame it has refused: no answer counts as not shown.
+  const answer = home(1)
+    .count()
+    .catch(() => 0);
+  expect(await Promise.race([answer, page.waitForTimeout(2500).then(() => 0)])).toBe(0);
 });
 
 test('visiting leaves no cookies, and links to other websites reveal nothing', async ({ page }) => {

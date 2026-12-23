@@ -1,0 +1,52 @@
+---
+/** Below the first screen: the Managing Director's message beside the company in four facts. */
+import { getImage } from 'astro:assets';
+import directorPhoto from '../../assets/images/managing-director.jpg';
+import { company } from '../../config/company';
+
+const photo = await getImage({ src: directorPhoto, format: 'webp' });
+// Spaces that never break, so the name stays together inside the message.
+const directorName = company.managingDirector.replaceAll(' ', '\u00a0');
+
+const facts = [
+  { name: 'Founded', value: String(company.founded), note: 'Specialty chemicals distributor' },
+  { name: 'Customers and principals', value: '150+', note: 'At home and abroad' },
+  { name: 'Monographs', value: 'BP / USP / EP', note: 'British, US and European pharmacopoeias' },
+  { name: 'Office', value: 'Dhaka', note: 'Banani, Bangladesh' },
+];
+---
+
+<section class="welcome" aria-label="Message from the Managing Director">
+  <div class="container welcome-grid">
+    <article class="director-card card">
+      <div class="director-photo">
+        <i>
+          <img
+            src={photo.src}
+            alt={`${company.managingDirector}, Managing Director of ${company.name}`}
+            width="112"
+            height="112"
+          />
+        </i>
+      </div>
+      <b>{company.managingDirector}</b>
+      <small>Managing Director</small>
+      <p>
+        Chemexpertz Ltd. is dedicated to delivering quality chemical and pharmaceutical solutions
+        with a strong focus on trust, reliability, and long-term relationships. We work with trusted
+        partners to serve our customers with care, professionalism, and expertise. Under the
+        leadership of Managing Director {directorName}, we continue to grow with a commitment to
+        excellence and lasting partnerships.
+      </p>
+    </article>
+    <ul class="stats">
+      {facts.map((fact) => (
+        <li class="card">
+          <span class="stat-name">{fact.name}</span>
+          <b>{fact.value}</b>
+          <span class="mono">{fact.note}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

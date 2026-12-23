@@ -1,185 +1,363 @@
 /**
- * The hero scene, one canvas told like a short film for each featured product (16 seconds):
- *   0 to 1.6    a row of vials; the next one slides to the middle
- *   1.6 to 3.4  the camera moves in on it
- *   4 to 13     the cap lifts; clusters rise and drift past a turning molecule
- *   13.6 to 16  the camera pulls back to the row
+ * The hero: bottles in a row on a white table. In every turn the next bottle slides to the middle, the
+ * camera moves in, the closure lifts off, clusters rise, and the camera moves back. The timeline below only
+ * sets goals; everything moves towards them like something with weight, so a turn can be cut short at any
+ * moment. The liquid swings when the row moves and when the mouse pushes the air.
  */
+import { Bottle, GROUND, MOUTH, type BottleData, type Place } from '../bottles/bottle';
+import { Clusters } from '../bottles/clusters';
+import { clamp, ease, mix, wrap } from '../bottles/maths';
+import { createCanvas } from '../bottles/pictures';
+import { Sharpness } from '../bottles/sharpness';
 import { find } from '../dom';
 import { canMove, onMotionChange, prefersReducedMotion, watchVisibility } from '../motion';
-import { drawDust, drawFog } from './atmosphere';
-import { Clusters } from './clusters';
-import { readPalette } from './colour';
-import {
-  blendVials,
-  mainVial,
-  moleculePlace,
-  rowVial,
-  vialShape,
-  type Box,
-  type VialShape,
-} from './geometry';
-import { ease } from './maths';
-import { drawMolecule } from './molecule';
-import { createSpheres } from './spheres';
-import { drawVial, type SceneProduct } from './vial';
 
-export const SECONDS_PER_PRODUCT = 16;
-const STILL_MOMENT = 7.4; // the frame shown with reduced motion: vial open, clusters in the air
-const NO_SWEEP = 99;
+/** The goals of a turn, in seconds from its start. */
+const TIMES = {
+  approach: 2.7,
+  open: 4.1,
+  rise: 4.7,
+  settle: 10.6,
+  close: 11,
+  leave: 11.9,
+  end: 13.6,
+};
 
 interface SceneEvents {
-  /** Every drawn frame: which product, and how far through its turn (0 to 1). */
+  /** While a turn plays: which bottle, and how far through its turn (0 to 1). */
   onProgress: (index: number, progress: number) => void;
-  /** True while the row of vials is shown instead of the close-up. */
-  onFar: (far: boolean) => void;
-  /** After a change of size. */
-  onLayout: (scene: Box, vial: VialShape) => void;
+  onCloseUp: (close: boolean) => void;
+  /** After a change of size: where the bottle in the middle of the row stands. */
+  onLayout: (x: number, ground: number, height: number) => void;
 }
 
-export function startScene(hero: HTMLElement, products: SceneProduct[], events: SceneEvents) {
-  const canvas = find<HTMLCanvasElement>('.hero-canvas', hero);
-  const frameElement = find('.hero-scene', hero);
-  const maybeContext = canvas.getContext('2d');
-  if (!maybeContext || products.length === 0) return undefined;
-  const context = maybeContext;
+/** A value that moves to its goal like a weight on a damped spring. */
+class Follower {
+  value: number;
+  speed = 0;
+  constructor(
+    value: number,
+    private readonly stiffness: number,
+  ) {
+    this.value = value;
+  }
+  step(goal: number, seconds: number) {
+    const pull = (goal - this.value) * this.stiffness ** 2 - 2 * this.stiffness * this.speed;
+    this.speed += pull * seconds;
+    this.value += this.speed * seconds;
+    return pull;
+  }
+  jump(value: number) {
+    this.value = value;
+    this.speed = 0;
+  }
+  isResting(goal: number) {
+    return Math.abs(goal - this.value) < 0.002 && Math.abs(this.speed) < 0.004;
+  }
+}
 
-  const palette = readPalette();
-  const spheres = createSpheres(palette);
-  const clusters = new Clusters();
-  const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
+export function startScene(
+  hero: HTMLElement,
+  data: BottleData[],
+  clustersUrl: string,
+  events: SceneEvents,
+) {
+  const canvas = find<HTMLCanvasElement>('.hero-canvas', hero);
+  const stage = find('.hero-stage', hero);
+  const maybeContext = canvas.getContext('2d', { alpha: false });
+  if (!maybeContext || data.length === 0) return undefined;
+  const context = maybeContext;
+  const bottles = data.map((bottle) => new Bottle(bottle));
+  const clusters = new Clusters(clustersUrl);
+  const sharpness = new Sharpness();
+  // The room behind the bottles is so soft that a tiny picture, drawn large, is enough.
+  const room = createCanvas(1, 1);
+  let roomShows: number | undefined;
+  const count = bottles.length;
 
   let width = 0;
   let height = 0;
-  let scene: Box = { x: 0, y: 0, width: 1, height: 1 };
-  let time = 0;
-  let lastTime = 0;
-  let frame = 0;
-  let visible = true;
+  let middle = 0;
+  let row = { ground: 0, scale: 0, spacing: 0 };
+  let near = { ground: 0, scale: 0 };
+  let clearAbove = 0; // clusters fade out below this line, so they never disturb the title
 
-  function currentMoment() {
-    const seconds = time % SECONDS_PER_PRODUCT;
-    const index = Math.floor(time / SECONDS_PER_PRODUCT) % products.length;
+  let index = 0; // the bottle whose turn it is
+  let slot = 0; // its place in the endless row
+  let next: number | undefined; // chosen by the visitor, waiting for the camera to move back
+  let seconds = 0;
+  let age = 0; // since the bottles arrived
+  let ready = false;
+  const rowCentre = new Follower(0, 4.4);
+  const camera = new Follower(0, 3.1);
+  let open = 0;
+  let rise = 0;
+  let slope = 0;
+  let swing = 0;
+  const pointer = { x: 0, y: 0, goalX: 0, goalY: 0, push: 0 };
+
+  let frame = 0;
+  let lastTime = 0;
+  let visible = true;
+  let still = false; // nothing changed since the last picture
+  let wasClose = false;
+
+  const bottleAt = (place: number) => bottles[wrap(place, count)]!;
+
+  /* ---------- the turn ---------- */
+
+  function begin(chosen: number) {
+    let steps = wrap(chosen - index, count);
+    if (steps > count / 2) steps -= count;
+    slot += steps;
+    index = chosen;
+    seconds = 0;
+    next = undefined;
+    clusters.restart();
+    void bottleAt(slot).loadParts();
+  }
+
+  function goals() {
+    const playing = next === undefined && bottleAt(slot).canOpen;
+    const during = (start: number, end: number) => playing && seconds > start && seconds < end;
     return {
-      seconds,
-      index,
-      open: ease((seconds - 4) / 0.9) * (1 - ease((seconds - 12.4) / 0.9)),
-      closeUp: ease((seconds - 1.6) / 1.8) * (1 - ease((seconds - 13.6) / 2.2)),
-      rowCentre: index - 1 + ease(seconds / 1.3),
+      close: during(TIMES.approach, TIMES.leave),
+      open: during(TIMES.open, TIMES.close),
+      rise: during(TIMES.rise, TIMES.settle),
     };
   }
-  type Moment = ReturnType<typeof currentMoment>;
 
-  const vialInFocus = () => mainVial(scene, time, pointer.x, pointer.y);
+  function advance(time: number) {
+    age += time;
+    const goal = goals();
+    // On a slow connection the row waits until the pictures of the close-up are here. A bottle without
+    // them is only shown for a moment longer.
+    const bottle = bottleAt(slot);
+    const waiting = seconds >= TIMES.approach && !bottle.canOpen;
+    if (!waiting || bottle.staysClosed) seconds += time;
+    if (seconds > 1.2) {
+      clusters.load();
+      void bottleAt(slot + 1).loadParts();
+    }
+    if (next !== undefined && camera.value < 0.03 && open === 0) begin(next);
+    else if (seconds > (bottle.staysClosed ? TIMES.open : TIMES.end)) begin(wrap(index + 1, count));
 
-  /** The other vials: as the camera moves in they slide outward, grow a little and fade. */
-  function drawRow({ index, closeUp, rowCentre }: Moment) {
-    const middle = scene.x + scene.width * 0.5;
-    for (let slot = -products.length; slot <= products.length * 2; slot++) {
-      if (slot === index && closeUp > 0) continue;
-      const shape = rowVial(scene, slot, rowCentre);
-      const away = shape.centreX - middle;
-      const alpha = (1 - closeUp) * (slot === Math.round(rowCentre) ? 1 : 0.82);
-      if (alpha < 0.02 || Math.abs(away) > scene.width * 0.62) continue;
-      const moved = vialShape(
-        middle + away * (1 + closeUp * 2.4),
-        shape.bottom + closeUp * shape.height * 0.2,
-        shape.height * (1 + closeUp * 0.5),
+    const push = rowCentre.step(slot, time);
+    camera.step(goal.close ? 1 : 0, time);
+    open = clamp(open + (goal.open ? time : -time) / 1.05);
+    rise = clamp(rise + (goal.rise ? time : -time) / 0.8);
+    if (rise > 0) clusters.play();
+    else clusters.pause();
+
+    pointer.x += (pointer.goalX - pointer.x) * Math.min(1, time * 3.5);
+    pointer.y += (pointer.goalY - pointer.y) * Math.min(1, time * 3.5);
+    // The liquid: pulled level by its weight, pushed by the movement of the bottle.
+    swing += (-slope * 92 - swing * 2.1 + push * 2.3 + pointer.push * 0.9) * time;
+    slope = clamp(slope + swing * time, -0.24, 0.24);
+    pointer.push *= Math.max(0, 1 - time * 6);
+
+    still =
+      age > 2.4 &&
+      open === 0 &&
+      rise === 0 &&
+      rowCentre.isResting(slot) &&
+      camera.isResting(0) &&
+      Math.abs(slope) < 0.003 &&
+      Math.abs(swing) < 0.02 &&
+      Math.abs(pointer.goalX - pointer.x) + Math.abs(pointer.goalY - pointer.y) < 0.004;
+    if (goal.close !== wasClose) {
+      wasClose = goal.close;
+      events.onCloseUp(goal.close);
+    }
+    events.onProgress(index, seconds / TIMES.end);
+  }
+
+  /* ---------- the picture ---------- */
+
+  /** The wall, and the colour that the bottle in the middle throws on it. */
+  function drawRoom() {
+    if (roomShows !== rowCentre.value) {
+      roomShows = rowCentre.value;
+      paintRoom();
+    }
+    context.imageSmoothingQuality = 'low';
+    context.drawImage(room.canvas, 0, 0, width, height);
+    context.imageSmoothingQuality = 'high';
+  }
+
+  function paintRoom() {
+    const { canvas: small, context: paint } = room;
+    paint.setTransform(small.width / width, 0, 0, small.height / height, 0, 0);
+    const wall = paint.createLinearGradient(0, 0, 0, height);
+    wall.addColorStop(0, '#fbfaf8');
+    wall.addColorStop(0.55, '#f4f2f0');
+    wall.addColorStop(1, '#ece4dc');
+    paint.fillStyle = wall;
+    paint.fillRect(0, 0, width, height);
+    const centre = Math.floor(rowCentre.value);
+    const share = rowCentre.value - centre;
+    const radius = Math.max(height, width * 0.42);
+    for (const [place, strength] of [
+      [centre, 1 - share],
+      [centre + 1, share],
+    ] as const) {
+      if (strength < 0.01) continue;
+      const { colour } = bottleAt(place).data;
+      const glow = paint.createRadialGradient(
+        middle,
+        row.ground,
+        0,
+        middle,
+        row.ground - height * 0.1,
+        radius,
       );
-      const product = products[((slot % products.length) + products.length) % products.length]!;
-      context.save();
-      context.globalAlpha = alpha;
-      drawVial(context, moved, product, { open: 0, seconds: NO_SWEEP, time }, palette, spheres);
-      context.restore();
+      const alpha = Math.round(strength * 34)
+        .toString(16)
+        .padStart(2, '0');
+      glow.addColorStop(0, `${colour}${alpha}`);
+      glow.addColorStop(1, `${colour}00`);
+      paint.fillStyle = glow;
+      paint.fillRect(0, 0, width, height);
     }
   }
 
-  function draw(seconds: number) {
-    const moment = currentMoment();
-    context.clearRect(0, 0, width, height);
-    drawDust(context, width, height, time, seconds, palette);
-    drawMolecule(
-      context,
-      moleculePlace(scene, pointer.x, pointer.y),
-      {
-        time,
-        pointerX: pointer.x,
-        pointerY: pointer.y,
-        alpha: ease((moment.closeUp - 0.5) / 0.5),
-      },
-      spheres,
-      palette,
-    );
-    if (moment.closeUp < 0.995) drawRow(moment);
-    if (moment.closeUp > 0) {
-      const start = rowVial(scene, moment.index, moment.rowCentre);
-      const shape = blendVials(start, vialInFocus(), moment.closeUp);
-      const state = { open: moment.open, seconds: moment.seconds, time };
-      drawVial(context, shape, products[moment.index]!, state, palette, spheres);
+  function draw() {
+    if (!ready || width === 0) return;
+    const close = camera.value;
+    const zoom = (near.scale / row.scale) ** close;
+    const ground = mix(row.ground, near.ground, close);
+    drawRoom();
+
+    // From the outside in, so the middle one is in front.
+    const reach = Math.ceil(width / row.spacing / 2) + 1;
+    const centre = Math.round(rowCentre.value);
+    for (let away = reach; away >= 0; away--) {
+      for (const place of away === 0 ? [centre] : [centre - away, centre + away]) {
+        const isMain = place === slot;
+        const distance = place - rowCentre.value;
+        const arrival = ease((age - 0.1 * Math.abs(place - slot)) / 0.9);
+        const at: Place = {
+          x:
+            middle +
+            distance * row.spacing * zoom ** 1.25 +
+            pointer.x * (isMain ? 7 + close * 9 : 5),
+          ground: ground + (1 - arrival) * 60 + pointer.y * (isMain ? 2 + close * 5 : 1),
+          scale: row.scale * zoom,
+        };
+        if (Math.abs(at.x - middle) > width / 2 + at.scale * 360) continue;
+        const bottle = bottleAt(place);
+        const alpha = arrival * (isMain ? 1 : 1 - ease(close / 0.8));
+        if (alpha <= 0) continue;
+        bottle.drawShadow(context, at, alpha);
+        if (!isMain || !bottle.canOpen) {
+          bottle.drawClosed(context, at, alpha, isMain ? 0 : clamp(close * 1.6));
+          continue;
+        }
+        context.globalAlpha = alpha;
+        bottle.drawBehind(context, at, open);
+        clusters.draw(
+          context,
+          at.x + pointer.x * 6,
+          at.ground - (GROUND - MOUTH) * at.scale,
+          261 * at.scale,
+          ease(rise),
+          bottle.data.colour,
+          clearAbove,
+        );
+        bottle.drawFront(context, at, open, slope);
+        context.globalAlpha = 1;
+      }
     }
-    clusters.draw(context, spheres, palette);
-    drawFog(context, width, height, time, palette);
-    events.onProgress(moment.index, moment.seconds / SECONDS_PER_PRODUCT);
-    events.onFar(moment.closeUp < 0.9);
+    drawFoot();
   }
 
-  function advance(seconds: number) {
-    time += seconds;
-    pointer.x += (pointer.targetX - pointer.x) * 0.04;
-    pointer.y += (pointer.targetY - pointer.y) * 0.04;
-    const moment = time % SECONDS_PER_PRODUCT;
-    clusters.update(seconds, vialInFocus(), moment > 4.7 && moment < 11.6);
+  /** The picture fades into the page below it, so there is no edge between the two. */
+  function drawFoot() {
+    const start = height - Math.min(130, height * 0.16);
+    const fade = context.createLinearGradient(0, start, 0, height);
+    fade.addColorStop(0, 'rgb(247 245 242 / 0)');
+    fade.addColorStop(0.75, 'rgb(247 245 242 / 0.9)');
+    fade.addColorStop(1, 'rgb(247 245 242)');
+    context.fillStyle = fade;
+    context.fillRect(0, start, width, height - start);
   }
+
+  /* ---------- running ---------- */
 
   function step(now: number) {
-    const seconds = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0;
+    const time = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0;
+    if (lastTime && !still && age > 1 && sharpness.measure(now - lastTime)) setSharpness();
     lastTime = now;
-    advance(seconds);
-    draw(seconds);
+    // Two half steps keep the springs steady when the browser is slow.
+    advance(time / 2);
+    advance(time / 2);
+    if (!still) draw();
     frame = requestAnimationFrame(step);
   }
 
   function update() {
-    const shouldRun = visible && canMove();
+    const shouldRun = ready && visible && canMove();
     if (shouldRun && !frame) {
       lastTime = 0;
       frame = requestAnimationFrame(step);
     } else if (!shouldRun && frame) {
       cancelAnimationFrame(frame);
       frame = 0;
+      clusters.pause();
     }
   }
 
-  function measure() {
-    const outer = hero.getBoundingClientRect();
-    const inner = frameElement.getBoundingClientRect();
-    width = outer.width;
-    height = outer.height;
-    scene = {
-      x: inner.left - outer.left,
-      y: inner.top - outer.top,
-      width: inner.width,
-      height: inner.height,
-    };
-  }
-
-  function resize() {
-    measure();
-    const density = Math.min(devicePixelRatio || 1, 2);
+  function setSharpness() {
+    const density = Math.min(devicePixelRatio || 1, 2) * sharpness.share;
     canvas.width = Math.round(width * density);
     canvas.height = Math.round(height * density);
     context.setTransform(density, 0, 0, density, 0, 0);
-    events.onLayout(scene, vialInFocus());
-    draw(0);
+    context.imageSmoothingQuality = 'high';
   }
 
-  /** Plays the scene forward without drawing, up to a chosen moment. */
-  function skipTo(moment: number) {
-    while (time < moment) advance(1 / 30);
+  function resize() {
+    const outer = hero.getBoundingClientRect();
+    const inner = stage.getBoundingClientRect();
+    width = outer.width;
+    height = outer.height;
+    middle = width / 2;
+    setSharpness();
+    room.canvas.width = Math.ceil(width / 8);
+    room.canvas.height = Math.ceil(height / 8);
+    roomShows = undefined;
+
+    // Phones show one bottle and parts of its neighbours, tablets three, computers five or more.
+    const share = width > 700 ? 0.35 : 0.5;
+    const scale = Math.min((inner.height - 34) / 1235, (width * share) / 700);
+    row = {
+      scale,
+      ground: inner.bottom - outer.top - 22,
+      spacing: clamp(width / 5.3, 700 * scale * 1.12, 700 * scale * 1.75),
+    };
+    const nearScale = Math.min(scale * 2, (width * (width > 700 ? 0.7 : 0.84)) / 700);
+    const mouth = height * (width > 1000 ? 0.52 : 0.55);
+    near = { scale: nearScale, ground: mouth + (GROUND - MOUTH) * nearScale };
+    // On wide screens the title moves to the side during the close-up.
+    const title = find('h1', hero).getBoundingClientRect();
+    clearAbove = width > 1000 ? 0 : title.bottom - outer.top;
+    events.onLayout(middle, row.ground, 1270 * scale);
+    draw();
   }
 
-  measure();
-  skipTo(prefersReducedMotion() ? STILL_MOMENT : 0.2);
+  /** Shows a bottle without any movement: when paused, or when the visitor prefers a still page. */
+  function place(chosen: number) {
+    begin(chosen);
+    rowCentre.jump(slot);
+    camera.jump(0);
+    open = 0;
+    rise = 0;
+    slope = 0;
+    age = 10;
+    events.onCloseUp(false);
+    events.onProgress(index, 0);
+    draw();
+  }
+
   new ResizeObserver(resize).observe(hero);
   watchVisibility(hero, (isVisible) => {
     visible = isVisible;
@@ -187,32 +365,61 @@ export function startScene(hero: HTMLElement, products: SceneProduct[], events: 
   });
   onMotionChange(() => {
     update();
-    if (!frame) draw(0);
+    if (prefersReducedMotion() && ready) place(index);
   });
+
+  let lastX = 0;
   hero.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
     const box = hero.getBoundingClientRect();
-    pointer.targetX = ((event.clientX - box.left) / box.width - 0.5) * 2;
-    pointer.targetY = ((event.clientY - box.top) / box.height - 0.5) * 2;
+    pointer.goalX = ((event.clientX - box.left) / box.width - 0.5) * 2;
+    pointer.goalY = ((event.clientY - box.top) / box.height - 0.5) * 2;
+    pointer.push = clamp(pointer.push + (event.clientX - lastX) * 0.05, -6, 6);
+    lastX = event.clientX;
   });
   hero.addEventListener('pointerleave', () => {
-    pointer.targetX = 0;
-    pointer.targetY = 0;
+    pointer.goalX = 0;
+    pointer.goalY = 0;
   });
-  void document.fonts.ready.then(() => {
-    if (!frame && width) draw(0);
-  });
-  update();
+
+  async function prepare() {
+    await Promise.all([
+      document.fonts.load('600 40px "Inter Tight Variable"'),
+      document.fonts.load('500 20px "DM Mono"'),
+    ]).catch(() => undefined);
+    await Promise.all(bottles.map((bottle) => bottle.loadSmall()));
+    ready = true;
+    hero.classList.add('is-ready');
+    if (prefersReducedMotion() || !canMove()) place(0);
+    void bottleAt(0).loadParts();
+    update();
+  }
+  // Without its pictures the hero is still complete: title, search and buttons do not depend on them.
+  prepare().catch(() => hero.classList.add('has-no-pictures'));
+
+  const show = (chosen: number) => {
+    if (!canMove()) place(chosen);
+    else if (camera.value < 0.03 && open === 0) begin(chosen);
+    else next = chosen;
+  };
 
   return {
-    /** Jumps to a product's turn. */
-    show(index: number) {
-      const start = index * SECONDS_PER_PRODUCT;
-      clusters.clear();
-      time = start;
-      // Standing still, show the opened vial straight away.
-      if (canMove()) time += 0.05;
-      else skipTo(start + STILL_MOMENT);
-      if (!frame) draw(0);
+    show,
+    /** Moves in on the bottle in the middle straight away. */
+    approach() {
+      if (canMove() && next === undefined) seconds = Math.max(seconds, TIMES.approach);
     },
+    /** The bottle under a point of the page, or nothing during the close-up. */
+    bottleUnder(clientX: number, clientY: number) {
+      if (camera.value > 0.2) return undefined;
+      const box = hero.getBoundingClientRect();
+      const x = clientX - box.left;
+      const y = clientY - box.top;
+      if (y > row.ground + 20 || y < row.ground - 1290 * row.scale) return undefined;
+      const place = Math.round((x - middle) / row.spacing + rowCentre.value);
+      const centre = middle + (place - rowCentre.value) * row.spacing;
+      return Math.abs(x - centre) < 320 * row.scale ? wrap(place, count) : undefined;
+    },
+    current: () => index,
   };
 }

@@ -1,11 +1,16 @@
 ---
-/** Opening section: the animated vials, headline, Managing Director's message and key facts. */
-import { getImage } from 'astro:assets';
-import directorPhoto from '../../assets/images/managing-director.jpg';
+/**
+ * The first screen: the title under the navigation bar and a row of realistic bottles that open one after
+ * the other. Movement: src/scripts/hero/. Pictures: src/assets/bottles/.
+ */
 import { company } from '../../config/company';
-import { productCode, type NumberedIngredient } from '../../lib/products';
-import ProductSearch from '../products/ProductSearch.astro';
-import Vial from '../products/Vial.astro';
+import { bottleData, clustersFilm } from '../../lib/bottles';
+import {
+  ingredientFacts,
+  productCode,
+  productPath,
+  type NumberedIngredient,
+} from '../../lib/products';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 import MotionToggle from '../ui/MotionToggle.astro';
@@ -13,155 +18,95 @@ import MotionToggle from '../ui/MotionToggle.astro';
 interface Props {
   featured: NumberedIngredient[];
   ingredientCount: number;
-  /** All products, including packaging, dairy and textile. */
-  total: number;
 }
-const { featured, ingredientCount, total } = Astro.props;
+const { featured, ingredientCount } = Astro.props;
 const first = featured[0]!;
-const photo = await getImage({ src: directorPhoto, format: 'webp' });
-// Spaces that never break, so the name stays together inside the message.
-const directorName = company.managingDirector.replaceAll(' ', '\u00a0');
-const count = String(featured.length).padStart(2, '0');
+const factIcons = ['document', 'pin', 'vial'] as const;
 
-/** What src/scripts/hero needs to draw each vial and fill the spotlight card. */
-const sceneData = featured.map((product) => ({
-  name: product.name,
-  code: productCode(product) + (product.monograph ? ` · ${product.monograph}` : ''),
-  monograph: product.monograph ?? '',
-  colour: product.colour,
-  pellets: product.type === 'Pellets',
-}));
-
-/** Notes on the drawing, taken only from the company facts. */
-const hotspots = [
-  { place: 'cap', label: 'Samples', text: 'Available before purchase' },
-  { place: 'label', label: 'Grades', text: 'BP, USP and EP monographs' },
-  { place: 'molecule', label: 'Portfolio', text: 'Active pharmaceutical ingredients' },
-];
-
-const facts = [
-  { name: 'Founded', value: String(company.founded), note: 'Specialty chemicals distributor' },
-  { name: 'Customers and principals', value: '150+', note: 'At home and abroad' },
-  { name: 'Monographs', value: 'BP / USP / EP', note: 'British, US and European pharmacopoeias' },
-  { name: 'Office', value: 'Dhaka', note: 'Banani, Bangladesh' },
-];
+/** What src/scripts/hero needs to draw each bottle and to name it. */
+const bottles = await Promise.all(
+  featured.map(async (product) => ({
+    ...(await bottleData(product)),
+    code: productCode(product),
+    path: productPath(product.id),
+    facts: ingredientFacts(product).map(({ value, note }) => ({ value, note })),
+  })),
+);
 ---
 
-<section class="hero" id="home" data-products={JSON.stringify(sceneData)}>
+<section class="hero" id="home" data-scene={JSON.stringify({ bottles, clusters: clustersFilm })}>
   <canvas class="hero-canvas" aria-hidden="true"></canvas>
-  <div class="container hero-grid">
-    <div class="hero-text">
-      <p class="section-label mono">Specialty chemicals distributor, Bangladesh</p>
-      <h1>
-        {company.slogan.map((line) => (
-          <>
-            <span>{line}</span>{' '}
-          </>
-        ))}
-      </h1>
-      <p class="hero-lead">
-        {ingredientCount} pharmaceutical ingredients, plus packaging materials, dairy ingredients
-        and textile chemicals. Samples available before purchase.
-      </p>
-      <ProductSearch total={total} />
-      <div class="hero-actions">
-        <Button text="Explore our services" href="#services" />
-      </div>
-    </div>
-
-    <div class="hero-scene is-far">
-      {hotspots.map((spot) => (
-        <div class="hotspot" data-place={spot.place}>
-          <button
-            class="hotspot-button"
-            type="button"
-            aria-expanded="false"
-            aria-controls={`note-${spot.place}`}
-          >
-            <span class="visually-hidden">Note: {spot.label}</span>
-            <Icon name="plus" size={12} />
-          </button>
-          <div class="hotspot-note" id={`note-${spot.place}`} role="note">
-            <span class="mono">{spot.label}</span>
-            {spot.text}
-          </div>
-        </div>
+  <div class="hero-head">
+    <p class="section-label mono">Specialty chemicals distributor, Bangladesh</p>
+    <h1>
+      {company.slogan.map((line) => (
+        <>
+          <span>{line}</span>{' '}
+        </>
       ))}
-      <div class="spotlight card">
-        <div class="spotlight-vial well">
-          {featured.map((product, index) => (
-            <span hidden={index > 0}>
-              <Vial product={product} />
-            </span>
-          ))}
-        </div>
+    </h1>
+    <p class="hero-lead">
+      {ingredientCount} pharmaceutical ingredients, plus packaging materials, dairy ingredients and
+      textile chemicals. Samples available before purchase.
+    </p>
+  </div>
+
+  <div class="hero-stage">
+    <button class="hero-plus" type="button" aria-label={`Look inside: ${first.name}`}>
+      <Icon name="plus" size={14} />
+    </button>
+  </div>
+  {/* The same facts are on the product's page, so they are not read out here. */}
+  <ul class="hero-facts" aria-hidden="true">
+    {ingredientFacts(first).map((fact, index) => (
+      <li class="card">
+        <Icon name={factIcons[index]!} size={20} />
         <div>
-          <p class="mono" data-spotlight="code">
-            {sceneData[0]!.code}
-          </p>
-          <b data-spotlight="name">{first.name}</b>
+          <span class="mono">{fact.label}</span>
+          <b class="hero-fact-value">{fact.value}</b>
+          <span class="hero-fact-note">{fact.note}</span>
         </div>
-        <a
-          class="btn btn--dark"
-          href="#contact"
-          data-request="details"
-          data-product={first.name}
-          aria-label={`Request details for ${first.name}`}
-        >
-          <Icon name="arrow-right" />
-        </a>
+      </li>
+    ))}
+  </ul>
+
+  <div class="hero-foot">
+    <div class="hero-controls">
+      <div class="hero-segments" role="group" aria-label="Bottles on show">
+        {featured.map((product, index) => (
+          <button
+            class="hero-segment"
+            type="button"
+            aria-label={`Show ${product.name}`}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+          >
+            <i />
+          </button>
+        ))}
       </div>
-      <MotionToggle class="scene-pause" subject="background motion" />
-      <div class="scene-progress" role="group" aria-label="Products shown in the animation">
-        <span class="mono scene-count" aria-hidden="true">
-          01 / {count}
+      <MotionToggle subject="bottles" />
+    </div>
+    <div class="hero-dock card">
+      <p class="hero-name">
+        <span class="mono" data-show="code">
+          {productCode(first)}
         </span>
-        <div class="scene-segments">
-          {featured.map((product, index) => (
-            <button
-              class="scene-segment"
-              type="button"
-              aria-label={`Show ${product.name}`}
-              aria-pressed={index === 0 ? 'true' : 'false'}
-            >
-              <i />
-            </button>
-          ))}
-        </div>
+        <b data-show="name">{first.name}</b>
+      </p>
+      <div class="hero-actions">
+        <Button
+          text="View product"
+          tone="dark"
+          icon="arrow-right"
+          href={productPath(first.id)}
+          data-show="link"
+          aria-label={`View product: ${first.name}`}
+        />
+        <Button text="Explore our services" icon="layers" href="#services" class="hero-wide" />
+        <Button text="Our services" href="#services" class="hero-narrow" />
       </div>
     </div>
-
-    <article class="director-card card">
-      <div class="director-photo">
-        <i>
-          <img
-            src={photo.src}
-            alt={`${company.managingDirector}, Managing Director of ${company.name}`}
-            width="112"
-            height="112"
-          />
-        </i>
-      </div>
-      <b>{company.managingDirector}</b>
-      <small>Managing Director</small>
-      <p>
-        Chemexpertz Ltd. is dedicated to delivering quality chemical and pharmaceutical solutions
-        with a strong focus on trust, reliability, and long-term relationships. We work with trusted
-        partners to serve our customers with care, professionalism, and expertise. Under the
-        leadership of Managing Director {directorName}, we continue to grow with a commitment to
-        excellence and lasting partnerships.
-      </p>
-    </article>
-
-    <ul class="stats">
-      {facts.map((fact) => (
-        <li class="card">
-          <span class="stat-name">{fact.name}</span>
-          <b>{fact.value}</b>
-          <span class="mono">{fact.note}</span>
-        </li>
-      ))}
-    </ul>
+    <p class="hero-note">Illustration. The colours do not show the real products.</p>
   </div>
 </section>
 

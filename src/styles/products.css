@@ -154,7 +154,7 @@
 .line-item:focus-visible {
   outline-offset: -2px;
 }
-.line-vial {
+.line-bottle {
   position: relative;
   display: block;
   flex: none;
@@ -163,15 +163,28 @@
   transform-origin: 50% 93.9%;
   transition: translate 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
-.line-vial svg {
-  position: relative;
-  display: block;
+.line-bottle .bottle {
   width: auto;
   height: 100%;
   margin: 0 auto;
-  overflow: visible;
 }
-.line-item:hover .line-vial {
+/* where the bottle stands */
+.line-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 0.6%;
+  width: calc(var(--vh) * 0.52);
+  height: calc(var(--vh) * 0.1);
+  margin-left: calc(var(--vh) * -0.26);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(70 42 26/0.42),
+    rgb(70 42 26/0.24) 55%,
+    rgb(70 42 26/0)
+  );
+}
+.line-item:hover .line-bottle {
   translate: 0 -6px;
 }
 .line-glow {

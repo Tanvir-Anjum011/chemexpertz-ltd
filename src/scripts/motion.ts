@@ -7,7 +7,6 @@ const listeners = new Set<() => void>();
 let paused = false;
 
 export const prefersReducedMotion = () => reducedMotion.matches;
-export const isPaused = () => paused;
 export const canMove = () => !paused && !reducedMotion.matches && !document.hidden;
 
 /** Calls `listener` whenever the answer to `canMove` may have changed. */

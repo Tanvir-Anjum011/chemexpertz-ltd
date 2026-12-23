@@ -17,7 +17,7 @@ test('the navigation bar opens when a visitor arrives and stays still between ou
 
 test('texts can be read from the first moment a page opens', async ({ page }) => {
   for (const [path, texts] of [
-    ['/', '.hero h1, .hero h1 span, .hero-lead, .product-search'],
+    ['/', '.hero h1, .hero h1 span, .hero-lead, .hero-name'],
     ['/products/nystatin', '.product-title, h1, .facts, .product-actions, .product-note'],
   ] as const) {
     await page.goto(path, { waitUntil: 'commit' });
@@ -32,10 +32,12 @@ test('texts can be read from the first moment a page opens', async ({ page }) =>
 test('after the opening everything stands exactly in its place', async ({ page }) => {
   for (const path of ['/', '/products/nystatin', '/products/milk-fat']) {
     await page.goto(path);
+    // The bottles are held, because the title moves aside for their close-up.
+    await page.locator('[data-motion-toggle]').first().click();
     await page.waitForTimeout(2200);
     const moved = await page
       .locator(
-        '.nav-wave, .hero h1 span, .hero-text > *, .director-card, .stats > li, .stage-plinth, .stage-object, .stage-dial, .product-info > *',
+        '.nav-wave, .hero h1 span, .hero-head > *, .hero-foot > *, .director-card, .stats > li, .stage-plinth, .stage-object, .stage-canvas, .stage-dial, .product-info > *',
       )
       .evaluateAll((elements) =>
         elements
@@ -62,14 +64,19 @@ test('the world map visits one country after another and can be paused', async (
   await expect(active).toHaveText(paused!);
 });
 
-test('a chosen country is shown on the map, with mouse, keyboard or touch', async ({ page }) => {
+test('a chosen country is shown on the map, with mouse, keyboard or touch', async ({
+  page,
+  browserName,
+}) => {
   await page.goto('/');
   const map = page.locator('#world-map');
   const tip = map.locator('.map-tip');
   await map.getByRole('button', { name: 'Japan' }).click();
   await expect(tip).toHaveText('Japan');
   await expect(map.locator('.map-route.is-active')).toHaveCount(1);
-  await page.keyboard.press('Tab');
+  // Safari does not focus a pressed button, and there Option + Tab moves from button to button.
+  await map.getByRole('button', { name: 'Japan' }).focus();
+  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
   await expect(tip).toHaveText('Korea');
 
   // On a phone the map moves to the country, the page itself stays where it is.
@@ -91,7 +98,7 @@ async function rowSpeeds(page: Page, seconds = 1) {
     page.locator('.partner-track').evaluateAll((tracks) =>
       tracks.map((track) => ({
         x: new DOMMatrix(getComputedStyle(track).transform).m41,
-        at: performance.now(),
+        at: Number(document.timeline.currentTime), // the clock the animation itself runs on
         loop: track.scrollWidth / 2, // the list is there twice
       })),
     );
@@ -164,7 +171,8 @@ test('the rows of partner logos never show an empty place', async ({ page }) => 
             );
             const left = Math.min(...boxes.map((box) => box.left));
             const right = Math.max(...boxes.map((box) => box.right));
-            return left > 0 || right < innerWidth;
+            const room = row.parentElement!.getBoundingClientRect();
+            return left > room.left + 1 || right < room.right - 1;
           }).length,
       );
       expect(gaps, `${button}, round ${round + 1}`).toBe(0);
@@ -187,24 +195,49 @@ test('every partner logo loads, with spare pixels for sharp screens', async ({ p
     .toEqual([]);
 });
 
-test('the vial opens under the pointer and closes afterwards', async ({ page }) => {
-  await page.goto('/products/nystatin');
-  const stage = page.locator('#product-stage');
-  const lid = stage.locator('.vial-lid');
-  const lift = () =>
-    lid.evaluate((element) => new DOMMatrix(getComputedStyle(element).transform).m42);
-  await stage.hover();
-  await expect.poll(lift).toBeLessThan(-20);
-  await expect(stage.locator('.vial-mote').first()).toHaveCSS('animation-name', 'mote-rise');
-  await page.mouse.move(1200, 700);
-  await expect.poll(lift).toBeGreaterThan(-1);
+/** How much the drawn bottle changes: a rough fingerprint of its canvas. */
+const fingerprint = (page: Page) =>
+  page.locator('.stage-canvas').evaluate((element) => {
+    const small = document.createElement('canvas');
+    small.width = 40;
+    small.height = 48;
+    const context = small.getContext('2d')!;
+    context.drawImage(element as HTMLCanvasElement, 0, 0, 40, 48);
+    return [...context.getImageData(0, 0, 40, 48).data].join();
+  });
 
-  // Pointing at the fact about samples opens it too.
+test('the bottle opens under the pointer and closes afterwards', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/products/fluconazole');
+  const stage = page.locator('#product-stage');
+  await expect(stage).toHaveClass(/is-drawn/);
+  await stage.hover();
+  await expect(stage).toHaveClass(/is-live/);
+  await page.waitForTimeout(1300);
+  const opened = await fingerprint(page);
+  await page.mouse.move(1200, 700);
+  await expect(stage).not.toHaveClass(/is-live/);
+  await page.waitForTimeout(2600);
+  expect(await fingerprint(page)).not.toBe(opened);
+
+  // The facts act on the bottle: samples open it, the monograph frames the label.
   await page.locator('[data-fact="samples"]').hover();
-  await expect.poll(lift).toBeLessThan(-20);
+  await expect(stage).toHaveClass(/is-live/);
+  await page.locator('[data-fact="monograph"]').hover();
+  await expect(stage).not.toHaveClass(/is-live/);
+  await expect(page.locator('.stage-frame')).toHaveCSS('opacity', '1');
 });
 
-test('on a touch screen a tap opens and closes the vial', async ({ browser, baseURL }) => {
+test('a product page shows its bottle even when it cannot be drawn', async ({ page }) => {
+  await page.route(/-open.*\.(avif|webp)$/, (route) => route.abort());
+  await page.goto('/products/nystatin');
+  const bottle = page.locator('.stage-object .bottle');
+  await page.waitForTimeout(1200);
+  await expect(bottle).toHaveCSS('opacity', '1');
+  await expect(bottle.locator('.bottle-label')).toContainText('Nystatin');
+});
+
+test('on a touch screen a tap opens and closes the bottle', async ({ browser, baseURL }) => {
   const page = await browser.newPage({
     baseURL: baseURL!,
     hasTouch: true,
@@ -230,15 +263,16 @@ test('the arrows lead from product to product and never end', async ({ page }) =
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Alverine Citrate');
 });
 
-test('buttons swap colours under the pointer and stay in place', async ({ page }) => {
+test('buttons fill with liquid under the pointer and stay in place', async ({ page }) => {
   await page.goto('/');
   const DARK_TEXT = 'rgb(28, 27, 29)';
   const WHITE_TEXT = 'rgb(255, 255, 255)';
   const buttons: [selector: string, before: string, after: string][] = [
     ['.site-nav .nav-cta', WHITE_TEXT, DARK_TEXT],
-    ['#product-search button', WHITE_TEXT, DARK_TEXT],
-    ['.hero-actions .btn', DARK_TEXT, WHITE_TEXT],
-    ['.scene-pause', DARK_TEXT, WHITE_TEXT],
+    ['.nav-search-toggle', DARK_TEXT, WHITE_TEXT],
+    ['.hero-dock .btn--dark', WHITE_TEXT, DARK_TEXT],
+    ['.hero-dock .hero-wide', DARK_TEXT, WHITE_TEXT],
+    ['.hero-foot .motion-toggle', DARK_TEXT, WHITE_TEXT],
     ['.map-head .motion-toggle', DARK_TEXT, WHITE_TEXT],
     ['.partner-controls .motion-toggle', DARK_TEXT, WHITE_TEXT],
     ['#contact-form [type="submit"]', WHITE_TEXT, DARK_TEXT],
@@ -249,6 +283,7 @@ test('buttons swap colours under the pointer and stay in place', async ({ page }
     await expect(button, selector).toHaveCSS('color', before);
     await button.hover();
     await expect(button, selector).toHaveCSS('color', after);
+    await expect(button, selector).toHaveCSS('--fill', '102%');
     // Still under the pointer: it did not jump away.
     expect(await button.evaluate((element) => element.matches(':hover')), selector).toBe(true);
   }
@@ -260,12 +295,12 @@ test('the contact panel answers the pointer', async ({ page }) => {
   await expect(panel).toHaveCSS('translate', 'none');
   await panel.hover();
   await expect(panel).toHaveCSS('translate', '14px');
-  await expect(panel.locator('.molecule-atom').first()).toHaveCSS('animation-name', 'atom-breathe');
+  await expect(panel.locator('.contact-molecule')).not.toHaveCSS('transform', 'none');
 });
 
 test('one pause button stops all motion', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Pause background motion' }).click();
+  await page.getByRole('button', { name: 'Pause bottles' }).click();
   await expect(page.locator('html')).toHaveClass(/is-paused/);
   await expect(page.getByRole('button', { name: 'Play partner logos' })).toHaveCount(1);
 });

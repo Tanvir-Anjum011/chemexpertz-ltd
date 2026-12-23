@@ -5,10 +5,11 @@
 @import './card.css';
 @import './facts.css';
 @import './media-frame.css';
-@import './vial.css';
+@import './bottle.css';
 @import './navigation.css';
+@import './nav-search.css';
 @import './hero.css';
-@import './product-search.css';
+@import './welcome.css';
 @import './partners.css';
 @import './about.css';
 @import './products.css';

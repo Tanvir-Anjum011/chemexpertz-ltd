@@ -3,7 +3,7 @@
    Only cards and drawings may fade in. Nothing here waits longer than a moment, and visitors who prefer
    no motion get everything in place at once. */
 @media (prefers-reduced-motion: no-preference) {
-  /* ---------- home: the two lines of the headline slide together, the rest follows ---------- */
+  /* ---------- home: the two lines of the headline slide together, the dock rises ---------- */
   .hero h1 span {
     animation: slide-in 0.9s cubic-bezier(0.16, 0.9, 0.25, 1) backwards;
     --from: -30px;
@@ -11,7 +11,8 @@
   .hero h1 span + span {
     --from: 30px;
   }
-  .hero-text > :not(h1) {
+  .hero-head > :not(h1),
+  .hero-foot > * {
     --rise: 18px;
     animation: rise 0.8s cubic-bezier(0.16, 0.9, 0.25, 1) backwards;
   }
@@ -43,7 +44,7 @@
   .stage-plinth {
     animation: plinth-in 0.8s cubic-bezier(0.16, 0.9, 0.25, 1) backwards;
   }
-  .product-stage:not(.product-stage--clip) .stage-object {
+  .product-stage:not(.product-stage--clip) :is(.stage-object, .stage-canvas) {
     animation: land 0.95s 0.1s backwards;
   }
   .product-stage--clip .stage-object {
@@ -51,9 +52,6 @@
     animation:
       rise 0.9s cubic-bezier(0.16, 0.9, 0.25, 1) backwards,
       fade-in 0.5s backwards;
-  }
-  .stage-shadow {
-    animation: shadow-in 0.95s 0.1s backwards;
   }
   .stage-dial {
     animation: dial-in 1.3s cubic-bezier(0.16, 0.9, 0.25, 1) backwards;
@@ -85,6 +83,15 @@
       animation: rise linear backwards;
       animation-timeline: view();
       animation-range: entry 0% entry 60%;
+    }
+    /* the panel with the address slides out from behind the form */
+    @media (min-width: 901px) {
+      .contact-info {
+        --from: -52%;
+        animation: slide-in linear backwards;
+        animation-timeline: view();
+        animation-range: entry 35% entry 100%;
+      }
     }
   }
 }
@@ -132,19 +139,6 @@
   }
   100% {
     translate: 0 0;
-  }
-}
-@keyframes shadow-in {
-  0% {
-    scale: 0.4;
-    opacity: 0;
-  }
-  52% {
-    scale: 1.06;
-    opacity: 1;
-  }
-  72% {
-    scale: 0.92;
   }
 }
 @keyframes dial-in {

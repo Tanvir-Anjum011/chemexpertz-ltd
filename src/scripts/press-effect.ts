@@ -1,7 +1,7 @@
 /** The burst behind a pressed button: ripple, glow, two rings and small pellets. Decoration only. */
 import { prefersReducedMotion } from './motion';
 
-const PRESSABLE = '.btn, .nav-links a, .hotspot-button';
+const PRESSABLE = '.btn, .nav-links a, .hero-plus';
 const EASE_OUT = 'cubic-bezier(.2,.7,.25,1)';
 const BURST_MS = 1500;
 

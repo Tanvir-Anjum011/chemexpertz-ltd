@@ -13,7 +13,6 @@ export function startCatalogue() {
     items: findAll('.catalogue-item', element).map((item) => ({
       item,
       name: find('.item-name', item).textContent.trim(),
-      path: find<HTMLAnchorElement>('.item-link', item).pathname,
     })),
   }));
   let chosenGroup = '';
@@ -60,7 +59,6 @@ export function startCatalogue() {
   }
 
   return {
-    products: groups.flatMap(({ items }) => items.map(({ name, path }) => ({ name, path }))),
     /** Shows the matches for a search made elsewhere on the page. */
     show(query: string) {
       search.value = query;

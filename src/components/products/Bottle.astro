@@ -1,0 +1,40 @@
+---
+/**
+ * A realistic bottle with the product's name on the label, as one picture for rows and lists. The bottles
+ * that open are drawn by src/scripts/bottles/. Pictures: src/assets/bottles/.
+ */
+import { closedBottle } from '../../lib/bottles';
+import { labelLines, type NumberedIngredient } from '../../lib/products';
+
+interface Props {
+  product: NumberedIngredient;
+  /** For a bottle that is on the screen from the start. */
+  eager?: boolean;
+}
+const { product, eager = false } = Astro.props;
+const picture = await closedBottle(product.bottle);
+const { lines, size } = labelLines(product.name);
+---
+
+<span class="bottle" aria-hidden="true">
+  <picture>
+    <source srcset={picture.avif} type="image/avif" />
+    <img
+      src={picture.webp}
+      width={picture.width}
+      height={picture.height}
+      alt=""
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      draggable="false"
+    />
+  </picture>
+  <span class={`bottle-label bottle-label--${size}`}>
+    <b>
+      {lines.map((line) => (
+        <span>{line}</span>
+      ))}
+    </b>
+    {product.monograph && <i>{product.monograph.replaceAll('/', ' / ')}</i>}
+  </span>
+</span>

@@ -25,9 +25,9 @@ from our own site. The smallest text is 13px.
 
 ## Buttons
 
-Pointing at a button swaps its colours: dark turns orange, peach and white turn dark. On the orange
-navigation bar the dark button turns white. Text on orange is always dark, because white on orange is
-too faint to read.
+Glass capsules. Under the pointer a liquid spreads from the place where the pointer came in: dark buttons
+fill with orange, light ones with dark. On the orange navigation bar and on dark cards they fill with white. Main buttons end in a glass drop that holds the icon. Text on orange
+is always dark, because white on orange is too faint to read. On touch screens the colours do not change.
 
 ## Logo
 
@@ -42,11 +42,19 @@ into the orange, with two paler waves behind it. On dark cards the grey becomes 
 - `.card--dark`: charcoal, for the map and the footer. Text and buttons inside change colour by themselves.
 - `.well`: a quiet inset area. It never competes with a card.
 
-Real blur (`--glass-blur`) is used only where something shows through, because it costs power.
+Real blur (`--glass-blur`) is used only where something shows through, because it costs power. Cards over the
+moving hero picture have one light shadow instead of the usual layers, for the same reason.
+
+## Bottles
+
+The hero, the product pages and the product row share seven rendered bottles (`src/assets/bottles/`): amber, gold,
+green, blue, coral, pellets and powder. A product chooses one with the field `bottle` in
+`src/content/ingredients.yaml`. Names are printed on the label by the page itself, never inside the picture.
+The colours are illustrations, and the page says so.
 
 ## Components
 
-`Button` (light or dark), `Icon`, `MotionToggle`, `LoopingClip`, `Vial`, `ProductStage`, `ProductFacts`,
+`Button` (light or dark), `Icon`, `MotionToggle`, `LoopingClip`, `Bottle`, `NavSearch`, `ProductStage`, `ProductFacts`,
 `InquiryToggle`, `ProductActions`, `ContactList`. Use these before making new ones.
 
 ## Motion
@@ -57,9 +65,12 @@ Real blur (`--glass-blur`) is used only where something shows through, because i
   visitor arrives, and stays still between our own pages.
 - Any pause button stops all motion; reduced motion shows still pictures.
 - Clips are short, silent, and load only when seen.
+- A slow computer gets a slightly softer hero picture instead of a jerky one
+  (`src/scripts/bottles/sharpness.ts`).
 - Hover effects are for a mouse. On touch screens a tap does the same, or nothing important is missed.
 
 ## Screens to check
 
 Widths 320, 375, 430, 768, 1024, 1280, 1440 px. Touch targets at least 44 × 44 px. On computers from
-1366 × 625 px upwards, a product page and the contact section each fit on one screen.
+1366 × 625 px upwards, a product page and the contact section each fit on one screen. The title, the bottles
+and the buttons of the hero fit on the first screen, also on phones from 360 × 740 px.

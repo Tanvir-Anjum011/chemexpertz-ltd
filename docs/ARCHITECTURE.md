@@ -21,30 +21,42 @@ and typescript-eslint support version 7.
 server/                 starts the built site and sets the security headers
 public/                 files served as they are: icon, robots.txt, social image
 src/
-  assets/               pictures and clips, optimised at build time
+  assets/               pictures and clips, optimised at build time; bottles/ holds the layers of each bottle
   components/
-    layout/             header, footer, back to top
+    layout/             header with search, footer, back to top
     sections/           one file per section of the home page
-    products/           vial, product line, details, full list
+    products/           bottle, product row, details, full list
     ui/                 small shared parts: button, icon, logo
   config/               company details, menu
   content/              products, services, partners (YAML)
   layouts/              the frame around every page
   lib/                  shared helpers without side effects
-  pages/                one file per address; pages/api/ is the only server code path
+  pages/                one file per address; pages/api/ is the only server code path;
+                        products.json.ts is the list of names for the search
   scripts/              browser behaviour, one file per feature; arrival.js runs before the page is drawn
-    hero/               the hero scene: drawing, timing, spotlight
+    bottles/            one moving bottle, its label, the film of clusters, sharpness
+    hero/               the hero: the row of bottles, the camera, the words that go with it
   server/inquiry/       form rules: limit, validation, email
   server/not-found.ts   closes Astro's picture resizer, which the site does not need
   styles/               tokens first, then one file per section
 tests/unit/             logic, and a check of all content against docs/COMPANY_FACTS.md
-tests/e2e/              the built site in Chrome: screens, motion, behaviour (site) and attacks (security)
+tests/e2e/              the built site in a browser: hero, screens, motion, behaviour (site), attacks (security)
 ```
 
 ## How a page is made
 
 `src/content/*.yaml` → checked by `src/content.config.ts` → read through `src/lib/content.ts` →
 components → finished HTML in `dist/`.
+
+## How the hero works
+
+Every bottle is a set of rendered layers: the stopper, the glass with its liquid at seven slopes, and twelve
+moments of the closure lifting off. `hero/scene.ts` only sets goals on a timeline; the camera, the row and the
+liquid follow like things with weight. The clusters are a small film that is laid over and takes the colour of
+the bottle. If a picture is missing, the bottle stays closed and the title and buttons still work.
+
+The pictures and films were made on the owner's Mac with a small renderer written for this site. Its sources are
+in `chemexpertz-assets/render-studio/`, which stays out of Git.
 
 ## How an inquiry travels
 
@@ -68,6 +80,9 @@ components → finished HTML in `dist/`.
 `npm run test:e2e` starts the built site twice: once without email, and once with a pretend email service, so
 sending is tested without sending anything. To run parts at the same time, give each its own port:
 `E2E_PORT=4700 npx playwright test tests/e2e/motion.spec.ts`.
+
+`npm run test:browsers` runs everything in Chrome, Firefox and WebKit, the engine of Safari. Install the last two
+once with `npx playwright install firefox webkit`.
 
 ## Later options
 
